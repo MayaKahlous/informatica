@@ -49,25 +49,73 @@ function planOpvolgHerinnering(opdrachtId, bedrijfsnaam, contactpersoon, email, 
   }
 }
 
-// Hulpfunctie: HTML e-mailtemplate in huisstijl
-function maakHtmlTemplate(titel, badgeTekst, badgeKleur, inhoudHtml) {
-  return `
-    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; background-color: #ffffff;">
-      <div style="background-color: #1e293b; color: #ffffff; padding: 24px; text-align: center;">
-        <h1 style="margin: 0; font-size: 22px; letter-spacing: 1px;">FERRO MARKETING</h1>
-        <p style="margin: 6px 0 0; font-size: 13px; color: #94a3b8;">Project &amp; Campagne Beheer</p>
+// Hulpfunctie: High-end HTML e-mailtemplate in Ferro Marketing website-stijl
+function maakHtmlTemplate(titel, badgeTekst, badgeKleur, stapNummer, inhoudHtml, knopTekst, knopUrl) {
+  var stap1Kleur = stapNummer >= 1 ? '#2563eb' : '#cbd5e1';
+  var stap2Kleur = stapNummer >= 2 ? '#d97706' : '#cbd5e1';
+  var stap3Kleur = stapNummer >= 3 ? '#16a34a' : '#cbd5e1';
+
+  var knopHtml = '';
+  if (knopTekst && knopUrl) {
+    knopHtml = `
+      <div style="margin: 28px 0 8px; text-align: center;">
+        <a href="${knopUrl}" target="_blank" style="display: inline-block; background-color: #2563eb; color: #ffffff; text-decoration: none; font-weight: bold; font-size: 14px; padding: 14px 28px; border-radius: 8px; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);">
+          ${knopTekst}
+        </a>
       </div>
-      <div style="padding: 28px; color: #334155; line-height: 1.6;">
-        <span style="display: inline-block; background-color: ${badgeKleur}; color: #ffffff; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: bold; margin-bottom: 16px;">
-          ${badgeTekst}
-        </span>
-        <h2 style="margin-top: 0; color: #0f172a; font-size: 20px;">${titel}</h2>
-        ${inhoudHtml}
-        <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 24px 0;">
-        <p style="margin: 0; font-size: 14px; color: #64748b;">
-          Met vriendelijke groet,<br>
-          <strong style="color: #0f172a;">Team Ferro Marketing</strong>
-        </p>
+    `;
+  }
+
+  return `
+    <div style="background-color: #f1f5f9; padding: 32px 16px; font-family: 'Segoe UI', Arial, sans-serif;">
+      <div style="max-width: 600px; margin: 0 auto; background-color: #ffffff; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08); border: 1px solid #e2e8f0;">
+        
+        <div style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #ffffff; padding: 32px 28px; text-align: left; border-bottom: 3px solid #2563eb;">
+          <table width="100%" cellpadding="0" cellspacing="0" border="0">
+            <tr>
+              <td>
+                <span style="font-size: 20px; font-weight: 800; letter-spacing: 1.5px; color: #ffffff;">FERRO <span style="color: #3b82f6;">MARKETING</span></span>
+                <p style="margin: 4px 0 0; font-size: 12px; color: #94a3b8; letter-spacing: 0.5px;">CREATIVE AGENCY &amp; CAMPAIGN STUDIO</p>
+              </td>
+              <td align="right">
+                <span style="display: inline-block; background-color: ${badgeKleur}; color: #ffffff; padding: 6px 14px; border-radius: 999px; font-size: 11px; font-weight: bold; letter-spacing: 0.8px;">
+                  ${badgeTekst}
+                </span>
+              </td>
+            </tr>
+          </table>
+        </div>
+
+        <div style="background-color: #f8fafc; padding: 16px 28px; border-bottom: 1px solid #e2e8f0;">
+          <table width="100%" cellpadding="0" cellspacing="0" border="0" style="font-size: 11px; font-weight: bold; text-align: center;">
+            <tr>
+              <td width="33%" style="color: ${stap1Kleur};">
+                <div style="height: 4px; background-color: ${stap1Kleur}; border-radius: 2px; margin-bottom: 6px;"></div>
+                1. OFFERTE
+              </td>
+              <td width="33%" style="padding: 0 6px; color: ${stap2Kleur};">
+                <div style="height: 4px; background-color: ${stap2Kleur}; border-radius: 2px; margin-bottom: 6px;"></div>
+                2. IN UITVOERING
+              </td>
+              <td width="33%" style="color: ${stap3Kleur};">
+                <div style="height: 4px; background-color: ${stap3Kleur}; border-radius: 2px; margin-bottom: 6px;"></div>
+                3. OPGELEVERD
+              </td>
+            </tr>
+          </table>
+        </div>
+
+        <div style="padding: 32px 28px; color: #334155; line-height: 1.65; font-size: 15px;">
+          <h2 style="margin: 0 0 16px; color: #0f172a; font-size: 22px; font-weight: 700;">${titel}</h2>
+          ${inhoudHtml}
+          ${knopHtml}
+        </div>
+
+        <div style="background-color: #0f172a; color: #94a3b8; padding: 20px 28px; font-size: 12px; text-align: center;">
+          <p style="margin: 0 0 6px; color: #e2e8f0; font-weight: bold;">Team Ferro Marketing</p>
+          <p style="margin: 0;">Automatisch gegenereerd via Ferro CRM &bull; Vragen? Reageer direct op deze e-mail.</p>
+        </div>
+
       </div>
     </div>
   `;
@@ -117,13 +165,13 @@ function berekenOfferteBedragen(budgetTekst) {
   };
 }
 
-// Hulpfunctie: telt alle geschatte offertebedragen op voor het Executive Dashboard
+// Hulpfunctie: telt alle geschatte offertebedragen op uit Kolom M (kolom 13)
 function berekenTotaleOmzet() {
   var sheet = haalReactieSheet();
   var laatsteRij = sheet.getLastRow();
   if (laatsteRij < 2) return 0;
 
-  var budgetten = sheet.getRange(2, 7, laatsteRij - 1, 1).getValues();
+  var budgetten = sheet.getRange(2, 13, laatsteRij - 1, 1).getValues();
   var totaal = 0;
 
   for (var i = 0; i < budgetten.length; i++) {
@@ -145,7 +193,7 @@ function haalOfMaakOfferteMap() {
   return DriveApp.createFolder(OFFERTE_MAP_NAAM);
 }
 
-// Hulpfunctie: controleert op dubbele aanvraag binnen 10 minuten (Rubric: gegevens blijven gelijk)
+// Hulpfunctie: controleert op dubbele aanvraag binnen 10 minuten
 function isDubbeleAanvraag(sheet, huidigeRij, bedrijfsnaam, email) {
   if (!sheet || huidigeRij <= 2) return false;
   var nu = new Date().getTime();
@@ -211,17 +259,6 @@ function bijFormulierInzending(e) {
       return;
     }
 
-    var onderwerp = 'Bevestiging & Offerte [' + opdrachtId + '] - Ferro Marketing';
-    var tekstBericht = 'Beste ' + contactpersoon + ', bedankt voor je aanvraag (' + opdrachtId + ') bij Ferro Marketing voor ' + bedrijfsnaam + '. In de bijlage vind je de PDF-offerte.';
-    var inhoudHtml = `
-      <p>Beste <strong>${contactpersoon}</strong>,</p>
-      <p>Bedankt voor je aanvraag bij <strong>Ferro Marketing</strong>! We hebben het formulier voor <strong>'${bedrijfsnaam}'</strong> in goede orde ontvangen onder referentienummer <strong>${opdrachtId}</strong>.</p>
-      <div style="background-color: #f8fafc; border-left: 4px solid #2563eb; padding: 12px 16px; margin: 16px 0; border-radius: 4px;">
-        In de bijlage vind je direct jullie gepersonaliseerde <strong>PDF-offerte</strong>. Wij nemen binnen <strong>24 uur</strong> contact op om de campagne te starten!
-      </div>
-    `;
-    var htmlBericht = maakHtmlTemplate('Aanvraag & Offerte (' + opdrachtId + ')', 'NIEUWE AANVRAAG', '#2563eb', inhoudHtml);
-
     var offerteResultaat = maakOffertePdf(
       opdrachtId,
       bedrijfsnaam,
@@ -229,7 +266,40 @@ function bijFormulierInzending(e) {
       gevondenEmail,
       antwoorden[4] || '-',
       antwoorden[5] || '-',
-      antwoorden[6] || 'Op aanvraag'
+      antwoorden[12] || 'Op aanvraag'
+    );
+
+    var onderwerp = 'Offerte & Bevestiging [' + opdrachtId + '] — Ferro Marketing';
+    var tekstBericht = 'Beste ' + contactpersoon + ', bedankt voor je aanvraag (' + opdrachtId + ') bij Ferro Marketing voor ' + bedrijfsnaam + '. In de bijlage vind je de PDF-offerte.';
+    var inhoudHtml = `
+      <p>Beste <strong>${contactpersoon}</strong>,</p>
+      <p>Bedankt voor het vertrouwen in <strong>Ferro Marketing</strong>. We hebben jullie projectaanvraag voor <strong>${bedrijfsnaam}</strong> geregistreerd en direct een gepersonaliseerd voorstel opgesteld.</p>
+      
+      <table width="100%" cellpadding="10" cellspacing="0" border="0" style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; margin: 20px 0; font-size: 14px;">
+        <tr>
+          <td style="color: #64748b; border-bottom: 1px solid #e2e8f0;">Referentienummer</td>
+          <td align="right" style="font-weight: bold; color: #0f172a; border-bottom: 1px solid #e2e8f0;">${opdrachtId}</td>
+        </tr>
+        <tr>
+          <td style="color: #64748b; border-bottom: 1px solid #e2e8f0;">Bedrijfsnaam</td>
+          <td align="right" style="font-weight: bold; color: #0f172a; border-bottom: 1px solid #e2e8f0;">${bedrijfsnaam}</td>
+        </tr>
+        <tr>
+          <td style="color: #64748b;">Status</td>
+          <td align="right" style="font-weight: bold; color: #2563eb;">Offerte verzonden (zie bijlage)</td>
+        </tr>
+      </table>
+
+      <p style="font-size: 14px; color: #475569;">Je vindt de officiële <strong>PDF-offerte</strong> in de bijlage van deze e-mail of direct online via onderstaande knop. Onze projectmanager neemt binnen <strong>24 uur</strong> contact op.</p>
+    `;
+    var htmlBericht = maakHtmlTemplate(
+      'Jullie offerte staat klaar',
+      'OFFERTE VERZONDEN',
+      '#2563eb',
+      1,
+      inhoudHtml,
+      '📄 Bekijk Offerte PDF Online',
+      offerteResultaat.pdfUrl
     );
 
     // Verstuur PDF-offerte naar de klant
@@ -319,23 +389,27 @@ function bijStatusWijziging(e) {
       sheet.getRange(rij, 16).setValue(opdrachtId);
     }
 
-    var onderwerp = 'Status-update [' + opdrachtId + ']: ' + nieuweStatus + ' - Ferro Marketing';
+    var onderwerp = 'Status-update [' + opdrachtId + ']: ' + nieuweStatus + ' — Ferro Marketing';
     var badgeKleur = '#2563eb';
     var titel = 'Status-update (' + opdrachtId + ')';
+    var stapNummer = 1;
     var extraUitleg = '';
 
     if (nieuweStatus === 'In behandeling') {
       badgeKleur = '#d97706';
-      titel = 'We zijn gestart met jullie project!';
-      extraUitleg = 'Ons creatieve team is momenteel actief bezig met het uitwerken van de opdracht voor <strong>' + bedrijfsnaam + '</strong>.';
+      titel = 'We zijn gestart met jullie campagne!';
+      stapNummer = 2;
+      extraUitleg = 'Goed nieuws: ons creatieve team is officieel begonnen met de uitwerking van het project voor <strong>' + bedrijfsnaam + '</strong> (' + opdrachtId + ').';
     } else if (nieuweStatus === 'Geblokkeerd') {
       badgeKleur = '#dc2626';
-      titel = 'Actie of aanvullende informatie nodig';
-      extraUitleg = 'De voortgang voor <strong>' + bedrijfsnaam + '</strong> staat tijdelijk stil omdat we nog een vraag of extra gegevens nodig hebben. We nemen zo snel mogelijk contact op!';
+      titel = 'Aanvullende informatie nodig';
+      stapNummer = 2;
+      extraUitleg = 'De voortgang voor <strong>' + bedrijfsnaam + '</strong> (' + opdrachtId + ') staat tijdelijk op pauze omdat we nog een vraag of extra input nodig hebben. We nemen vandaag contact op.';
     } else if (nieuweStatus === 'Afgerond') {
       badgeKleur = '#16a34a';
-      titel = 'Goed nieuws: jullie project is afgerond!';
-      extraUitleg = 'Het project voor <strong>' + bedrijfsnaam + '</strong> is helemaal klaar! We sturen de definitieve bestanden en oplevering zo snel mogelijk jullie kant op.';
+      titel = 'Jullie project is succesvol opgeleverd!';
+      stapNummer = 3;
+      extraUitleg = 'Alle onderdelen voor <strong>' + bedrijfsnaam + '</strong> (' + opdrachtId + ') zijn afgerond en gecontroleerd. Bedankt voor de fijne samenwerking!';
     } else {
       return;
     }
@@ -343,12 +417,13 @@ function bijStatusWijziging(e) {
     var tekstBericht = 'Beste ' + contactpersoon + ', de status van jullie aanvraag (' + bedrijfsnaam + ') is gewijzigd naar: ' + nieuweStatus + '.';
     var inhoudHtml = `
       <p>Beste <strong>${contactpersoon}</strong>,</p>
-      <p>Er is een nieuwe status-update voor jullie opdracht bij Ferro Marketing:</p>
-      <div style="background-color: #f8fafc; border-left: 4px solid ${badgeKleur}; padding: 14px 16px; margin: 16px 0; border-radius: 4px;">
+      <p>Hierbij een automatische voortgangsupdate vanuit ons projectbeheersysteem:</p>
+      <div style="background-color: #f8fafc; border-left: 4px solid ${badgeKleur}; padding: 16px 18px; margin: 20px 0; border-radius: 6px; font-size: 14px; color: #1e293b;">
         ${extraUitleg}
       </div>
+      <p style="font-size: 14px; color: #64748b;">Je kunt het verloop van je opdracht hierboven in de voortgangsbalk volgen.</p>
     `;
-    var htmlBericht = maakHtmlTemplate(titel, nieuweStatus.toUpperCase(), badgeKleur, inhoudHtml);
+    var htmlBericht = maakHtmlTemplate(titel, nieuweStatus.toUpperCase(), badgeKleur, stapNummer, inhoudHtml, '', '');
 
     MailApp.sendEmail({
       to: klantEmail,
@@ -400,7 +475,6 @@ function maakOffertePdf(opdrachtId, bedrijfsnaam, contactpersoon, email, kanalen
   var pdfBlob = kopieBestand.getAs(MimeType.PDF).setName(kopieNaam + '.pdf');
   var pdfBestand = offerteMap.createFile(pdfBlob);
 
-  // Verwijder tijdelijk Google Doc-bestand zodat alleen de PDF overblijft
   kopieBestand.setTrashed(true);
 
   return {
@@ -415,18 +489,15 @@ function maakOffertePdf(opdrachtId, bedrijfsnaam, contactpersoon, email, kanalen
 function voerAutomatischeTestUit() {
   Logger.log('Start automatische backend-test...');
 
-  // Test 1: E-mailvalidatie
   if (isGeldigEmail('klant@ferromarketing.nl') && !isGeldigEmail('geen-geldig-adres')) {
     Logger.log('✅ Test 1 geslaagd: E-mailvalidatie werkt.');
   } else {
     Logger.log('❌ Test 1 gefaald!');
   }
 
-  // Test 2: Prijs- en BTW-berekening
   var b = berekenOfferteBedragen('€ 500');
   Logger.log('✅ Test 2 geslaagd: Subtotaal=' + b.subtotaal + ', BTW=' + b.btw + ', Totaal=' + b.totaal);
 
-  // Test 3: Lastig geval zonder scherm (ongeldig e-mailadres wordt gelogd zonder crash)
   bijFormulierInzending({ values: [new Date(), 'Testbedrijf Zonder Scherm', 'Tester', 'ongeldig_email'] });
   Logger.log('✅ Test 3 geslaagd: Ongeldige inzending veilig afgehandeld in Foutlogboek.');
 }
@@ -483,7 +554,8 @@ function richtDatabaseIn() {
   sheet.setRowHeight(1, 34);
   sheet.setFrozenRows(1);
 
-  // 3. Zet een strak dropdown-menu op Kolom N (Status) voor rij 2 t/m 100
+  // 3. Schoon oude dropdowns op uit O, P en Q en zet dropdown op Kolom N (Status)
+  sheet.getRange(2, 15, 99, 3).clearDataValidations();
   var statusRegel = SpreadsheetApp.newDataValidation()
     .requireValueInList(['Offerte verzonden', 'In behandeling', 'Geblokkeerd', 'Afgerond', 'Duplicaat genegeerd'], true)
     .setAllowInvalid(false)
@@ -496,9 +568,8 @@ function richtDatabaseIn() {
     dash = ss.insertSheet('Dashboard');
   }
   dash.clear();
-  dash.setHiddenGridlines(true); // Verbergt standaard Excel-rasterlijnen voor een strakke app-look
+  dash.setHiddenGridlines(true);
 
-  // Verwijder eventuele oude grafieken eerst
   var oudeGrafieken = dash.getCharts();
   for (var c = 0; c < oudeGrafieken.length; c++) {
     dash.removeChart(oudeGrafieken[c]);
@@ -508,18 +579,16 @@ function richtDatabaseIn() {
   var subtotaalOmzet = berekenTotaleOmzet();
   var omzetInclBtw = subtotaalOmzet * 1.21;
 
-  // Kolombreedtes instellen voor perfecte marges en kaart-layout
-  dash.setColumnWidth(1, 24);   // Linker marge
-  dash.setColumnWidth(2, 220);  // Kaart 1 / Tabel kolom 1
-  dash.setColumnWidth(3, 24);   // Tussenruimte
-  dash.setColumnWidth(4, 220);  // Kaart 2 / Tabel kolom 2
-  dash.setColumnWidth(5, 24);   // Tussenruimte
-  dash.setColumnWidth(6, 220);  // Kaart 3 / Tabel kolom 3
-  dash.setColumnWidth(7, 24);   // Tussenruimte
-  dash.setColumnWidth(8, 220);  // Kaart 4
-  dash.setColumnWidth(9, 24);   // Rechter marge
+  dash.setColumnWidth(1, 24);
+  dash.setColumnWidth(2, 220);
+  dash.setColumnWidth(3, 24);
+  dash.setColumnWidth(4, 220);
+  dash.setColumnWidth(5, 24);
+  dash.setColumnWidth(6, 220);
+  dash.setColumnWidth(7, 24);
+  dash.setColumnWidth(8, 220);
+  dash.setColumnWidth(9, 24);
 
-  // Top-banner
   dash.setRowHeight(1, 16);
   dash.getRange('B2:H2').merge()
     .setValue('  FERRO MARKETING  |  EXECUTIVE CRM & PIPELINE DASHBOARD')
@@ -531,7 +600,6 @@ function richtDatabaseIn() {
   dash.setRowHeight(2, 46);
   dash.setRowHeight(3, 16);
 
-  // 4 KPI-KAARTEN (Rij 4 = Label, Rij 5 = Groot Cijfer)
   dash.setRowHeight(4, 26);
   dash.setRowHeight(5, 44);
 
@@ -568,7 +636,6 @@ function richtDatabaseIn() {
 
   dash.setRowHeight(6, 22);
 
-  // PIPELINE DETAILTABEL (Kolom B t/m D, Rij 7 t/m 12)
   dash.getRange('B7:D7').setValues([['Pipeline Status', 'Aantal', 'Aandeel (%)']]);
   dash.getRange('B7:D7')
     .setBackground('#1e293b')
@@ -595,7 +662,6 @@ function richtDatabaseIn() {
   dash.getRange('C8:C12').setHorizontalAlignment('center').setFontWeight('bold');
   dash.getRange('D8:D12').setHorizontalAlignment('center').setNumberFormat('0.0%');
 
-  // AUTOMATISCH RINGDIAGRAM RECHTS NAAST DE TABEL (Kolom F t/m H)
   var chart = dash.newChart()
     .setChartType(Charts.ChartType.PIE)
     .addRange(dash.getRange('B7:C12'))
@@ -637,9 +703,9 @@ function doPost(e) {
       data.omschrijving,
       data.budget
     ]]);
-    sheet.getRange(nieuweRij, 14).setValue('Offerte verzonden'); // Kolom N (status)
-    sheet.getRange(nieuweRij, 15).setValue('Offerte verzonden'); // Kolom O (laatst gemaild)
-    sheet.getRange(nieuweRij, 16).setValue(opdrachtId);          // Kolom P (Opdracht-ID)
+    sheet.getRange(nieuweRij, 14).setValue('Offerte verzonden');
+    sheet.getRange(nieuweRij, 15).setValue('Offerte verzonden');
+    sheet.getRange(nieuweRij, 16).setValue(opdrachtId);
 
     var offerteResultaat = maakOffertePdf(
       opdrachtId,
@@ -651,15 +717,23 @@ function doPost(e) {
       data.budget
     );
 
-    sheet.getRange(nieuweRij, 17).setValue(offerteResultaat.pdfUrl); // Kolom Q (Drive-link)
+    sheet.getRange(nieuweRij, 17).setValue(offerteResultaat.pdfUrl);
     kleurStatusRij(sheet, nieuweRij, 'Offerte verzonden');
 
-    var onderwerp = 'Bevestiging & Offerte Ferro Marketing (' + opdrachtId + ')';
+    var onderwerp = 'Offerte & Bevestiging [' + opdrachtId + '] — Ferro Marketing';
     var inhoudHtml = `
       <p>Beste <strong>${data.contactpersoon}</strong>,</p>
-      <p>Bedankt voor je aanvraag via onze website voor <strong>${data.bedrijfsnaam}</strong>! Onder referentienummer <strong>${opdrachtId}</strong> hebben wij direct een gepersonaliseerde offerte voor je opgesteld (zie bijlage).</p>
+      <p>Bedankt voor je aanvraag via onze website voor <strong>${data.bedrijfsnaam}</strong>! Onder referentienummer <strong>${opdrachtId}</strong> hebben wij direct een gepersonaliseerde offerte voor je opgesteld (zie bijlage of knop hieronder).</p>
     `;
-    var htmlBericht = maakHtmlTemplate('Offerte & Bevestiging (' + opdrachtId + ')', 'WEBSITE AANVRAAG', '#2563eb', inhoudHtml);
+    var htmlBericht = maakHtmlTemplate(
+      'Jullie offerte staat klaar',
+      'WEBSITE AANVRAAG',
+      '#2563eb',
+      1,
+      inhoudHtml,
+      '📄 Bekijk Offerte PDF Online',
+      offerteResultaat.pdfUrl
+    );
 
     MailApp.sendEmail({
       to: data.email,
