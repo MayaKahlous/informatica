@@ -3,29 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ferro Marketing — Creatief Reclame- &amp; Groeibureau</title>
-  <meta name="description" content="Ferro Marketing helpt ambitieuze bedrijven groeien met social media campagnes, merkidentiteit en videoproductie. Ontvang binnen 1 minuut een PDF-offerte op maat." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231e3a8a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='bold' font-size='34' fill='%23ffffff'%3EF%3C/text%3E%3C/svg%3E" />
+  <title>Ferro Marketing — Next-Gen Reclame- &amp; Groeibureau</title>
+  <meta name="description" content="Ferro Marketing combineert creatieve campagnes met slimme data. Bereken direct je campagne-impact en ontvang binnen 60 seconden een PDF-offerte." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232563eb'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='bold' font-size='34' fill='%23ffffff'%3EF%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --primary: #1e3a8a;
-      --primary-light: #2563eb;
-      --primary-soft: #eff6ff;
-      --accent: #0ea5e9;
+      --primary: #1d4ed8;
+      --primary-light: #3b82f6;
+      --accent: #06b6d4;
+      --purple: #6366f1;
       --success: #10b981;
-      --dark: #0f172a;
-      --dark-card: #1e293b;
-      --text: #334155;
-      --muted: #64748b;
       --bg: #f8fafc;
-      --white: #ffffff;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-soft: #475569;
       --border: #e2e8f0;
-      --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 12px 30px rgba(15, 23, 42, 0.08);
-      --shadow-lg: 0 20px 45px rgba(30, 58, 138, 0.14);
+      --shadow: 0 14px 34px rgba(15, 23, 42, 0.07);
+      --shadow-lg: 0 24px 54px rgba(29, 78, 216, 0.16);
+    }
+
+    body.dark {
+      --bg: #070b14;
+      --surface: #0f172a;
+      --surface-alt: #1e293b;
+      --text: #f8fafc;
+      --text-soft: #94a3b8;
+      --border: #1e293b;
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 24px 54px rgba(37, 99, 235, 0.25);
     }
 
     * {
@@ -39,10 +48,24 @@
     }
 
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      color: var(--text);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg);
+      color: var(--text);
       line-height: 1.6;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      overflow-x: hidden;
+    }
+
+    /* Scroll voortgangsbalk */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary-light), var(--accent), var(--purple));
+      z-index: 2000;
+      transition: width 0.1s linear;
     }
 
     /* Navigatie */
@@ -50,55 +73,61 @@
       position: sticky;
       top: 0;
       z-index: 1000;
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
+      transition: background 0.3s ease;
+    }
+
+    body.dark header {
+      background: rgba(7, 11, 20, 0.85);
     }
 
     .nav-container {
-      max-width: 1180px;
+      max-width: 1200px;
       margin: 0 auto;
       padding: 0.9rem 1.5rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 1rem;
     }
 
     .logo {
       display: flex;
       align-items: center;
-      gap: 0.65rem;
+      gap: 0.7rem;
       text-decoration: none;
-      color: var(--dark);
+      color: var(--text);
       font-weight: 800;
       font-size: 1.25rem;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.03em;
     }
 
     .logo-badge {
       width: 38px;
       height: 38px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--primary), var(--primary-light));
-      color: var(--white);
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #ffffff;
       display: grid;
       place-items: center;
       font-weight: 800;
       font-size: 1.15rem;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
     }
 
     nav {
       display: flex;
       align-items: center;
-      gap: 1.5rem;
+      gap: 1.4rem;
     }
 
     nav a {
       text-decoration: none;
-      color: var(--text);
-      font-weight: 500;
-      font-size: 0.92rem;
+      color: var(--text-soft);
+      font-weight: 600;
+      font-size: 0.9rem;
       transition: color 0.2s;
     }
 
@@ -106,56 +135,96 @@
       color: var(--primary-light);
     }
 
+    .theme-btn {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1rem;
+      display: grid;
+      place-items: center;
+      transition: transform 0.2s;
+    }
+
+    .theme-btn:hover {
+      transform: scale(1.06);
+    }
+
     .nav-cta {
-      background: var(--primary);
-      color: var(--white) !important;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #ffffff !important;
       padding: 0.6rem 1.2rem;
-      border-radius: 9px;
-      font-weight: 600 !important;
-      transition: background 0.2s, transform 0.2s !important;
+      border-radius: 10px;
+      font-weight: 700 !important;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.28);
+      transition: transform 0.2s, box-shadow 0.2s !important;
     }
 
     .nav-cta:hover {
-      background: var(--primary-light);
-      transform: translateY(-1px);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.4);
     }
 
     .mobile-toggle {
       display: none;
-      background: none;
+      background: var(--surface-alt);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.45rem 0.7rem;
+      color: var(--text);
+      border-radius: 9px;
+      padding: 0.45rem 0.75rem;
       font-size: 1.2rem;
       cursor: pointer;
-      color: var(--dark);
     }
 
-    /* Hero Sectie */
+    /* Hero Sectie met bewegende lichtgloed */
     .hero {
-      background: radial-gradient(circle at top right, #2563eb 0%, #1e3a8a 45%, #0f172a 100%);
-      color: var(--white);
-      padding: 5.5rem 1.5rem 4.5rem;
-      text-align: center;
       position: relative;
+      background: radial-gradient(circle at 80% 20%, #2563eb 0%, #1e3a8a 42%, #070b14 100%);
+      color: #ffffff;
+      padding: 6rem 1.5rem 5rem;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(6, 182, 212, 0.28), transparent 70%);
+      top: -140px;
+      left: -100px;
+      animation: floatGlow 8s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    @keyframes floatGlow {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(60px, 40px) scale(1.15); }
     }
 
     .hero-inner {
-      max-width: 860px;
+      position: relative;
+      max-width: 880px;
       margin: 0 auto;
+      z-index: 1;
     }
 
     .hero-pill {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.55rem;
       background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      padding: 0.4rem 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 0.42rem 1.05rem;
       border-radius: 999px;
       font-size: 0.85rem;
       font-weight: 600;
-      margin-bottom: 1.35rem;
+      margin-bottom: 1.4rem;
     }
 
     .pulse-dot {
@@ -163,22 +232,28 @@
       height: 8px;
       border-radius: 50%;
       background: #34d399;
-      box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.25);
+      box-shadow: 0 0 0 5px rgba(52, 211, 153, 0.25);
     }
 
     .hero h1 {
-      font-size: clamp(2.2rem, 4.8vw, 3.55rem);
+      font-size: clamp(2.3rem, 5vw, 3.85rem);
       font-weight: 800;
-      line-height: 1.13;
-      letter-spacing: -0.03em;
-      margin-bottom: 1.25rem;
+      line-height: 1.1;
+      letter-spacing: -0.035em;
+      margin-bottom: 1.3rem;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #60a5fa, #38bdf8, #a5f3fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .hero p {
-      font-size: 1.14rem;
+      font-size: 1.15rem;
       color: rgba(255, 255, 255, 0.88);
-      max-width: 660px;
-      margin: 0 auto 2.2rem;
+      max-width: 670px;
+      margin: 0 auto 2.3rem;
     }
 
     .hero-buttons {
@@ -189,30 +264,30 @@
     }
 
     .btn-primary {
-      background: var(--white);
-      color: var(--primary);
+      background: #ffffff;
+      color: #0f172a;
       text-decoration: none;
-      padding: 0.9rem 1.85rem;
-      border-radius: 10px;
-      font-weight: 700;
+      padding: 0.95rem 1.9rem;
+      border-radius: 12px;
+      font-weight: 800;
       font-size: 1rem;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
       transition: transform 0.2s, box-shadow 0.2s;
     }
 
     .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
+      transform: translateY(-3px);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.35);
     }
 
     .btn-secondary {
       background: rgba(255, 255, 255, 0.1);
-      color: var(--white);
+      color: #ffffff;
       border: 1px solid rgba(255, 255, 255, 0.3);
       text-decoration: none;
-      padding: 0.9rem 1.75rem;
-      border-radius: 10px;
-      font-weight: 600;
+      padding: 0.95rem 1.8rem;
+      border-radius: 12px;
+      font-weight: 700;
       font-size: 1rem;
       transition: background 0.2s;
     }
@@ -222,23 +297,23 @@
     }
 
     .stats-bar {
-      max-width: 960px;
-      margin: 3.75rem auto 0;
+      max-width: 980px;
+      margin: 4rem auto 0;
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
       gap: 1.25rem;
-      background: rgba(15, 23, 42, 0.45);
-      backdrop-filter: blur(8px);
+      background: rgba(15, 23, 42, 0.52);
+      backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 16px;
-      padding: 1.4rem 1.5rem;
+      border-radius: 18px;
+      padding: 1.5rem;
     }
 
     .stat-item strong {
       display: block;
-      font-size: 1.55rem;
+      font-size: 1.7rem;
       font-weight: 800;
-      color: var(--white);
+      color: #ffffff;
     }
 
     .stat-item span {
@@ -246,146 +321,229 @@
       color: rgba(255, 255, 255, 0.8);
     }
 
-    /* Vertrauensbalk (Opdrachtgevers) */
-    .trust-strip {
-      background: var(--white);
-      border-bottom: 1px solid var(--border);
-      padding: 1.65rem 1.5rem;
-      text-align: center;
-    }
-
-    .trust-strip p {
-      font-size: 0.82rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      font-weight: 700;
-      margin-bottom: 1rem;
-    }
-
-    .client-logos {
-      max-width: 1040px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 2.25rem;
-      color: #94a3b8;
-      font-weight: 800;
-      font-size: 1.05rem;
-      letter-spacing: 0.04em;
-    }
-
-    /* Algemene Sectie Styling */
+    /* Secties & Reveal Animatie */
     section {
-      max-width: 1180px;
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 5rem 1.5rem;
+      padding: 5.25rem 1.5rem;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     .section-header {
       text-align: center;
-      max-width: 680px;
+      max-width: 690px;
       margin: 0 auto 3.25rem;
     }
 
     .section-tag {
       display: inline-block;
       color: var(--primary-light);
-      background: var(--primary-soft);
-      font-weight: 700;
+      background: rgba(59, 130, 246, 0.12);
+      font-weight: 800;
       font-size: 0.78rem;
       text-transform: uppercase;
-      letter-spacing: 0.07em;
-      padding: 0.35rem 0.85rem;
+      letter-spacing: 0.08em;
+      padding: 0.36rem 0.9rem;
       border-radius: 999px;
       margin-bottom: 0.75rem;
     }
 
     h2 {
-      font-size: clamp(1.8rem, 3.2vw, 2.45rem);
-      color: var(--dark);
+      font-size: clamp(1.85rem, 3.4vw, 2.55rem);
       font-weight: 800;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
       margin-bottom: 0.7rem;
     }
 
     .subtitle {
-      color: var(--muted);
+      color: var(--text-soft);
       font-size: 1.05rem;
     }
 
     /* Diensten */
     .services-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 1.75rem;
     }
 
     .service-card {
-      background: var(--white);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 2.1rem;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      border-radius: 18px;
+      padding: 2.15rem;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, border-color 0.25s ease;
     }
 
     .service-card:hover {
-      transform: translateY(-5px);
-      box-shadow: var(--shadow-md);
-      border-color: #bfdbfe;
+      transform: translateY(-6px);
+      border-color: var(--primary-light);
     }
 
     .service-icon {
-      width: 50px;
-      height: 50px;
-      border-radius: 12px;
-      background: var(--primary-soft);
-      color: var(--primary);
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.14), rgba(6, 182, 212, 0.14));
       display: grid;
       place-items: center;
-      font-size: 1.45rem;
+      font-size: 1.55rem;
       margin-bottom: 1.25rem;
     }
 
     .service-card h3 {
-      font-size: 1.22rem;
-      color: var(--dark);
+      font-size: 1.24rem;
       font-weight: 700;
       margin-bottom: 0.6rem;
     }
 
     .service-card p {
-      color: var(--muted);
+      color: var(--text-soft);
       font-size: 0.95rem;
-      margin-bottom: 1rem;
+      margin-bottom: 1.1rem;
     }
 
     .service-list {
       list-style: none;
       font-size: 0.88rem;
-      color: var(--text);
     }
 
     .service-list li {
-      padding: 0.25rem 0;
+      padding: 0.28rem 0;
     }
 
     .service-list li::before {
       content: "✓ ";
-      color: var(--primary-light);
-      font-weight: 700;
+      color: var(--accent);
+      font-weight: 800;
     }
 
-    /* Portfolio / Cases met Filter */
-    .white-band {
-      background: var(--white);
+    /* Interactieve Campagne Calculator */
+    .band {
+      background: var(--surface);
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
     }
 
+    .calc-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 2.25rem;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    .calc-group {
+      margin-bottom: 1.65rem;
+    }
+
+    .calc-label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .calc-label span {
+      color: var(--primary-light);
+      font-weight: 800;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary-light);
+      height: 8px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .goal-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.6rem;
+    }
+
+    .goal-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.65rem 0.5rem;
+      border-radius: 10px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .goal-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .calc-result {
+      background: linear-gradient(145deg, #0f172a, #1e3a8a);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .calc-result h3 {
+      font-size: 1.1rem;
+      opacity: 0.85;
+      margin-bottom: 1.2rem;
+    }
+
+    .metric-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.85rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .metric-row strong {
+      font-size: 1.35rem;
+      color: #38bdf8;
+    }
+
+    .calc-cta {
+      margin-top: 1.5rem;
+      display: block;
+      text-align: center;
+      background: #ffffff;
+      color: #0f172a;
+      text-decoration: none;
+      padding: 0.85rem 1.2rem;
+      border-radius: 11px;
+      font-weight: 800;
+      transition: transform 0.2s;
+    }
+
+    .calc-cta:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Portfolio Cases + Modal */
     .filter-bar {
       display: flex;
       justify-content: center;
@@ -395,12 +553,13 @@
     }
 
     .filter-btn {
-      background: var(--bg);
+      background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 0.5rem 1.1rem;
+      padding: 0.52rem 1.15rem;
       border-radius: 999px;
-      font-weight: 600;
+      font-family: inherit;
+      font-weight: 700;
       font-size: 0.88rem;
       cursor: pointer;
       transition: all 0.2s;
@@ -409,132 +568,166 @@
     .filter-btn.active,
     .filter-btn:hover {
       background: var(--primary);
-      color: var(--white);
+      color: #ffffff;
       border-color: var(--primary);
     }
 
     .cases-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(305px, 1fr));
       gap: 1.75rem;
     }
 
     .case-card {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 18px;
       overflow: hidden;
-      background: var(--bg);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease;
+      cursor: pointer;
     }
 
     .case-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-md);
+      transform: translateY(-5px);
     }
 
     .case-banner {
-      height: 150px;
+      height: 155px;
       padding: 1.5rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      color: var(--white);
+      color: #ffffff;
     }
 
     .case-banner.blue { background: linear-gradient(135deg, #1e3a8a, #3b82f6); }
-    .case-banner.teal { background: linear-gradient(135deg, #0f766e, #0ea5e9); }
+    .case-banner.teal { background: linear-gradient(135deg, #0f766e, #06b6d4); }
     .case-banner.indigo { background: linear-gradient(135deg, #312e81, #6366f1); }
 
     .case-badge {
       align-self: flex-start;
-      background: rgba(255, 255, 255, 0.2);
-      padding: 0.25rem 0.7rem;
+      background: rgba(255, 255, 255, 0.22);
+      padding: 0.25rem 0.75rem;
       border-radius: 999px;
       font-size: 0.76rem;
       font-weight: 700;
     }
 
     .case-metric {
-      font-size: 1.55rem;
+      font-size: 1.65rem;
       font-weight: 800;
     }
 
     .case-body {
-      padding: 1.5rem;
-      background: var(--white);
+      padding: 1.55rem;
     }
 
     .case-body h3 {
       font-size: 1.15rem;
-      color: var(--dark);
       margin-bottom: 0.45rem;
     }
 
     .case-body p {
       font-size: 0.92rem;
-      color: var(--muted);
+      color: var(--text-soft);
+      margin-bottom: 0.9rem;
     }
 
-    /* Pakketten & Prijzen */
+    .case-link {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--primary-light);
+    }
+
+    /* Case Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 11, 20, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      place-items: center;
+      padding: 1.25rem;
+      z-index: 3000;
+    }
+
+    .modal-backdrop.open {
+      display: grid;
+    }
+
+    .modal-card {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      max-width: 560px;
+      width: 100%;
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1.1rem;
+      right: 1.2rem;
+      background: var(--surface-alt);
+      border: none;
+      color: var(--text);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    /* Pakketten */
     .pricing-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
       gap: 1.75rem;
-      align-items: stretch;
     }
 
     .price-card {
-      background: var(--white);
+      background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 2.2rem 1.85rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: var(--shadow-sm);
       position: relative;
     }
 
     .price-card.featured {
+      background: var(--surface);
       border: 2px solid var(--primary-light);
       box-shadow: var(--shadow-lg);
-      transform: scale(1.02);
     }
 
     .popular-tag {
       position: absolute;
       top: -13px;
       right: 1.5rem;
-      background: var(--primary-light);
-      color: var(--white);
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      color: #ffffff;
       font-size: 0.76rem;
-      font-weight: 700;
-      padding: 0.28rem 0.8rem;
+      font-weight: 800;
+      padding: 0.3rem 0.85rem;
       border-radius: 999px;
     }
 
-    .price-card h3 {
-      font-size: 1.25rem;
-      color: var(--dark);
-    }
-
-    .price-desc {
-      font-size: 0.9rem;
-      color: var(--muted);
-      margin: 0.35rem 0 1.25rem;
-    }
-
     .price-amount {
-      font-size: 2.15rem;
+      font-size: 2.2rem;
       font-weight: 800;
-      color: var(--dark);
-      margin-bottom: 1.25rem;
+      margin: 1rem 0;
     }
 
     .price-amount span {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 500;
-      color: var(--muted);
+      color: var(--text-soft);
     }
 
     .price-features {
@@ -544,8 +737,8 @@
     }
 
     .price-features li {
-      padding: 0.45rem 0;
-      border-bottom: 1px solid #f1f5f9;
+      padding: 0.48rem 0;
+      border-bottom: 1px solid var(--border);
     }
 
     .price-features li::before {
@@ -558,89 +751,47 @@
       display: block;
       text-align: center;
       text-decoration: none;
-      padding: 0.8rem 1.2rem;
-      border-radius: 10px;
+      padding: 0.85rem 1.2rem;
+      border-radius: 11px;
       font-weight: 700;
-      font-size: 0.95rem;
-      border: 1px solid var(--primary);
-      color: var(--primary);
+      border: 1px solid var(--primary-light);
+      color: var(--primary-light);
       transition: all 0.2s;
     }
 
     .price-card.featured .price-btn,
     .price-btn:hover {
       background: var(--primary);
-      color: var(--white);
-    }
-
-    /* Reviews */
-    .reviews-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .review-card {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 1.75rem;
-    }
-
-    .stars {
-      color: #f59e0b;
-      font-size: 1.05rem;
-      margin-bottom: 0.75rem;
-      letter-spacing: 0.1em;
-    }
-
-    .review-card p {
-      font-size: 0.94rem;
-      color: var(--text);
-      font-style: italic;
-      margin-bottom: 1.1rem;
-    }
-
-    .reviewer {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--dark);
-    }
-
-    .reviewer span {
-      display: block;
-      font-weight: 500;
-      color: var(--muted);
+      color: #ffffff;
     }
 
     /* Team */
     .team-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 1.5rem;
     }
 
     .team-card {
-      background: var(--white);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 1.85rem 1.5rem;
+      border-radius: 18px;
+      padding: 1.9rem 1.5rem;
       text-align: center;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease;
     }
 
     .team-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-md);
+      transform: translateY(-5px);
     }
 
     .avatar {
-      width: 68px;
-      height: 68px;
+      width: 70px;
+      height: 70px;
       border-radius: 50%;
       background: linear-gradient(135deg, var(--primary), var(--accent));
-      color: var(--white);
+      color: #ffffff;
       font-weight: 800;
       font-size: 1.35rem;
       display: grid;
@@ -648,28 +799,22 @@
       margin: 0 auto 1rem;
     }
 
-    .team-card h3 {
-      font-size: 1.12rem;
-      color: var(--dark);
-      font-weight: 700;
-    }
-
     .team-role {
       display: inline-block;
       color: var(--primary-light);
-      font-weight: 600;
+      font-weight: 700;
       font-size: 0.85rem;
       margin: 0.25rem 0 0.65rem;
     }
 
     .team-card p {
-      color: var(--muted);
+      color: var(--text-soft);
       font-size: 0.9rem;
     }
 
-    /* FAQ Accordeon */
+    /* FAQ */
     .faq-list {
-      max-width: 800px;
+      max-width: 820px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
@@ -677,9 +822,9 @@
     }
 
     .faq-item {
-      background: var(--white);
+      background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       overflow: hidden;
     }
 
@@ -692,7 +837,7 @@
       font-family: inherit;
       font-size: 1rem;
       font-weight: 700;
-      color: var(--dark);
+      color: var(--text);
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -703,9 +848,9 @@
       max-height: 0;
       overflow: hidden;
       padding: 0 1.4rem;
-      color: var(--muted);
+      color: var(--text-soft);
       font-size: 0.94rem;
-      transition: max-height 0.28s ease, padding 0.28s ease;
+      transition: max-height 0.3s ease, padding 0.3s ease;
     }
 
     .faq-item.open .faq-answer {
@@ -718,45 +863,45 @@
     }
 
     .faq-icon {
-      font-size: 1.3rem;
+      font-size: 1.35rem;
       color: var(--primary-light);
       transition: transform 0.2s ease;
     }
 
-    /* Offerte Formulier */
+    /* Formulier */
     .form-box {
-      max-width: 840px;
+      max-width: 850px;
       margin: 0 auto;
-      background: var(--white);
+      background: #ffffff;
       border: 1px solid var(--border);
-      border-radius: 18px;
+      border-radius: 20px;
       box-shadow: var(--shadow-lg);
       overflow: hidden;
     }
 
     .form-topbar {
-      background: var(--primary-soft);
+      background: #eff6ff;
       border-bottom: 1px solid #dbeafe;
-      padding: 0.9rem 1.5rem;
+      padding: 0.95rem 1.5rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 0.5rem;
       font-size: 0.88rem;
-      color: var(--primary);
-      font-weight: 600;
+      color: #1e3a8a;
+      font-weight: 700;
     }
 
     /* Footer */
     footer {
-      background: var(--dark);
+      background: #070b14;
       color: rgba(255, 255, 255, 0.75);
       padding: 4rem 1.5rem 2rem;
     }
 
     .footer-inner {
-      max-width: 1180px;
+      max-width: 1200px;
       margin: 0 auto;
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -766,18 +911,13 @@
     }
 
     .footer-brand h3 {
-      color: var(--white);
+      color: #ffffff;
       font-size: 1.25rem;
       margin-bottom: 0.65rem;
     }
 
-    .footer-brand p {
-      font-size: 0.92rem;
-      line-height: 1.65;
-    }
-
     .footer-col h4 {
-      color: var(--white);
+      color: #ffffff;
       font-size: 0.98rem;
       margin-bottom: 0.9rem;
     }
@@ -794,15 +934,14 @@
     .footer-col a {
       color: rgba(255, 255, 255, 0.75);
       text-decoration: none;
-      transition: color 0.2s;
     }
 
     .footer-col a:hover {
-      color: var(--white);
+      color: #ffffff;
     }
 
     .footer-bottom {
-      max-width: 1180px;
+      max-width: 1200px;
       margin: 1.5rem auto 0;
       display: flex;
       justify-content: space-between;
@@ -812,7 +951,10 @@
       color: rgba(255, 255, 255, 0.55);
     }
 
-    @media (max-width: 820px) {
+    @media (max-width: 860px) {
+      .calc-box {
+        grid-template-columns: 1fr;
+      }
       .mobile-toggle {
         display: block;
       }
@@ -822,22 +964,20 @@
         top: 100%;
         left: 0;
         right: 0;
-        background: var(--white);
+        background: var(--surface);
         flex-direction: column;
         padding: 1.25rem;
         border-bottom: 1px solid var(--border);
-        box-shadow: var(--shadow-md);
       }
       nav.open {
         display: flex;
-      }
-      .price-card.featured {
-        transform: none;
       }
     }
   </style>
 </head>
 <body>
+
+  <div class="scroll-progress" id="scrollProgress"></div>
 
   <!-- Navigatie -->
   <header>
@@ -846,14 +986,15 @@
         <span class="logo-badge">F</span>
         <span>Ferro Marketing</span>
       </a>
-      <button class="mobile-toggle" id="menuBtn" aria-label="Menu openen">☰</button>
+      <button class="mobile-toggle" id="menuBtn" aria-label="Menu">☰</button>
       <nav id="mainNav">
         <a href="#diensten">Diensten</a>
+        <a href="#calculator">ROI Calculator</a>
         <a href="#portfolio">Portfolio</a>
         <a href="#pakketten">Pakketten</a>
-        <a href="#team">Ons Team</a>
-        <a href="#faq">FAQ</a>
-        <a href="#aanvraag" class="nav-cta">Offerte aanvragen</a>
+        <a href="#team">Team</a>
+        <button class="theme-btn" id="themeToggle" title="Wissel donker/licht thema">🌙</button>
+        <a href="#aanvraag" class="nav-cta">Direct Offerte</a>
       </nav>
     </div>
   </header>
@@ -861,238 +1002,255 @@
   <!-- Hero -->
   <div class="hero">
     <div class="hero-inner">
-      <span class="hero-pill"><span class="pulse-dot"></span> Beschikbaar voor nieuwe campagnes in 2026</span>
-      <h1>Creatieve marketing die jouw merk onvergetelijk maakt</h1>
-      <p>Ferro Marketing ontwerpt doelgerichte social media campagnes, pakkende reclamevideo's en sterke merkidentiteiten voor ambitieuze bedrijven.</p>
+      <span class="hero-pill"><span class="pulse-dot"></span> Geautomatiseerde Offerte-Engine Live</span>
+      <h1>Wij bouwen merken die <span class="gradient-text">blijven hangen</span></h1>
+      <p>Van high-impact social media campagnes tot complete merkidentiteiten. Bereken direct jouw verwachte bereik en ontvang binnen 60 seconden een officiële PDF-offerte.</p>
       <div class="hero-buttons">
-        <a href="#aanvraag" class="btn-primary">Direct PDF-offerte ontvangen</a>
-        <a href="#portfolio" class="btn-secondary">Bekijk onze resultaten</a>
+        <a href="#aanvraag" class="btn-primary">Vraag PDF-offerte aan</a>
+        <a href="#calculator" class="btn-secondary">Test Campagne Calculator</a>
       </div>
 
       <div class="stats-bar">
         <div class="stat-item">
-          <strong>&lt; 60 sec</strong>
-          <span>Automatische PDF-offerte per mail</span>
+          <strong data-target="60" data-prefix="< " data-suffix=" sec">&lt; 60 sec</strong>
+          <span>Automatische PDF-offerte</span>
         </div>
         <div class="stat-item">
-          <strong>+185%</strong>
-          <span>Gemiddelde groei in bereik</span>
+          <strong data-target="185" data-prefix="+" data-suffix="%">+185%</strong>
+          <span>Gemiddelde bereikgroei</span>
+        </div>
+        <div class="stat-item">
+          <strong data-target="48" data-suffix="+">48+</strong>
+          <span>Succesvolle campagnes</span>
         </div>
         <div class="stat-item">
           <strong>4,9 / 5 ★</strong>
-          <span>Klanttevredenheid</span>
-        </div>
-        <div class="stat-item">
-          <strong>100% Maatwerk</strong>
-          <span>Afgestemd op huisstijl &amp; doelgroep</span>
+          <span>Klantbeoordeling</span>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Vertrauensbalk -->
-  <div class="trust-strip">
-    <p>Vertrouwd door lokale ondernemers &amp; groeiende merken</p>
-    <div class="client-logos">
-      <span>BAKKERIJ DE ZON</span>
-      <span>•</span>
-      <span>STUDIO NOORD</span>
-      <span>•</span>
-      <span>VELO FIT CLUB</span>
-      <span>•</span>
-      <span>KOFFIEBAR LOKAAL</span>
-      <span>•</span>
-      <span>GREENLEAF DESIGN</span>
-    </div>
-  </div>
-
   <!-- Diensten -->
-  <section id="diensten">
+  <section id="diensten" class="reveal">
     <div class="section-header">
-      <span class="section-tag">Onze Diensten</span>
-      <h2>Alles voor een krachtige marktpositie</h2>
-      <p class="subtitle">Van eerste strategie tot lancering: wij verzorgen het volledige creatieve en technische traject.</p>
+      <span class="section-tag">Onze Expertise</span>
+      <h2>Full-service marketing voor moderne merken</h2>
+      <p class="subtitle">Strategie, creatief ontwerp en slimme automatisering onder één dak.</p>
     </div>
 
     <div class="services-grid">
       <div class="service-card">
         <div class="service-icon">📱</div>
         <h3>Social Media Campagnes</h3>
-        <p>Doelgerichte advertenties en contentkalenders die jouw doelgroep raken op de juiste kanalen.</p>
+        <p>Gerichte campagnes voor Instagram, TikTok en LinkedIn waarmee je jouw doelgroep dagelijks bereikt.</p>
         <ul class="service-list">
-          <li>Instagram, TikTok &amp; LinkedIn strategie</li>
-          <li>Doelgroep- en concurrentieanalyse</li>
-          <li>Maandelijkse prestatierapportage</li>
+          <li>Contentkalenders &amp; advertentiebeheer</li>
+          <li>Doelgroep- en concurrentieonderzoek</li>
+          <li>Data-gedreven optimalisatie</li>
         </ul>
       </div>
       <div class="service-card">
         <div class="service-icon">🎨</div>
         <h3>Merkidentiteit &amp; Huisstijl</h3>
-        <p>Een onderscheidende visuele stijl waardoor klanten jouw bedrijf direct herkennen en vertrouwen.</p>
+        <p>Een onderscheidende visuele stijl die zorgt voor directe herkenning en vertrouwen.</p>
         <ul class="service-list">
           <li>Logo-ontwerp &amp; kleurenpalet</li>
-          <li>Posters, flyers &amp; online banners</li>
-          <li>Compleet merkhandboek (Brand Guide)</li>
+          <li>Posters, banners &amp; social templates</li>
+          <li>Compleet merkhandboek</li>
         </ul>
       </div>
       <div class="service-card">
         <div class="service-icon">🎬</div>
         <h3>Reclamevideo &amp; Copywriting</h3>
-        <p>Korte, overtuigende reclamevideo's en pakkende teksten die kijkers omzetten in klanten.</p>
+        <p>Korte, krachtige video's en wervende teksten die kijkers veranderen in klanten.</p>
         <ul class="service-list">
-          <li>Reels &amp; korte promotievideo's</li>
-          <li>Professionele productfotografie</li>
-          <li>Overtuigende advertentieteksten</li>
+          <li>TikTok &amp; Instagram Reels productie</li>
+          <li>Productfotografie &amp; editing</li>
+          <li>Overtuigende campagne-copy</li>
         </ul>
       </div>
     </div>
   </section>
 
-  <!-- Portfolio / Case Studies -->
-  <div class="white-band" id="portfolio">
-    <section>
+  <!-- Interactieve Campagne & ROI Calculator -->
+  <div class="band" id="calculator">
+    <section class="reveal">
       <div class="section-header">
-        <span class="section-tag">Portfolio &amp; Cases</span>
-        <h2>Bewezen resultaten voor onze klanten</h2>
-        <p class="subtitle">Filter op vakgebied en bekijk hoe wij bedrijven helpen groeien met slimme reclame.</p>
+        <span class="section-tag">Interactieve Tool</span>
+        <h2>Campagne &amp; Bereik Calculator</h2>
+        <p class="subtitle">Stel hieronder je campagne samen en zie direct welk bereik en pakket bij jouw doel passen.</p>
       </div>
 
-      <div class="filter-bar">
-        <button class="filter-btn active" data-filter="all">Alle projecten</button>
-        <button class="filter-btn" data-filter="social">Social Media</button>
-        <button class="filter-btn" data-filter="branding">Merkidentiteit</button>
-        <button class="filter-btn" data-filter="video">Video &amp; Reclame</button>
-      </div>
-
-      <div class="cases-grid">
-        <div class="case-card" data-category="social">
-          <div class="case-banner blue">
-            <span class="case-badge">Social Media Campagne</span>
-            <div class="case-metric">+240% Bereik</div>
+      <div class="calc-box">
+        <div>
+          <div class="calc-group">
+            <div class="calc-label">
+              <label for="budgetRange">Maandelijks advertentiebudget</label>
+              <span id="budgetVal">€ 500</span>
+            </div>
+            <input type="range" id="budgetRange" min="150" max="2500" step="50" value="500" />
           </div>
-          <div class="case-body">
-            <h3>Bakkerij De Zon — Zomercampagne</h3>
-            <p>Met een reeks lokale Instagram-advertenties en winacties trok de bakkerij binnen 3 weken 450 nieuwe klanten naar de winkel.</p>
+
+          <div class="calc-group">
+            <div class="calc-label">
+              <label for="channelRange">Aantal social media kanalen</label>
+              <span id="channelVal">2 kanalen</span>
+            </div>
+            <input type="range" id="channelRange" min="1" max="4" step="1" value="2" />
+          </div>
+
+          <div class="calc-group">
+            <div class="calc-label">
+              <span>Primair campagnedoel</span>
+            </div>
+            <div class="goal-pills">
+              <button type="button" class="goal-btn active" data-mult="1.2" data-pkg="Groei Campagne">Zichtbaarheid</button>
+              <button type="button" class="goal-btn" data-mult="1.0" data-pkg="Groei Campagne">Website Kliks</button>
+              <button type="button" class="goal-btn" data-mult="1.4" data-pkg="Full-Service Maatwerk">Nieuwe Klanten</button>
+            </div>
           </div>
         </div>
 
-        <div class="case-card" data-category="branding">
-          <div class="case-banner teal">
-            <span class="case-badge">Merkidentiteit &amp; Design</span>
-            <div class="case-metric">Volledige Rebrand</div>
+        <div class="calc-result">
+          <div>
+            <h3>Geschatte Campagne-impact / maand</h3>
+            <div class="metric-row">
+              <span>Verwacht bereik</span>
+              <strong id="reachOut">32.400 personen</strong>
+            </div>
+            <div class="metric-row">
+              <span>Geschatte kliks / interacties</span>
+              <strong id="clicksOut">1.450 kliks</strong>
+            </div>
+            <div class="metric-row" style="border: none;">
+              <span>Aanbevolen pakket</span>
+              <strong id="pkgOut" style="font-size: 1.05rem; color: #34d399;">Groei Campagne</strong>
+            </div>
           </div>
-          <div class="case-body">
-            <h3>Velo Fit Club — Nieuwe Huisstijl</h3>
-            <p>Ontwerp van een modern logo, kleurenpalet, sportkleding-prints en promotieposters voor de opening van een nieuwe sportschool.</p>
-          </div>
-        </div>
-
-        <div class="case-card" data-category="video">
-          <div class="case-banner indigo">
-            <span class="case-badge">Video &amp; Reclame</span>
-            <div class="case-metric">3,8x Meer Kliks</div>
-          </div>
-          <div class="case-body">
-            <h3>Koffiebar Lokaal — Promotievideo</h3>
-            <p>Drie korte, sfeervolle TikTok- en Reels-video's die in de eerste week meer dan 28.000 lokale weergaven opleverden.</p>
-          </div>
+          <a href="#aanvraag" class="calc-cta">Vraag offerte aan voor dit plan →</a>
         </div>
       </div>
     </section>
   </div>
 
-  <!-- Pakketten & Prijzen -->
-  <section id="pakketten">
+  <!-- Portfolio -->
+  <section id="portfolio" class="reveal">
     <div class="section-header">
-      <span class="section-tag">Transparante Pakketten</span>
-      <h2>Kies het pakket dat bij jouw doel past</h2>
-      <p class="subtitle">Elk pakket wordt op maat afgestemd op jullie wensen. Vraag hieronder vrijblijvend een exacte offerte aan.</p>
+      <span class="section-tag">Portfolio &amp; Cases</span>
+      <h2>Resultaten waar we trots op zijn</h2>
+      <p class="subtitle">Klik op een projectkaart om de volledige aanpak en cijfers te bekijken.</p>
     </div>
 
-    <div class="pricing-grid">
-      <div class="price-card">
-        <div>
-          <h3>Starter Boost</h3>
-          <p class="price-desc">Ideaal voor startende ondernemers en lokale acties.</p>
-          <div class="price-amount">€ 249 <span>/ eenmalig</span></div>
-          <ul class="price-features">
-            <li>Intake &amp; doelgroepanalyse</li>
-            <li>3 social media posts op maat</li>
-            <li>1 promotieposter of digitale banner</li>
-            <li>2 revisierondes inbegrepen</li>
-          </ul>
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">Alles</button>
+      <button class="filter-btn" data-filter="social">Social Media</button>
+      <button class="filter-btn" data-filter="branding">Merkidentiteit</button>
+      <button class="filter-btn" data-filter="video">Video &amp; Reclame</button>
+    </div>
+
+    <div class="cases-grid">
+      <div class="case-card" data-category="social" data-title="Bakkerij De Zon — Zomercampagne" data-result="+240% lokaal bereik &amp; 450 extra winkelbezoekers" data-detail="Voor Bakkerij De Zon ontwikkelden wij een lokale Instagram- en Facebookcampagne met korte video's van verse zomerproducten en een gerichte kortingsactie binnen een straal van 8 km.">
+        <div class="case-banner blue">
+          <span class="case-badge">Social Media</span>
+          <div class="case-metric">+240% Bereik</div>
         </div>
-        <a href="#aanvraag" class="price-btn">Kies Starter Boost</a>
+        <div class="case-body">
+          <h3>Bakkerij De Zon</h3>
+          <p>Lokale social campagne die binnen drie weken honderden nieuwe klanten opleverde.</p>
+          <span class="case-link">Bekijk case study →</span>
+        </div>
       </div>
 
-      <div class="price-card featured">
-        <span class="popular-tag">Meest gekozen</span>
-        <div>
-          <h3>Groei Campagne</h3>
-          <p class="price-desc">Complete campagne voor maximale zichtbaarheid en nieuwe klanten.</p>
-          <div class="price-amount">€ 549 <span>/ campagne</span></div>
-          <ul class="price-features">
-            <li>Volledige campagnestrategie</li>
-            <li>8 social media posts + 2 korte Reels</li>
-            <li>Huisstijl-templates voor eigen gebruik</li>
-            <li>Advertentie-opzet voor Instagram &amp; TikTok</li>
-            <li>Persoonlijke begeleiding door ons team</li>
-          </ul>
+      <div class="case-card" data-category="branding" data-title="Velo Fit Club — Complete Rebrand" data-result="100% nieuwe merkidentiteit &amp; 180 nieuwe leden" data-detail="Wij ontwierpen een krachtig nieuw logo, kleurenpalet, sportkleding-prints, posters en social media templates waarmee Velo Fit Club zich direct onderscheidde in de regio.">
+        <div class="case-banner teal">
+          <span class="case-badge">Merkidentiteit</span>
+          <div class="case-metric">Volledige Rebrand</div>
         </div>
-        <a href="#aanvraag" class="price-btn">Kies Groei Campagne</a>
+        <div class="case-body">
+          <h3>Velo Fit Club</h3>
+          <p>Nieuwe huisstijl, logo en promotiemateriaal voor een ambitieuze sportclub.</p>
+          <span class="case-link">Bekijk case study →</span>
+        </div>
       </div>
 
-      <div class="price-card">
-        <div>
-          <h3>Full-Service Maatwerk</h3>
-          <p class="price-desc">Voor merken die hun volledige marketing willen uitbesteden.</p>
-          <div class="price-amount">Op maat <span>/ offerte</span></div>
-          <ul class="price-features">
-            <li>Complete merkidentiteit &amp; Brand Guide</li>
-            <li>Professionele videoproductie op locatie</li>
-            <li>Doorlopend beheer van alle kanalen</li>
-            <li>Maandelijkse evaluatie &amp; optimalisatie</li>
-          </ul>
+      <div class="case-card" data-category="video" data-title="Koffiebar Lokaal — Reels Serie" data-result="28.000+ weergaven &amp; 3,8x hogere doorklikratio" data-detail="Drie snelle, sfeervolle TikTok- en Instagram Reels-video's met pakkende hooks en copywriting zorgden in de eerste week voor een explosie aan online interactie.">
+        <div class="case-banner indigo">
+          <span class="case-badge">Video &amp; Reclame</span>
+          <div class="case-metric">3,8x Meer Kliks</div>
         </div>
-        <a href="#aanvraag" class="price-btn">Vraag maatwerk aan</a>
+        <div class="case-body">
+          <h3>Koffiebar Lokaal</h3>
+          <p>Korte promotievideo's en advertentieteksten die de aandacht direct vasthouden.</p>
+          <span class="case-link">Bekijk case study →</span>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Klantreviews -->
-  <div class="white-band">
-    <section>
+  <!-- Pakketten -->
+  <div class="band" id="pakketten">
+    <section class="reveal">
       <div class="section-header">
-        <span class="section-tag">Ervaringen</span>
-        <h2>Wat opdrachtgevers over ons zeggen</h2>
+        <span class="section-tag">Pakketten</span>
+        <h2>Transparante bundels op maat</h2>
+        <p class="subtitle">Kies een richtlijn en ontvang hieronder een persoonlijke offerte afgestemd op jullie bedrijf.</p>
       </div>
 
-      <div class="reviews-grid">
-        <div class="review-card">
-          <div class="stars">★★★★★</div>
-          <p>"Binnen één minuut na het invullen van het formulier hadden we al een overzichtelijke PDF-offerte in onze mailbox. De campagne zelf zorgde direct voor meer klanten!"</p>
-          <div class="reviewer">Sander van Dijk <span>Eigenaar, Bakkerij De Zon</span></div>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div>
+            <h3>Starter Boost</h3>
+            <div class="price-amount">€ 249 <span>/ eenmalig</span></div>
+            <ul class="price-features">
+              <li>Intake &amp; doelgroepanalyse</li>
+              <li>3 social media posts op maat</li>
+              <li>1 digitale promotiebanner</li>
+              <li>2 revisierondes inbegrepen</li>
+            </ul>
+          </div>
+          <a href="#aanvraag" class="price-btn">Kies Starter Boost</a>
         </div>
-        <div class="review-card">
-          <div class="stars">★★★★★</div>
-          <p>"Ferro Marketing luisterde goed naar onze huisstijl en doelgroep. De nieuwe visuals en korte video's passen precies bij de uitstraling van onze club."</p>
-          <div class="reviewer">Nina Vermeer <span>Oprichter, Velo Fit Club</span></div>
+
+        <div class="price-card featured">
+          <span class="popular-tag">Meest gekozen</span>
+          <div>
+            <h3>Groei Campagne</h3>
+            <div class="price-amount">€ 549 <span>/ campagne</span></div>
+            <ul class="price-features">
+              <li>Volledige campagnestrategie</li>
+              <li>8 social media posts + 2 Reels</li>
+              <li>Huisstijl-templates op maat</li>
+              <li>Instagram &amp; TikTok advertentie-opzet</li>
+              <li>Persoonlijke projectbegeleiding</li>
+            </ul>
+          </div>
+          <a href="#aanvraag" class="price-btn">Kies Groei Campagne</a>
         </div>
-        <div class="review-card">
-          <div class="stars">★★★★★</div>
-          <p>"Fijne communicatie, creatieve ideeën en snelle oplevering. Echt een aanrader voor bedrijven die hun online zichtbaarheid serieus willen aanpakken."</p>
-          <div class="reviewer">Tom Hendriks <span>Manager, Koffiebar Lokaal</span></div>
+
+        <div class="price-card">
+          <div>
+            <h3>Full-Service Maatwerk</h3>
+            <div class="price-amount">Op maat <span>/ offerte</span></div>
+            <ul class="price-features">
+              <li>Complete merkidentiteit &amp; Brand Guide</li>
+              <li>Videoproductie op locatie</li>
+              <li>Doorlopend beheer van alle kanalen</li>
+              <li>Maandelijkse groeianalyse</li>
+            </ul>
+          </div>
+          <a href="#aanvraag" class="price-btn">Vraag maatwerk aan</a>
         </div>
       </div>
     </section>
   </div>
 
   <!-- Team -->
-  <section id="team">
+  <section id="team" class="reveal">
     <div class="section-header">
-      <span class="section-tag">Het Team</span>
-      <h2>De gezichten achter Ferro Marketing</h2>
-      <p class="subtitle">Vier specialisten met elk hun eigen expertise — samen bouwen we aan jouw merk.</p>
+      <span class="section-tag">Ons Team</span>
+      <h2>De specialisten van Ferro Marketing</h2>
+      <p class="subtitle">Vier gedreven krachten die strategie, design en techniek combineren.</p>
     </div>
 
     <div class="team-grid">
@@ -1106,7 +1264,7 @@
         <div class="avatar">AD</div>
         <h3>Anastasia Damaskou</h3>
         <span class="team-role">Creative Direction</span>
-        <p>Bewaakt de visuele lijn, huisstijl en het creatieve concept achter elke reclamecampagne.</p>
+        <p>Bewaakt de visuele lijn, merkidentiteit en het creatieve concept achter elke reclame.</p>
       </div>
       <div class="team-card">
         <div class="avatar">AK</div>
@@ -1123,47 +1281,43 @@
     </div>
   </section>
 
-  <!-- Veelgestelde vragen -->
-  <div class="white-band" id="faq">
-    <section>
+  <!-- FAQ -->
+  <div class="band" id="faq">
+    <section class="reveal">
       <div class="section-header">
         <span class="section-tag">Veelgestelde Vragen</span>
-        <h2>Duidelijkheid vooraf</h2>
+        <h2>Alles wat je vooraf wilt weten</h2>
       </div>
 
       <div class="faq-list">
         <div class="faq-item">
-          <button class="faq-question">Hoe snel ontvang ik een offerte na mijn aanvraag? <span class="faq-icon">+</span></button>
-          <div class="faq-answer">Direct na het verzenden van het onderstaande formulier genereert ons systeem automatisch een uniek opdracht-ID en ontvangt u binnen enkele seconden een gepersonaliseerde PDF-offerte per e-mail.</div>
+          <button class="faq-question">Hoe werkt de automatische PDF-offerte precies? <span class="faq-icon">+</span></button>
+          <div class="faq-answer">Zodra je het formulier verzendt, verwerkt onze gekoppelde backend jouw gegevens direct in Google Sheets, genereert een uniek Opdracht-ID en stuurt binnen enkele seconden een opgemaakte PDF-offerte naar jouw e-mailadres.</div>
         </div>
         <div class="faq-item">
-          <button class="faq-question">Zit ik na het aanvragen van een offerte ergens aan vast? <span class="faq-icon">+</span></button>
-          <div class="faq-answer">Nee, een offerteaanvraag bij Ferro Marketing is volledig vrijblijvend. Pas nadat u akkoord geeft op het voorstel starten wij met de productie van uw campagne.</div>
+          <button class="faq-question">Is een offerteaanvraag vrijblijvend? <span class="faq-icon">+</span></button>
+          <div class="faq-answer">Ja, helemaal vrijblijvend. Je zit nergens aan vast totdat je zelf akkoord geeft op het voorstel.</div>
         </div>
         <div class="faq-item">
-          <button class="faq-question">Hoeveel revisierondes zijn er inbegrepen? <span class="faq-icon">+</span></button>
-          <div class="faq-answer">Bij al onze opdrachten zijn standaard minimaal twee revisierondes inbegrepen, zodat kleuren, teksten en beelden 100% aansluiten bij jullie wensen.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question">Worden alle bestanden eigendom van ons bedrijf? <span class="faq-icon">+</span></button>
-          <div class="faq-answer">Ja! Na oplevering ontvangt u alle definitieve ontwerpen, video's en bronbestanden in hoge resolutie voor onbeperkt gebruik op jullie eigen kanalen.</div>
+          <button class="faq-question">Hoeveel revisierondes zitten er bij een ontwerp? <span class="faq-icon">+</span></button>
+          <div class="faq-answer">Standaard zijn er minimaal twee revisierondes inbegrepen, zodat elk ontwerp 100% aansluit bij jullie huisstijl.</div>
         </div>
       </div>
     </section>
   </div>
 
   <!-- Offerte Formulier -->
-  <section id="aanvraag">
+  <section id="aanvraag" class="reveal">
     <div class="section-header">
-      <span class="section-tag">Vrijblijvende Aanvraag</span>
-      <h2>Vraag direct een offerte aan</h2>
-      <p class="subtitle">Vul het formulier hieronder in en ontvang binnen enkele seconden je persoonlijke PDF-offerte per e-mail.</p>
+      <span class="section-tag">Direct Starten</span>
+      <h2>Vraag vrijblijvend een offerte aan</h2>
+      <p class="subtitle">Vul hieronder jullie wensen in en ontvang direct je persoonlijke PDF-offerte per e-mail.</p>
     </div>
 
     <div class="form-box">
       <div class="form-topbar">
         <span>⚡ Automatische PDF-offerte &amp; Opdracht-ID actief</span>
-        <span>🔒 Vertrouwelijke gegevensverwerking (AVG)</span>
+        <span>🔒 Vertrouwelijke verwerking (AVG)</span>
       </div>
       <iframe
         src="https://docs.google.com/forms/d/e/1FAIpQLSdhIvF1KGEI6hTAFiCV-YO6FABF03TRd5Rjyogg1sI2IIVm0Q/viewform?embedded=true"
@@ -1183,21 +1337,20 @@
     <div class="footer-inner">
       <div class="footer-brand">
         <h3>Ferro Marketing</h3>
-        <p>Creatief marketing- en reclamebureau voor ambitieuze bedrijven. Wij helpen merken groeien met doordachte campagnes en sterk ontwerp.</p>
+        <p>Creatief marketing- en reclamebureau voor ambitieuze merken. Wij combineren sterk design met slimme automatisering.</p>
       </div>
       <div class="footer-col">
-        <h4>Diensten</h4>
+        <h4>Navigatie</h4>
         <ul>
-          <li><a href="#diensten">Social Media Campagnes</a></li>
-          <li><a href="#diensten">Merkidentiteit &amp; Huisstijl</a></li>
-          <li><a href="#diensten">Reclamevideo &amp; Copy</a></li>
-          <li><a href="#pakketten">Tarieven &amp; Pakketten</a></li>
+          <li><a href="#diensten">Diensten</a></li>
+          <li><a href="#calculator">ROI Calculator</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#pakketten">Pakketten</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Bedrijf</h4>
+        <h4>Over Ons</h4>
         <ul>
-          <li><a href="#portfolio">Portfolio &amp; Cases</a></li>
           <li><a href="#team">Ons Team</a></li>
           <li><a href="#faq">Veelgestelde vragen</a></li>
           <li><a href="#aanvraag">Offerte aanvragen</a></li>
@@ -1208,52 +1361,121 @@
         <ul>
           <li>📍 Nederland</li>
           <li>✉️ info@ferromarketing.nl</li>
-          <li>🕒 Ma – Vr: 09:00 – 17:30</li>
           <li>🏢 KvK: 89412056 (Project)</li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
       <span>&copy; 2026 Ferro Marketing — Maya, Anastasia, Alessandra &amp; Livia.</span>
-      <span>Privacyverklaring • Algemene Voorwaarden</span>
+      <span>Informatica Praktijkopdracht • Frontend + Google Apps Script Backend</span>
     </div>
   </footer>
 
-  <!-- Interactieve JavaScript (Mobiel menu, Portfolio-filter & FAQ) -->
+  <!-- Case Study Modal -->
+  <div class="modal-backdrop" id="caseModal">
+    <div class="modal-card">
+      <button class="modal-close" id="closeModal" aria-label="Sluiten">✕</button>
+      <span class="section-tag">Case Study</span>
+      <h3 id="modalTitle" style="font-size: 1.45rem; margin-bottom: 0.5rem;"></h3>
+      <p id="modalResult" style="font-weight: 800; color: var(--primary-light); margin-bottom: 1rem;"></p>
+      <p id="modalDetail" style="color: var(--text-soft); margin-bottom: 1.5rem;"></p>
+      <a href="#aanvraag" class="nav-cta" id="modalCta" style="display: inline-block; text-decoration: none;">Vergelijkbare campagne aanvragen →</a>
+    </div>
+  </div>
+
   <script>
-    // Mobiel menu toggle
-    const menuBtn = document.getElementById('menuBtn');
-    const mainNav = document.getElementById('mainNav');
-    menuBtn.addEventListener('click', () => {
-      mainNav.classList.toggle('open');
+    // 1. Scroll voortgangsbalk
+    window.addEventListener('scroll', () => {
+      const scrolled = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+      document.getElementById('scrollProgress').style.width = scrolled + '%';
     });
 
-    // Portfolio filter
+    // 2. Dark / Light mode toggle
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      themeToggle.textContent = document.body.classList.contains('dark') ? '☀️' : '🌙';
+    });
+
+    // 3. Mobiel menu
+    document.getElementById('menuBtn').addEventListener('click', () => {
+      document.getElementById('mainNav').classList.toggle('open');
+    });
+
+    // 4. Scroll Reveal animatie
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // 5. Interactieve Campagne Calculator
+    const budgetRange = document.getElementById('budgetRange');
+    const channelRange = document.getElementById('channelRange');
+    const goalBtns = document.querySelectorAll('.goal-btn');
+    let goalMult = 1.2;
+
+    function updateCalc() {
+      const budget = Number(budgetRange.value);
+      const channels = Number(channelRange.value);
+      document.getElementById('budgetVal').textContent = '€ ' + budget.toLocaleString('nl-NL');
+      document.getElementById('channelVal').textContent = channels + (channels === 1 ? ' kanaal' : ' kanalen');
+
+      const reach = Math.round(budget * 48 * (1 + channels * 0.15) * goalMult);
+      const clicks = Math.round(reach * 0.045);
+
+      document.getElementById('reachOut').textContent = reach.toLocaleString('nl-NL') + ' personen';
+      document.getElementById('clicksOut').textContent = clicks.toLocaleString('nl-NL') + ' kliks';
+
+      let pkg = 'Starter Boost';
+      if (budget >= 450 || channels >= 2) pkg = 'Groei Campagne';
+      if (budget >= 1200 || channels >= 4) pkg = 'Full-Service Maatwerk';
+      document.getElementById('pkgOut').textContent = pkg;
+    }
+
+    budgetRange.addEventListener('input', updateCalc);
+    channelRange.addEventListener('input', updateCalc);
+    goalBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        goalBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        goalMult = Number(btn.dataset.mult);
+        updateCalc();
+      });
+    });
+    updateCalc();
+
+    // 6. Portfolio filter + Case Modal
     const filterBtns = document.querySelectorAll('.filter-btn');
     const caseCards = document.querySelectorAll('.case-card');
-
     filterBtns.forEach(btn => {
       btn.addEventListener('click', () => {
         filterBtns.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         const filter = btn.dataset.filter;
-
         caseCards.forEach(card => {
-          if (filter === 'all' || card.dataset.category === filter) {
-            card.style.display = 'block';
-          } else {
-            card.style.display = 'none';
-          }
+          card.style.display = (filter === 'all' || card.dataset.category === filter) ? 'block' : 'none';
         });
       });
     });
 
-    // FAQ accordeon
-    document.querySelectorAll('.faq-question').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const item = btn.parentElement;
-        item.classList.toggle('open');
+    const modal = document.getElementById('caseModal');
+    caseCards.forEach(card => {
+      card.addEventListener('click', () => {
+        document.getElementById('modalTitle').textContent = card.dataset.title;
+        document.getElementById('modalResult').textContent = 'Behaald resultaat: ' + card.dataset.result;
+        document.getElementById('modalDetail').textContent = card.dataset.detail;
+        modal.classList.add('open');
       });
+    });
+    document.getElementById('closeModal').addEventListener('click', () => modal.classList.remove('open'));
+    document.getElementById('modalCta').addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+
+    // 7. FAQ Accordeon
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => btn.parentElement.classList.toggle('open'));
     });
   </script>
 
