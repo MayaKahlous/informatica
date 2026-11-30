@@ -1,5 +1,5 @@
 // =========================================================================
-// FERRO MARKETING — BACKEND & OFFERTE-ENGINE (Google Apps Script)
+// FERRO MARKETING — CREATIVE STUDIO CRM & OFFERTE-ENGINE (Google Apps Script)
 // =========================================================================
 
 var SJABLOON_ID = '1ufL6bjX3YbbbcNEezNkyhMNJpJ8-bSqDLibq9NB6XGM';
@@ -37,9 +37,9 @@ function planOpvolgHerinnering(opdrachtId, bedrijfsnaam, contactpersoon, email, 
       overDrieDagen,
       eindTijd,
       {
-        description: 'Automatische herinnering vanuit Ferro Marketing systeem.\n\n' +
-                     '• Opdracht-ID: ' + opdrachtId + '\n' +
-                     '• Bedrijf: ' + bedrijfsnaam + '\n' +
+        description: 'Automatische herinnering vanuit Ferro Marketing Studio CRM.\n\n' +
+                     '• Dossiernummer: ' + opdrachtId + '\n' +
+                     '• Opdrachtgever: ' + bedrijfsnaam + '\n' +
                      '• Contactpersoon: ' + contactpersoon + ' (' + email + ')\n' +
                      '• Offerte PDF: ' + pdfUrl
       }
@@ -49,71 +49,129 @@ function planOpvolgHerinnering(opdrachtId, bedrijfsnaam, contactpersoon, email, 
   }
 }
 
-// Hulpfunctie: High-end HTML e-mailtemplate in Ferro Marketing website-stijl
-function maakHtmlTemplate(titel, badgeTekst, badgeKleur, stapNummer, inhoudHtml, knopTekst, knopUrl) {
-  var stap1Kleur = stapNummer >= 1 ? '#2563eb' : '#cbd5e1';
-  var stap2Kleur = stapNummer >= 2 ? '#d97706' : '#cbd5e1';
-  var stap3Kleur = stapNummer >= 3 ? '#16a34a' : '#cbd5e1';
+// Hulpfunctie: Flagship Studio HTML e-mailtemplate in Ferro Marketing website-stijl
+function maakHtmlTemplate(eyebrow, titel, subtitel, badgeTekst, badgeKleur, stapNummer, inhoudHtml, knopTekst, knopUrl) {
+  var stap1Kleur = stapNummer >= 1 ? '#3b82f6' : '#cbd5e1';
+  var stap2Kleur = stapNummer >= 2 ? '#f59e0b' : '#cbd5e1';
+  var stap3Kleur = stapNummer >= 3 ? '#8b5cf6' : '#cbd5e1';
+  var stap4Kleur = stapNummer >= 4 ? '#10b981' : '#cbd5e1';
 
   var knopHtml = '';
   if (knopTekst && knopUrl) {
     knopHtml = `
-      <div style="margin: 28px 0 8px; text-align: center;">
-        <a href="${knopUrl}" target="_blank" style="display: inline-block; background-color: #2563eb; color: #ffffff; text-decoration: none; font-weight: bold; font-size: 14px; padding: 14px 28px; border-radius: 8px; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);">
+      <div style="margin: 32px 0 12px; text-align: center;">
+        <a href="${knopUrl}" target="_blank" style="display: inline-block; background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); color: #ffffff; text-decoration: none; font-weight: bold; font-size: 15px; padding: 16px 34px; border-radius: 10px; letter-spacing: 0.3px; box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);">
           ${knopTekst}
         </a>
+        <p style="margin: 10px 0 0; font-size: 12px; color: #64748b;">Direct te openen in uw browser of als bijlage bij deze e-mail</p>
       </div>
     `;
   }
 
   return `
-    <div style="background-color: #f1f5f9; padding: 32px 16px; font-family: 'Segoe UI', Arial, sans-serif;">
-      <div style="max-width: 600px; margin: 0 auto; background-color: #ffffff; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08); border: 1px solid #e2e8f0;">
+    <div style="background-color: #0b1120; padding: 36px 14px; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+      <div style="max-width: 650px; margin: 0 auto; background-color: #ffffff; border-radius: 18px; overflow: hidden; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45); border: 1px solid #1e293b;">
         
-        <div style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #ffffff; padding: 32px 28px; text-align: left; border-bottom: 3px solid #2563eb;">
+        <!-- TOP ACCENT BAR -->
+        <div style="height: 5px; background: linear-gradient(90deg, #2563eb 0%, #38bdf8 50%, #8b5cf6 100%);"></div>
+
+        <!-- STUDIO HERO HEADER -->
+        <div style="background: linear-gradient(145deg, #090d16 0%, #111827 60%, #1e293b 100%); color: #ffffff; padding: 36px 32px 32px;">
           <table width="100%" cellpadding="0" cellspacing="0" border="0">
             <tr>
-              <td>
-                <span style="font-size: 20px; font-weight: 800; letter-spacing: 1.5px; color: #ffffff;">FERRO <span style="color: #3b82f6;">MARKETING</span></span>
-                <p style="margin: 4px 0 0; font-size: 12px; color: #94a3b8; letter-spacing: 0.5px;">CREATIVE AGENCY &amp; CAMPAIGN STUDIO</p>
+              <td valign="top">
+                <span style="font-size: 22px; font-weight: 900; letter-spacing: 2px; color: #ffffff;">FERRO <span style="color: #38bdf8;">MARKETING</span></span>
+                <p style="margin: 5px 0 0; font-size: 11px; color: #94a3b8; letter-spacing: 1.4px; text-transform: uppercase;">Brand Identity &bull; Poster Design &bull; Campaign Studio</p>
               </td>
-              <td align="right">
-                <span style="display: inline-block; background-color: ${badgeKleur}; color: #ffffff; padding: 6px 14px; border-radius: 999px; font-size: 11px; font-weight: bold; letter-spacing: 0.8px;">
+              <td align="right" valign="top">
+                <span style="display: inline-block; background-color: ${badgeKleur}; color: #ffffff; padding: 7px 15px; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: 0.9px; text-transform: uppercase;">
                   ${badgeTekst}
                 </span>
               </td>
             </tr>
           </table>
+
+          <div style="margin-top: 28px; padding-top: 24px; border-top: 1px solid rgba(148, 163, 184, 0.18);">
+            <p style="margin: 0 0 8px; font-size: 12px; font-weight: 700; color: #38bdf8; letter-spacing: 1.2px; text-transform: uppercase;">${eyebrow}</p>
+            <h1 style="margin: 0 0 10px; font-size: 26px; line-height: 1.25; font-weight: 800; color: #ffffff;">${titel}</h1>
+            <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #cbd5e1;">${subtitel}</p>
+          </div>
         </div>
 
-        <div style="background-color: #f8fafc; padding: 16px 28px; border-bottom: 1px solid #e2e8f0;">
-          <table width="100%" cellpadding="0" cellspacing="0" border="0" style="font-size: 11px; font-weight: bold; text-align: center;">
+        <!-- 4-STAPPEN CREATIVE PRODUCTION TRACKER -->
+        <div style="background-color: #f8fafc; padding: 20px 28px; border-bottom: 1px solid #e2e8f0;">
+          <p style="margin: 0 0 12px; font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.8px;">Live Studio Voortgang</p>
+          <table width="100%" cellpadding="0" cellspacing="0" border="0" style="font-size: 11px; font-weight: 700; text-align: center;">
             <tr>
-              <td width="33%" style="color: ${stap1Kleur};">
-                <div style="height: 4px; background-color: ${stap1Kleur}; border-radius: 2px; margin-bottom: 6px;"></div>
+              <td width="25%" style="padding-right: 4px; color: ${stap1Kleur};">
+                <div style="height: 5px; background-color: ${stap1Kleur}; border-radius: 3px; margin-bottom: 7px;"></div>
                 1. OFFERTE
               </td>
-              <td width="33%" style="padding: 0 6px; color: ${stap2Kleur};">
-                <div style="height: 4px; background-color: ${stap2Kleur}; border-radius: 2px; margin-bottom: 6px;"></div>
-                2. IN UITVOERING
+              <td width="25%" style="padding: 0 4px; color: ${stap2Kleur};">
+                <div style="height: 5px; background-color: ${stap2Kleur}; border-radius: 3px; margin-bottom: 7px;"></div>
+                2. CONCEPT &amp; SCHETS
               </td>
-              <td width="33%" style="color: ${stap3Kleur};">
-                <div style="height: 4px; background-color: ${stap3Kleur}; border-radius: 2px; margin-bottom: 6px;"></div>
-                3. OPGELEVERD
+              <td width="25%" style="padding: 0 4px; color: ${stap3Kleur};">
+                <div style="height: 5px; background-color: ${stap3Kleur}; border-radius: 3px; margin-bottom: 7px;"></div>
+                3. PRODUCTIE
+              </td>
+              <td width="25%" style="padding-left: 4px; color: ${stap4Kleur};">
+                <div style="height: 5px; background-color: ${stap4Kleur}; border-radius: 3px; margin-bottom: 7px;"></div>
+                4. OPLEVERING
               </td>
             </tr>
           </table>
         </div>
 
-        <div style="padding: 32px 28px; color: #334155; line-height: 1.65; font-size: 15px;">
-          <h2 style="margin: 0 0 16px; color: #0f172a; font-size: 22px; font-weight: 700;">${titel}</h2>
+        <!-- HOOFDINHOUD -->
+        <div style="padding: 36px 32px; color: #334155; line-height: 1.75; font-size: 15px;">
           ${inhoudHtml}
           ${knopHtml}
+
+          <!-- PERSOONLIJKE ONDERTEKENING -->
+          <div style="margin-top: 34px; padding: 22px 24px; background-color: #f8fafc; border-radius: 12px; border: 1px solid #e2e8f0;">
+            <table width="100%" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td>
+                  <p style="margin: 0; font-size: 14px; color: #475569;">Met creatieve en vriendelijke groet,</p>
+                  <p style="margin: 5px 0 2px; font-size: 16px; font-weight: 800; color: #0f172a;">Het Design- &amp; Campagneteam</p>
+                  <p style="margin: 0; font-size: 13px; font-weight: 700; color: #2563eb;">Ferro Marketing &mdash; Poster, Logo &amp; Reclame Studio</p>
+                </td>
+                <td align="right" valign="middle" style="font-size: 12px; color: #64748b;">
+                  <span style="display: inline-block; padding: 6px 12px; background-color: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; font-weight: 600; color: #0f172a;">
+                    Reactie binnen 1 werkdag
+                  </span>
+                </td>
+              </tr>
+            </table>
+          </div>
         </div>
 
-        <div style="background-color: #0f172a; color: #94a3b8; padding: 20px 28px; font-size: 12px; text-align: center;">
-          <p style="margin: 0 0 6px; color: #e2e8f0; font-weight: bold;">Team Ferro Marketing</p>
-          <p style="margin: 0;">Automatisch gegenereerd via Ferro CRM &bull; Vragen? Reageer direct op deze e-mail.</p>
+        <!-- STUDIO USP BALK -->
+        <div style="background-color: #f1f5f9; padding: 18px 28px; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;">
+          <table width="100%" cellpadding="0" cellspacing="0" border="0" style="font-size: 12px; color: #334155; text-align: center;">
+            <tr>
+              <td width="33%" style="padding: 4px;">
+                <strong style="color: #0f172a; display: block;">&#10022; 100% Maatwerk</strong>
+                <span style="color: #64748b; font-size: 11px;">Uniek ontwerp op merkstijl</span>
+              </td>
+              <td width="33%" style="padding: 4px; border-left: 1px solid #cbd5e1; border-right: 1px solid #cbd5e1;">
+                <strong style="color: #0f172a; display: block;">&#10022; Drukklaar &amp; Vector</strong>
+                <span style="color: #64748b; font-size: 11px;">CMYK, PDF, SVG &amp; Social</span>
+              </td>
+              <td width="33%" style="padding: 4px;">
+                <strong style="color: #0f172a; display: block;">&#10022; Persoonlijk Contact</strong>
+                <span style="color: #64748b; font-size: 11px;">Vaste projectbegeleider</span>
+              </td>
+            </tr>
+          </table>
+        </div>
+
+        <!-- DONKERE STUDIO FOOTER -->
+        <div style="background-color: #090d16; color: #94a3b8; padding: 24px 32px; font-size: 12px; text-align: center; line-height: 1.6;">
+          <p style="margin: 0 0 6px; color: #f8fafc; font-weight: 700; letter-spacing: 0.5px;">FERRO MARKETING B.V. &bull; CREATIVE AGENCY</p>
+          <p style="margin: 0 0 8px;">Logo Ontwerp &bull; Campagne Posters &bull; Visuele Identiteit &bull; Online &amp; Print Reclame</p>
+          <p style="margin: 0; color: #64748b; font-size: 11px;">Dit is een geautomatiseerd dossierbericht vanuit onze studio-omgeving. Heeft u vragen? Beantwoord deze e-mail direct.</p>
         </div>
 
       </div>
@@ -237,7 +295,10 @@ function bijFormulierInzending(e) {
     }
 
     var bedrijfsnaam = (antwoorden[1] || 'Onbekend bedrijf').toString().trim();
-    var contactpersoon = (antwoorden[2] || 'klant').toString().trim();
+    var contactpersoon = (antwoorden[2] || 'relatie').toString().trim();
+    var kanalen = (antwoorden[4] || 'Poster-, logo- & campagneontwerp').toString().trim();
+    var omschrijving = (antwoorden[5] || 'Maatwerk ontwerp & reclame-uiting').toString().trim();
+    var budget = (antwoorden[12] || 'Op aanvraag').toString().trim();
 
     // LASTIG GEVAL 1: Geen of ongeldig e-mailadres
     if (gevondenEmail === '' || !isGeldigEmail(gevondenEmail)) {
@@ -264,41 +325,78 @@ function bijFormulierInzending(e) {
       bedrijfsnaam,
       contactpersoon,
       gevondenEmail,
-      antwoorden[4] || '-',
-      antwoorden[5] || '-',
-      antwoorden[12] || 'Op aanvraag'
+      kanalen,
+      omschrijving,
+      budget
     );
 
-    var onderwerp = 'Offerte & Bevestiging [' + opdrachtId + '] — Ferro Marketing';
-    var tekstBericht = 'Beste ' + contactpersoon + ', bedankt voor je aanvraag (' + opdrachtId + ') bij Ferro Marketing voor ' + bedrijfsnaam + '. In de bijlage vind je de PDF-offerte.';
+    var onderwerp = 'Uw persoonlijke offerte & creatief voorstel [' + opdrachtId + '] — Ferro Marketing';
+    var tekstBericht = 'Geachte ' + contactpersoon + ', hartelijk dank voor uw aanvraag (' + opdrachtId + ') namens ' + bedrijfsnaam + ' bij Ferro Marketing. In de bijlage vindt u uw gepersonaliseerde PDF-offerte. Binnen één werkdag nemen wij persoonlijk contact met u op. Met vriendelijke groet, Ferro Marketing.';
     var inhoudHtml = `
-      <p>Beste <strong>${contactpersoon}</strong>,</p>
-      <p>Bedankt voor het vertrouwen in <strong>Ferro Marketing</strong>. We hebben jullie projectaanvraag voor <strong>${bedrijfsnaam}</strong> geregistreerd en direct een gepersonaliseerd voorstel opgesteld.</p>
-      
-      <table width="100%" cellpadding="10" cellspacing="0" border="0" style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; margin: 20px 0; font-size: 14px;">
+      <p style="margin-top: 0;">Geachte <strong>${contactpersoon}</strong>,</p>
+      <p>Hartelijk dank voor uw aanvraag en het vertrouwen dat u in <strong>Ferro Marketing</strong> stelt. Wij vinden het ontzettend leuk om met <strong>${bedrijfsnaam}</strong> mee te denken over een krachtige visuele uitstraling die direct opvalt bij uw doelgroep.</p>
+      <p>Wij hebben uw briefing zorgvuldig geregistreerd in onze ontwerpstudio en direct een gepersonaliseerd offertevoorstel voor u opgesteld. De officiële <strong>PDF-offerte</strong> treft u aan in de bijlage van deze e-mail én via de blauwe knop hieronder.</p>
+
+      <!-- PROJECT- & DOSSIERKAART -->
+      <table width="100%" cellpadding="12" cellspacing="0" border="0" style="background-color: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; margin: 24px 0; font-size: 14px;">
         <tr>
-          <td style="color: #64748b; border-bottom: 1px solid #e2e8f0;">Referentienummer</td>
-          <td align="right" style="font-weight: bold; color: #0f172a; border-bottom: 1px solid #e2e8f0;">${opdrachtId}</td>
+          <td colspan="2" style="background-color: #0f172a; color: #ffffff; font-weight: 700; font-size: 12px; letter-spacing: 0.8px; text-transform: uppercase; border-radius: 10px 10px 0 0;">
+            Overzicht van uw studio-aanvraag
+          </td>
         </tr>
         <tr>
-          <td style="color: #64748b; border-bottom: 1px solid #e2e8f0;">Bedrijfsnaam</td>
-          <td align="right" style="font-weight: bold; color: #0f172a; border-bottom: 1px solid #e2e8f0;">${bedrijfsnaam}</td>
+          <td style="color: #64748b; border-bottom: 1px solid #e2e8f0; width: 42%;">Dossier- &amp; Offertenummer</td>
+          <td align="right" style="font-weight: 800; color: #2563eb; border-bottom: 1px solid #e2e8f0;">${opdrachtId}</td>
         </tr>
         <tr>
-          <td style="color: #64748b;">Status</td>
-          <td align="right" style="font-weight: bold; color: #2563eb;">Offerte verzonden (zie bijlage)</td>
+          <td style="color: #64748b; border-bottom: 1px solid #e2e8f0;">Opdrachtgever</td>
+          <td align="right" style="font-weight: 700; color: #0f172a; border-bottom: 1px solid #e2e8f0;">${bedrijfsnaam}</td>
+        </tr>
+        <tr>
+          <td style="color: #64748b; border-bottom: 1px solid #e2e8f0;">Gewenste uiting / kanaal</td>
+          <td align="right" style="font-weight: 600; color: #0f172a; border-bottom: 1px solid #e2e8f0;">${kanalen}</td>
+        </tr>
+        <tr>
+          <td style="color: #64748b; border-bottom: 1px solid #e2e8f0;">Geldigheid voorstel</td>
+          <td align="right" style="font-weight: 600; color: #0f172a; border-bottom: 1px solid #e2e8f0;">14 dagen na dagtekening</td>
+        </tr>
+        <tr>
+          <td style="color: #64748b;">Huidige dossierstatus</td>
+          <td align="right" style="font-weight: 700; color: #2563eb;">Offerte verzonden &amp; geregistreerd</td>
         </tr>
       </table>
 
-      <p style="font-size: 14px; color: #475569;">Je vindt de officiële <strong>PDF-offerte</strong> in de bijlage van deze e-mail of direct online via onderstaande knop. Onze projectmanager neemt binnen <strong>24 uur</strong> contact op.</p>
+      <!-- WAT KUNT U NU VERWACHTEN -->
+      <div style="background-color: #eff6ff; border-left: 4px solid #2563eb; padding: 18px 20px; border-radius: 8px; margin: 24px 0;">
+        <p style="margin: 0 0 10px; font-weight: 800; color: #0f172a; font-size: 15px;">Hoe wij uw project tot leven brengen — de vervolgstappen:</p>
+        <table width="100%" cellpadding="4" cellspacing="0" border="0" style="font-size: 14px; color: #1e293b;">
+          <tr>
+            <td valign="top" width="26" style="font-weight: 800; color: #2563eb;">01.</td>
+            <td style="padding-bottom: 8px;"><strong>Persoonlijke kennismaking (binnen 1 werkdag):</strong> Een van onze vaste projectbegeleiders neemt contact met u op om uw wensen voor stijl, formaat en uitstraling kort door te spreken.</td>
+          </tr>
+          <tr>
+            <td valign="top" width="26" style="font-weight: 800; color: #2563eb;">02.</td>
+            <td style="padding-bottom: 8px;"><strong>Creatieve schetsfase &amp; moodboard:</strong> Na uw akkoord op de offerte starten onze ontwerpers direct met de eerste visuele concepten voor uw logo, poster of campagne.</td>
+          </tr>
+          <tr>
+            <td valign="top" width="26" style="font-weight: 800; color: #2563eb;">03.</td>
+            <td><strong>Feedbackronde &amp; drukklare oplevering:</strong> Wij verfijnen het ontwerp tot u 100% tevreden bent en leveren alle bestanden zowel drukklaar (CMYK/PDF) als digitaal (SVG/PNG) op.</td>
+          </tr>
+        </table>
+      </div>
+
+      <p style="font-size: 14px; color: #475569;">Heeft u alvast inspiratiebeelden, bestaande huisstijlkleuren of specifieke wensen die u wilt meegeven? Beantwoord dan gerust deze e-mail onder vermelding van uw dossiernummer <strong>${opdrachtId}</strong>.</p>
     `;
+
     var htmlBericht = maakHtmlTemplate(
-      'Jullie offerte staat klaar',
+      'NIEUW CREATIEF DOSSIER',
+      'Uw offertevoorstel staat klaar',
+      'Wij hebben uw briefing voor ' + bedrijfsnaam + ' ontvangen en direct een maatwerkvoorstel opgesteld.',
       'OFFERTE VERZONDEN',
       '#2563eb',
       1,
       inhoudHtml,
-      '📄 Bekijk Offerte PDF Online',
+      '📄 Bekijk Officiële Offerte (PDF)',
       offerteResultaat.pdfUrl
     );
 
@@ -316,9 +414,10 @@ function bijFormulierInzending(e) {
     if (teamEmail && isGeldigEmail(teamEmail)) {
       MailApp.sendEmail({
         to: teamEmail,
-        subject: '[TEAM] Nieuwe offerte verstuurd: ' + bedrijfsnaam + ' (' + opdrachtId + ')',
+        subject: '[STUDIO TEAM] Nieuwe offerte verstuurd: ' + bedrijfsnaam + ' (' + opdrachtId + ')',
         body: 'Nieuwe aanvraag ontvangen van ' + contactpersoon + ' (' + bedrijfsnaam + ', ' + gevondenEmail + ').\n' +
-              'Opdracht-ID: ' + opdrachtId + '\n' +
+              'Dossiernummer: ' + opdrachtId + '\n' +
+              'Gewenste uiting: ' + kanalen + '\n' +
               'Bekijk PDF in Drive: ' + offerteResultaat.pdfUrl
       });
     }
@@ -381,49 +480,107 @@ function bijStatusWijziging(e) {
       return;
     }
 
-    var bedrijfsnaam = rijWaarden[1] || 'jullie project';
-    var contactpersoon = rijWaarden[2] || 'klant';
+    var bedrijfsnaam = rijWaarden[1] || 'uw organisatie';
+    var contactpersoon = rijWaarden[2] || 'relatie';
     var opdrachtId = sheet.getRange(rij, 16).getValue().toString().trim();
     if (!opdrachtId) {
       opdrachtId = maakOpdrachtId(rij);
       sheet.getRange(rij, 16).setValue(opdrachtId);
     }
 
-    var onderwerp = 'Status-update [' + opdrachtId + ']: ' + nieuweStatus + ' — Ferro Marketing';
+    var onderwerp = 'Studio-update [' + opdrachtId + ']: ' + nieuweStatus + ' — Ferro Marketing';
+    var eyebrow = 'DOSSIER UPDATE';
     var badgeKleur = '#2563eb';
-    var titel = 'Status-update (' + opdrachtId + ')';
+    var titel = 'Voortgang van uw ontwerpproject';
+    var subtitel = 'Actuele statusmelding voor dossier ' + opdrachtId + ' (' + bedrijfsnaam + ').';
     var stapNummer = 1;
-    var extraUitleg = '';
+    var boxAchtergrond = '#f8fafc';
+    var hoofdBericht = '';
+    var vervolgBlok = '';
 
     if (nieuweStatus === 'In behandeling') {
+      eyebrow = 'PRODUCTIE GESTART';
       badgeKleur = '#d97706';
-      titel = 'We zijn gestart met jullie campagne!';
+      titel = 'Onze ontwerpers zijn gestart!';
+      subtitel = 'Uw project voor ' + bedrijfsnaam + ' bevindt zich nu officieel in de creatieve ontwerpfase.';
       stapNummer = 2;
-      extraUitleg = 'Goed nieuws: ons creatieve team is officieel begonnen met de uitwerking van het project voor <strong>' + bedrijfsnaam + '</strong> (' + opdrachtId + ').';
+      boxAchtergrond = '#fffbeb';
+      hoofdBericht = 'Goed nieuws! Wij hebben uw opdracht voor <strong>' + bedrijfsnaam + '</strong> (dossiernummer <strong>' + opdrachtId + '</strong>) officieel in productie genomen. Ons team van grafisch ontwerpers en campagnespecialisten is inmiddels gestart met de visuele uitwerking van uw concept.';
+      vervolgBlok = `
+        <p style="margin: 0 0 8px; font-weight: 800; color: #0f172a;">Wat gebeurt er achter de schermen in onze studio?</p>
+        <ul style="margin: 0; padding-left: 20px; color: #334155; font-size: 14px;">
+          <li style="margin-bottom: 6px;"><strong>Concept &amp; Compositie:</strong> Wij vertalen uw briefing naar sterke visuele schetsen, typografie en kleurvoorstellen.</li>
+          <li style="margin-bottom: 6px;"><strong>Kwaliteitscontrole:</strong> Elk ontwerp wordt opgebouwd in haarscherpe vector- en drukresolutie zodat het zowel op groot formaat als online optimaal oogt.</li>
+          <li><strong>Tussentijdse presentatie:</strong> Zodra de eerste conceptversies gereed zijn, ontvangt u van ons een voorstel voor een korte terugkoppeling en eventuele finetuning.</li>
+        </ul>
+      `;
     } else if (nieuweStatus === 'Geblokkeerd') {
+      eyebrow = 'ACTIE OF INPUT VEREIST';
       badgeKleur = '#dc2626';
-      titel = 'Aanvullende informatie nodig';
-      stapNummer = 2;
-      extraUitleg = 'De voortgang voor <strong>' + bedrijfsnaam + '</strong> (' + opdrachtId + ') staat tijdelijk op pauze omdat we nog een vraag of extra input nodig hebben. We nemen vandaag contact op.';
-    } else if (nieuweStatus === 'Afgerond') {
-      badgeKleur = '#16a34a';
-      titel = 'Jullie project is succesvol opgeleverd!';
+      titel = 'Aanvullende informatie nodig voor uw ontwerp';
+      subtitel = 'Wij wachten op een korte aanvulling of goedkeuring om verder te kunnen met dossier ' + opdrachtId + '.';
       stapNummer = 3;
-      extraUitleg = 'Alle onderdelen voor <strong>' + bedrijfsnaam + '</strong> (' + opdrachtId + ') zijn afgerond en gecontroleerd. Bedankt voor de fijne samenwerking!';
+      boxAchtergrond = '#fef2f2';
+      hoofdBericht = 'Om de hoogste ontwerpkwaliteit te garanderen voor <strong>' + bedrijfsnaam + '</strong> (dossiernummer <strong>' + opdrachtId + '</strong>), hebben wij de verdere uitwerking tijdelijk gepauzeerd. Er ontbreekt op dit moment nog een specifiek bestand (zoals een bronlogo, huisstijlkleur, tekst of maatvoering) of een schriftelijk akkoord.';
+      vervolgBlok = `
+        <p style="margin: 0 0 8px; font-weight: 800; color: #0f172a;">Hoe pakken wij dit samen snel op?</p>
+        <ul style="margin: 0; padding-left: 20px; color: #334155; font-size: 14px;">
+          <li style="margin-bottom: 6px;"><strong>Persoonlijk contact vandaag:</strong> Uw vaste projectbegeleider neemt vandaag telefonisch of per e-mail contact met u op om precies aan te geven wat wij nog nodig hebben.</li>
+          <li><strong>Direct reageren mogelijk:</strong> Heeft u al bestanden klaarstaan? U kunt deze eenvoudig als bijlage meesturen door direct op deze e-mail te reageren.</li>
+        </ul>
+      `;
+    } else if (nieuweStatus === 'Afgerond') {
+      eyebrow = 'PROJECT SUCCESVOL OPGELEVERD';
+      badgeKleur = '#16a34a';
+      titel = 'Uw ontwerpproject is opgeleverd!';
+      subtitel = 'Alle ontwerpen en bestanden voor ' + bedrijfsnaam + ' zijn gecontroleerd, goedgekeurd en afgerond.';
+      stapNummer = 4;
+      boxAchtergrond = '#f0fdf4';
+      hoofdBericht = 'Met veel plezier bevestigen wij dat alle werkzaamheden voor <strong>' + bedrijfsnaam + '</strong> (dossiernummer <strong>' + opdrachtId + '</strong>) volledig zijn afgerond en opgeleverd. Wij hopen dat het eindresultaat helemaal aansluit bij de uitstraling die u voor ogen had!';
+      vervolgBlok = `
+        <p style="margin: 0 0 8px; font-weight: 800; color: #0f172a;">Oplevering, archivering &amp; nazorg:</p>
+        <ul style="margin: 0; padding-left: 20px; color: #334155; font-size: 14px;">
+          <li style="margin-bottom: 6px;"><strong>Veilige studio-archivering:</strong> Wij bewaren uw bronbestanden en kleurprofielen veilig in ons archief, zodat nabestellingen of variaties in de toekomst razendsnel geregeld zijn.</li>
+          <li style="margin-bottom: 6px;"><strong>Korte evaluatie:</strong> Binnen enkele dagen neemt uw contactpersoon nog even contact op om te horen hoe de eerste reacties op uw nieuwe uiting zijn.</li>
+          <li><strong>Vervolgcampagne:</strong> Wilt u uw nieuwe stijl doortrekken naar extra posters, social media visuals of drukwerk? Wij denken graag weer met u mee!</li>
+        </ul>
+      `;
     } else {
       return;
     }
 
-    var tekstBericht = 'Beste ' + contactpersoon + ', de status van jullie aanvraag (' + bedrijfsnaam + ') is gewijzigd naar: ' + nieuweStatus + '.';
+    var tekstBericht = 'Geachte ' + contactpersoon + ', de status van uw dossier (' + opdrachtId + ' - ' + bedrijfsnaam + ') bij Ferro Marketing is bijgewerkt naar: ' + nieuweStatus + '. Met vriendelijke groet, Ferro Marketing.';
     var inhoudHtml = `
-      <p>Beste <strong>${contactpersoon}</strong>,</p>
-      <p>Hierbij een automatische voortgangsupdate vanuit ons projectbeheersysteem:</p>
-      <div style="background-color: #f8fafc; border-left: 4px solid ${badgeKleur}; padding: 16px 18px; margin: 20px 0; border-radius: 6px; font-size: 14px; color: #1e293b;">
-        ${extraUitleg}
+      <p style="margin-top: 0;">Geachte <strong>${contactpersoon}</strong>,</p>
+      <p>Middels dit persoonlijke bericht vanuit onze ontwerpstudio houden wij u graag op de hoogte van de voortgang van uw project.</p>
+
+      <!-- GEKLEURDE STATUSKAART -->
+      <div style="background-color: ${boxAchtergrond}; border-left: 5px solid ${badgeKleur}; padding: 20px 22px; margin: 24px 0; border-radius: 10px; border-top: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;">
+        <p style="margin: 0 0 8px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px; color: ${badgeKleur};">
+          Actuele Dossierstatus: ${nieuweStatus} &bull; ${opdrachtId}
+        </p>
+        <p style="margin: 0; font-size: 15px; color: #0f172a; line-height: 1.7;">${hoofdBericht}</p>
       </div>
-      <p style="font-size: 14px; color: #64748b;">Je kunt het verloop van je opdracht hierboven in de voortgangsbalk volgen.</p>
+
+      <!-- CONCRETE VERVOLGSTAPPEN -->
+      <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; padding: 20px 22px; border-radius: 10px; margin: 24px 0;">
+        ${vervolgBlok}
+      </div>
+
+      <p style="font-size: 14px; color: #475569;">Bovenaan deze e-mail ziet u in de <strong>Live Studio Voortgang</strong> precies in welke fase uw dossier zich bevindt. Heeft u vragen of wilt u even sparren met uw ontwerper? Reageer dan gerust direct op deze e-mail.</p>
     `;
-    var htmlBericht = maakHtmlTemplate(titel, nieuweStatus.toUpperCase(), badgeKleur, stapNummer, inhoudHtml, '', '');
+
+    var htmlBericht = maakHtmlTemplate(
+      eyebrow,
+      titel,
+      subtitel,
+      nieuweStatus.toUpperCase(),
+      badgeKleur,
+      stapNummer,
+      inhoudHtml,
+      '',
+      ''
+    );
 
     MailApp.sendEmail({
       to: klantEmail,
@@ -720,25 +877,29 @@ function doPost(e) {
     sheet.getRange(nieuweRij, 17).setValue(offerteResultaat.pdfUrl);
     kleurStatusRij(sheet, nieuweRij, 'Offerte verzonden');
 
-    var onderwerp = 'Offerte & Bevestiging [' + opdrachtId + '] — Ferro Marketing';
+    var onderwerp = 'Uw persoonlijke offerte & creatief voorstel [' + opdrachtId + '] — Ferro Marketing';
     var inhoudHtml = `
-      <p>Beste <strong>${data.contactpersoon}</strong>,</p>
-      <p>Bedankt voor je aanvraag via onze website voor <strong>${data.bedrijfsnaam}</strong>! Onder referentienummer <strong>${opdrachtId}</strong> hebben wij direct een gepersonaliseerde offerte voor je opgesteld (zie bijlage of knop hieronder).</p>
+      <p style="margin-top: 0;">Geachte <strong>${data.contactpersoon}</strong>,</p>
+      <p>Hartelijk dank voor uw aanvraag via onze website namens <strong>${data.bedrijfsnaam}</strong>. Wij hebben uw projectaanvraag geregistreerd onder dossiernummer <strong>${opdrachtId}</strong> en direct een gepersonaliseerd offertevoorstel voor uw poster-, logo- of reclameproject opgesteld.</p>
+      <p>U vindt de volledige offerte in PDF-formaat in de bijlage van deze e-mail of direct via de knop hieronder. Een van onze vaste projectbegeleiders neemt binnen <strong>één werkdag</strong> persoonlijk contact met u op om uw wensen door te spreken.</p>
     `;
+
     var htmlBericht = maakHtmlTemplate(
-      'Jullie offerte staat klaar',
+      'ONLINE STUDIO-AANVRAAG',
+      'Uw offertevoorstel staat klaar',
+      'Wij hebben uw briefing voor ' + data.bedrijfsnaam + ' ontvangen en direct een maatwerkvoorstel opgesteld.',
       'WEBSITE AANVRAAG',
       '#2563eb',
       1,
       inhoudHtml,
-      '📄 Bekijk Offerte PDF Online',
+      '📄 Bekijk Officiële Offerte (PDF)',
       offerteResultaat.pdfUrl
     );
 
     MailApp.sendEmail({
       to: data.email,
       subject: onderwerp,
-      body: 'Beste ' + data.contactpersoon + ', bedankt voor uw aanvraag (' + opdrachtId + '). In de bijlage vindt u uw offerte.',
+      body: 'Geachte ' + data.contactpersoon + ', hartelijk dank voor uw aanvraag (' + opdrachtId + ') bij Ferro Marketing. In de bijlage vindt u uw gepersonaliseerde offerte.',
       htmlBody: htmlBericht,
       attachments: [offerteResultaat.pdfBlob]
     });
