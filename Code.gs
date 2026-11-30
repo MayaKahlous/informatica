@@ -22,11 +22,11 @@ function kleurStatusRij(sheet, rij, status) {
   else if (status === 'Geblokkeerd' || status === 'Duplicaat genegeerd') kleur = '#fee2e2'; // Zacht rood
   else if (status === 'Afgerond') kleur = '#dcfce7';          // Zacht groen
 
-  sheet.getRange(rij, 1, 1, 17).setBackground(kleur);
+  sheet.getRange(rij, 1, 1, 18).setBackground(kleur);
 }
 
 // Hulpfunctie: plant automatisch een opvolg-taak in Google Agenda over 3 dagen
-function planOpvolgHerinnering(opdrachtId, bedrijfsnaam, contactpersoon, email, pdfUrl) {
+function planOpvolgHerinnering(opdrachtId, bedrijfsnaam, contactpersoon, email, pdfUrl, projectMapUrl) {
   try {
     var overDrieDagen = new Date(new Date().getTime() + 3 * 24 * 60 * 60 * 1000);
     overDrieDagen.setHours(10, 0, 0, 0);
@@ -41,7 +41,8 @@ function planOpvolgHerinnering(opdrachtId, bedrijfsnaam, contactpersoon, email, 
                      '• Dossiernummer: ' + opdrachtId + '\n' +
                      '• Opdrachtgever: ' + bedrijfsnaam + '\n' +
                      '• Contactpersoon: ' + contactpersoon + ' (' + email + ')\n' +
-                     '• Offerte PDF: ' + pdfUrl
+                     '• Offerte PDF: ' + pdfUrl + '\n' +
+                     '• Google Drive Projectmap: ' + projectMapUrl
       }
     );
   } catch (agendaFout) {
@@ -50,7 +51,7 @@ function planOpvolgHerinnering(opdrachtId, bedrijfsnaam, contactpersoon, email, 
 }
 
 // Hulpfunctie: Flagship Studio HTML e-mailtemplate in Ferro Marketing website-stijl
-function maakHtmlTemplate(eyebrow, titel, subtitel, badgeTekst, badgeKleur, stapNummer, inhoudHtml, knopTekst, knopUrl) {
+function maakHtmlTemplate(eyebrow, titel, subtitel, badgeTekst, badgeKleur, stapNummer, inhoudHtml, knopTekst, knopUrl, tweedeKnopTekst, tweedeKnopUrl) {
   var stap1Kleur = stapNummer >= 1 ? '#3b82f6' : '#cbd5e1';
   var stap2Kleur = stapNummer >= 2 ? '#f59e0b' : '#cbd5e1';
   var stap3Kleur = stapNummer >= 3 ? '#8b5cf6' : '#cbd5e1';
@@ -58,12 +59,21 @@ function maakHtmlTemplate(eyebrow, titel, subtitel, badgeTekst, badgeKleur, stap
 
   var knopHtml = '';
   if (knopTekst && knopUrl) {
+    var extraKnop = '';
+    if (tweedeKnopTekst && tweedeKnopUrl) {
+      extraKnop = `
+        <a href="${tweedeKnopUrl}" target="_blank" style="display: inline-block; background-color: #0f172a; color: #ffffff; text-decoration: none; font-weight: bold; font-size: 14px; padding: 15px 26px; border-radius: 10px; margin: 6px; border: 1px solid #334155;">
+          ${tweedeKnopTekst}
+        </a>
+      `;
+    }
     knopHtml = `
-      <div style="margin: 32px 0 12px; text-align: center;">
-        <a href="${knopUrl}" target="_blank" style="display: inline-block; background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); color: #ffffff; text-decoration: none; font-weight: bold; font-size: 15px; padding: 16px 34px; border-radius: 10px; letter-spacing: 0.3px; box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);">
+      <div style="margin: 30px 0 12px; text-align: center;">
+        <a href="${knopUrl}" target="_blank" style="display: inline-block; background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); color: #ffffff; text-decoration: none; font-weight: bold; font-size: 14px; padding: 15px 28px; border-radius: 10px; margin: 6px; box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);">
           ${knopTekst}
         </a>
-        <p style="margin: 10px 0 0; font-size: 12px; color: #64748b;">Direct te openen in uw browser of als bijlage bij deze e-mail</p>
+        ${extraKnop}
+        <p style="margin: 10px 0 0; font-size: 12px; color: #64748b;">Open uw offerte of upload uw logo's en briefingbestanden rechtstreeks in uw eigen projectmap</p>
       </div>
     `;
   }
@@ -242,13 +252,31 @@ function berekenTotaleOmzet() {
   return totaal;
 }
 
-// Hulpfunctie: haalt of maakt een eigen map in Google Drive voor alle PDF-offertes
+// Hulpfunctie: haalt of maakt de hoofdmap in Google Drive
 function haalOfMaakOfferteMap() {
   var mappen = DriveApp.getFoldersByName(OFFERTE_MAP_NAAM);
   if (mappen.hasNext()) {
     return mappen.next();
   }
   return DriveApp.createFolder(OFFERTE_MAP_NAAM);
+}
+
+// Hulpfunctie: maakt een eigen gestructureerde klantmap met 3 studio-submappen aan
+function maakKlantProjectMap(opdrachtId, bedrijfsnaam) {
+  var hoofdMap = haalOfMaakOfferteMap();
+  var schoneBedrijfsnaam = (bedrijfsnaam || 'Klant').replace(/[\/\\?%*:|"<>]/g, '-');
+  var klantMap = hoofdMap.createFolder(opdrachtId + ' - ' + schoneBedrijfsnaam);
+
+  // Maak 3 overzichtelijke submappen voor de studio-workflow
+  var briefingMap = klantMap.createFolder('01_Briefing_en_Aanlevering');
+  klantMap.createFolder('02_Concept_en_Schetsen');
+  klantMap.createFolder('03_Drukklaar_en_Vector');
+
+  return {
+    klantMap: klantMap,
+    klantMapUrl: klantMap.getUrl(),
+    briefingMapUrl: briefingMap.getUrl()
+  };
 }
 
 // Hulpfunctie: controleert op dubbele aanvraag binnen 10 minuten
@@ -320,6 +348,8 @@ function bijFormulierInzending(e) {
       return;
     }
 
+    // Maak eigen Google Drive klantmap aan met 3 submappen en genereer daarin de PDF-offerte
+    var projectMappen = maakKlantProjectMap(opdrachtId, bedrijfsnaam);
     var offerteResultaat = maakOffertePdf(
       opdrachtId,
       bedrijfsnaam,
@@ -327,15 +357,16 @@ function bijFormulierInzending(e) {
       gevondenEmail,
       kanalen,
       omschrijving,
-      budget
+      budget,
+      projectMappen.klantMap
     );
 
-    var onderwerp = 'Uw persoonlijke offerte & creatief voorstel [' + opdrachtId + '] — Ferro Marketing';
-    var tekstBericht = 'Geachte ' + contactpersoon + ', hartelijk dank voor uw aanvraag (' + opdrachtId + ') namens ' + bedrijfsnaam + ' bij Ferro Marketing. In de bijlage vindt u uw gepersonaliseerde PDF-offerte. Binnen één werkdag nemen wij persoonlijk contact met u op. Met vriendelijke groet, Ferro Marketing.';
+    var onderwerp = 'Uw persoonlijke offerte & projectmap [' + opdrachtId + '] — Ferro Marketing';
+    var tekstBericht = 'Geachte ' + contactpersoon + ', hartelijk dank voor uw aanvraag (' + opdrachtId + ') namens ' + bedrijfsnaam + ' bij Ferro Marketing. In de bijlage vindt u uw gepersonaliseerde PDF-offerte. Uw eigen projectmap staat klaar op: ' + projectMappen.klantMapUrl;
     var inhoudHtml = `
       <p style="margin-top: 0;">Geachte <strong>${contactpersoon}</strong>,</p>
       <p>Hartelijk dank voor uw aanvraag en het vertrouwen dat u in <strong>Ferro Marketing</strong> stelt. Wij vinden het ontzettend leuk om met <strong>${bedrijfsnaam}</strong> mee te denken over een krachtige visuele uitstraling die direct opvalt bij uw doelgroep.</p>
-      <p>Wij hebben uw briefing zorgvuldig geregistreerd in onze ontwerpstudio en direct een gepersonaliseerd offertevoorstel voor u opgesteld. De officiële <strong>PDF-offerte</strong> treft u aan in de bijlage van deze e-mail én via de blauwe knop hieronder.</p>
+      <p>Wij hebben uw briefing geregistreerd in onze ontwerpstudio, een eigen <strong>Google Drive Projectmap</strong> voor u klaargezet én direct een gepersonaliseerd offertevoorstel opgesteld. De officiële <strong>PDF-offerte</strong> vindt u in de bijlage van deze e-mail en via onderstaande knop.</p>
 
       <!-- PROJECT- & DOSSIERKAART -->
       <table width="100%" cellpadding="12" cellspacing="0" border="0" style="background-color: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; margin: 24px 0; font-size: 14px;">
@@ -362,7 +393,7 @@ function bijFormulierInzending(e) {
         </tr>
         <tr>
           <td style="color: #64748b;">Huidige dossierstatus</td>
-          <td align="right" style="font-weight: 700; color: #2563eb;">Offerte verzonden &amp; geregistreerd</td>
+          <td align="right" style="font-weight: 700; color: #2563eb;">Offerte verzonden &amp; map ingericht</td>
         </tr>
       </table>
 
@@ -376,7 +407,7 @@ function bijFormulierInzending(e) {
           </tr>
           <tr>
             <td valign="top" width="26" style="font-weight: 800; color: #2563eb;">02.</td>
-            <td style="padding-bottom: 8px;"><strong>Creatieve schetsfase &amp; moodboard:</strong> Na uw akkoord op de offerte starten onze ontwerpers direct met de eerste visuele concepten voor uw logo, poster of campagne.</td>
+            <td style="padding-bottom: 8px;"><strong>Uw eigen studio-projectmap:</strong> Via de donkere knop hieronder opent u direct uw projectmap (met de submappen <em>01_Briefing</em>, <em>02_Concept</em> en <em>03_Drukklaar</em>).</td>
           </tr>
           <tr>
             <td valign="top" width="26" style="font-weight: 800; color: #2563eb;">03.</td>
@@ -384,20 +415,20 @@ function bijFormulierInzending(e) {
           </tr>
         </table>
       </div>
-
-      <p style="font-size: 14px; color: #475569;">Heeft u alvast inspiratiebeelden, bestaande huisstijlkleuren of specifieke wensen die u wilt meegeven? Beantwoord dan gerust deze e-mail onder vermelding van uw dossiernummer <strong>${opdrachtId}</strong>.</p>
     `;
 
     var htmlBericht = maakHtmlTemplate(
       'NIEUW CREATIEF DOSSIER',
-      'Uw offertevoorstel staat klaar',
-      'Wij hebben uw briefing voor ' + bedrijfsnaam + ' ontvangen en direct een maatwerkvoorstel opgesteld.',
+      'Uw offertevoorstel & projectmap staan klaar',
+      'Wij hebben uw briefing voor ' + bedrijfsnaam + ' ontvangen, een projectmap ingericht en direct een maatwerkvoorstel opgesteld.',
       'OFFERTE VERZONDEN',
       '#2563eb',
       1,
       inhoudHtml,
       '📄 Bekijk Officiële Offerte (PDF)',
-      offerteResultaat.pdfUrl
+      offerteResultaat.pdfUrl,
+      '📂 Open Studio Projectmap',
+      projectMappen.klantMapUrl
     );
 
     // Verstuur PDF-offerte naar de klant
@@ -414,22 +445,24 @@ function bijFormulierInzending(e) {
     if (teamEmail && isGeldigEmail(teamEmail)) {
       MailApp.sendEmail({
         to: teamEmail,
-        subject: '[STUDIO TEAM] Nieuwe offerte verstuurd: ' + bedrijfsnaam + ' (' + opdrachtId + ')',
+        subject: '[STUDIO TEAM] Nieuwe offerte & map aangemaakt: ' + bedrijfsnaam + ' (' + opdrachtId + ')',
         body: 'Nieuwe aanvraag ontvangen van ' + contactpersoon + ' (' + bedrijfsnaam + ', ' + gevondenEmail + ').\n' +
               'Dossiernummer: ' + opdrachtId + '\n' +
               'Gewenste uiting: ' + kanalen + '\n' +
-              'Bekijk PDF in Drive: ' + offerteResultaat.pdfUrl
+              'Offerte PDF: ' + offerteResultaat.pdfUrl + '\n' +
+              'Projectmap (met submappen): ' + projectMappen.klantMapUrl
       });
     }
 
     // Plan automatisch een opvolg-herinnering over 3 dagen in Google Agenda
-    planOpvolgHerinnering(opdrachtId, bedrijfsnaam, contactpersoon, gevondenEmail, offerteResultaat.pdfUrl);
+    planOpvolgHerinnering(opdrachtId, bedrijfsnaam, contactpersoon, gevondenEmail, offerteResultaat.pdfUrl, projectMappen.klantMapUrl);
 
-    // Sla status, Drive-link en kleurcodering op in de Sheet (Kolom N, O en Q)
+    // Sla status, Drive-links en kleurcodering op in de Sheet (Kolom N, O, Q en R)
     if (sheet && rij >= 2) {
       sheet.getRange(rij, 14).setValue('Offerte verzonden');
       sheet.getRange(rij, 15).setValue('Offerte verzonden');
       sheet.getRange(rij, 17).setValue(offerteResultaat.pdfUrl);
+      sheet.getRange(rij, 18).setValue(projectMappen.klantMapUrl);
       kleurStatusRij(sheet, rij, 'Offerte verzonden');
     }
 
@@ -456,7 +489,6 @@ function bijStatusWijziging(e) {
     var nieuweStatus = e.range.getValue().toString().trim();
     if (!nieuweStatus) return;
 
-    // Kleur de rij direct mee in de sheet
     kleurStatusRij(sheet, rij, nieuweStatus);
 
     // LASTIG GEVAL 3: Dubbele mail voorkomen via Kolom O (kolom 15)
@@ -483,6 +515,7 @@ function bijStatusWijziging(e) {
     var bedrijfsnaam = rijWaarden[1] || 'uw organisatie';
     var contactpersoon = rijWaarden[2] || 'relatie';
     var opdrachtId = sheet.getRange(rij, 16).getValue().toString().trim();
+    var projectMapUrl = sheet.getRange(rij, 18).getValue().toString().trim();
     if (!opdrachtId) {
       opdrachtId = maakOpdrachtId(rij);
       sheet.getRange(rij, 16).setValue(opdrachtId);
@@ -509,7 +542,7 @@ function bijStatusWijziging(e) {
       vervolgBlok = `
         <p style="margin: 0 0 8px; font-weight: 800; color: #0f172a;">Wat gebeurt er achter de schermen in onze studio?</p>
         <ul style="margin: 0; padding-left: 20px; color: #334155; font-size: 14px;">
-          <li style="margin-bottom: 6px;"><strong>Concept &amp; Compositie:</strong> Wij vertalen uw briefing naar sterke visuele schetsen, typografie en kleurvoorstellen.</li>
+          <li style="margin-bottom: 6px;"><strong>Concept &amp; Compositie:</strong> Wij vertalen uw briefing naar sterke visuele schetsen, typografie en kleurvoorstellen in submap <em>02_Concept_en_Schetsen</em>.</li>
           <li style="margin-bottom: 6px;"><strong>Kwaliteitscontrole:</strong> Elk ontwerp wordt opgebouwd in haarscherpe vector- en drukresolutie zodat het zowel op groot formaat als online optimaal oogt.</li>
           <li><strong>Tussentijdse presentatie:</strong> Zodra de eerste conceptversies gereed zijn, ontvangt u van ons een voorstel voor een korte terugkoppeling en eventuele finetuning.</li>
         </ul>
@@ -526,17 +559,17 @@ function bijStatusWijziging(e) {
         <p style="margin: 0 0 8px; font-weight: 800; color: #0f172a;">Hoe pakken wij dit samen snel op?</p>
         <ul style="margin: 0; padding-left: 20px; color: #334155; font-size: 14px;">
           <li style="margin-bottom: 6px;"><strong>Persoonlijk contact vandaag:</strong> Uw vaste projectbegeleider neemt vandaag telefonisch of per e-mail contact met u op om precies aan te geven wat wij nog nodig hebben.</li>
-          <li><strong>Direct reageren mogelijk:</strong> Heeft u al bestanden klaarstaan? U kunt deze eenvoudig als bijlage meesturen door direct op deze e-mail te reageren.</li>
+          <li><strong>Direct aanleveren:</strong> U kunt uw bestanden plaatsen in submap <em>01_Briefing_en_Aanlevering</em> van uw projectmap of direct op deze e-mail reageren.</li>
         </ul>
       `;
     } else if (nieuweStatus === 'Afgerond') {
       eyebrow = 'PROJECT SUCCESVOL OPGELEVERD';
       badgeKleur = '#16a34a';
       titel = 'Uw ontwerpproject is opgeleverd!';
-      subtitel = 'Alle ontwerpen en bestanden voor ' + bedrijfsnaam + ' zijn gecontroleerd, goedgekeurd en afgerond.';
+      subtitel = 'Alle ontwerpen en drukklare bestanden voor ' + bedrijfsnaam + ' zijn gecontroleerd, goedgekeurd en afgerond.';
       stapNummer = 4;
       boxAchtergrond = '#f0fdf4';
-      hoofdBericht = 'Met veel plezier bevestigen wij dat alle werkzaamheden voor <strong>' + bedrijfsnaam + '</strong> (dossiernummer <strong>' + opdrachtId + '</strong>) volledig zijn afgerond en opgeleverd. Wij hopen dat het eindresultaat helemaal aansluit bij de uitstraling die u voor ogen had!';
+      hoofdBericht = 'Met veel plezier bevestigen wij dat alle werkzaamheden voor <strong>' + bedrijfsnaam + '</strong> (dossiernummer <strong>' + opdrachtId + '</strong>) volledig zijn afgerond en opgeleverd. Alle definitieve bestanden staan klaar in submap <em>03_Drukklaar_en_Vector</em> van uw projectmap.';
       vervolgBlok = `
         <p style="margin: 0 0 8px; font-weight: 800; color: #0f172a;">Oplevering, archivering &amp; nazorg:</p>
         <ul style="margin: 0; padding-left: 20px; color: #334155; font-size: 14px;">
@@ -554,7 +587,6 @@ function bijStatusWijziging(e) {
       <p style="margin-top: 0;">Geachte <strong>${contactpersoon}</strong>,</p>
       <p>Middels dit persoonlijke bericht vanuit onze ontwerpstudio houden wij u graag op de hoogte van de voortgang van uw project.</p>
 
-      <!-- GEKLEURDE STATUSKAART -->
       <div style="background-color: ${boxAchtergrond}; border-left: 5px solid ${badgeKleur}; padding: 20px 22px; margin: 24px 0; border-radius: 10px; border-top: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;">
         <p style="margin: 0 0 8px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px; color: ${badgeKleur};">
           Actuele Dossierstatus: ${nieuweStatus} &bull; ${opdrachtId}
@@ -562,7 +594,6 @@ function bijStatusWijziging(e) {
         <p style="margin: 0; font-size: 15px; color: #0f172a; line-height: 1.7;">${hoofdBericht}</p>
       </div>
 
-      <!-- CONCRETE VERVOLGSTAPPEN -->
       <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; padding: 20px 22px; border-radius: 10px; margin: 24px 0;">
         ${vervolgBlok}
       </div>
@@ -570,6 +601,7 @@ function bijStatusWijziging(e) {
       <p style="font-size: 14px; color: #475569;">Bovenaan deze e-mail ziet u in de <strong>Live Studio Voortgang</strong> precies in welke fase uw dossier zich bevindt. Heeft u vragen of wilt u even sparren met uw ontwerper? Reageer dan gerust direct op deze e-mail.</p>
     `;
 
+    var knopTekst = projectMapUrl ? '📂 Open Studio Projectmap' : '';
     var htmlBericht = maakHtmlTemplate(
       eyebrow,
       titel,
@@ -578,6 +610,8 @@ function bijStatusWijziging(e) {
       badgeKleur,
       stapNummer,
       inhoudHtml,
+      knopTekst,
+      projectMapUrl,
       '',
       ''
     );
@@ -597,14 +631,14 @@ function bijStatusWijziging(e) {
 }
 
 // =========================================================================
-// 3. PDF-OFFERTE GENERATOR (Google Docs Sjabloon -> PDF in Drive-map)
+// 3. PDF-OFFERTE GENERATOR (Google Docs Sjabloon -> PDF in Klant-Projectmap)
 // =========================================================================
-function maakOffertePdf(opdrachtId, bedrijfsnaam, contactpersoon, email, kanalen, omschrijving, budget) {
+function maakOffertePdf(opdrachtId, bedrijfsnaam, contactpersoon, email, kanalen, omschrijving, budget, doelMap) {
   var sjabloonBestand = DriveApp.getFileById(SJABLOON_ID);
-  var offerteMap = haalOfMaakOfferteMap();
+  var opslagMap = doelMap || haalOfMaakOfferteMap();
   var kopieNaam = 'Offerte_' + opdrachtId + '_' + bedrijfsnaam;
 
-  var kopieBestand = sjabloonBestand.makeCopy(kopieNaam, offerteMap);
+  var kopieBestand = sjabloonBestand.makeCopy(kopieNaam, opslagMap);
   var doc = DocumentApp.openById(kopieBestand.getId());
   var body = doc.getBody();
 
@@ -630,7 +664,7 @@ function maakOffertePdf(opdrachtId, bedrijfsnaam, contactpersoon, email, kanalen
   doc.saveAndClose();
 
   var pdfBlob = kopieBestand.getAs(MimeType.PDF).setName(kopieNaam + '.pdf');
-  var pdfBestand = offerteMap.createFile(pdfBlob);
+  var pdfBestand = opslagMap.createFile(pdfBlob);
 
   kopieBestand.setTrashed(true);
 
@@ -681,7 +715,7 @@ function voerSysteemCheckUit() {
 
   SpreadsheetApp.getUi().alert(
     '✅ Ferro Marketing - Systeemstatus',
-    'Alle koppelingen, kleurcodering, Drive-opslag en Agenda-triggers zijn actief!\n\n' +
+    'Alle koppelingen, kleurcodering, Drive-projectmappen en Agenda-triggers zijn actief!\n\n' +
     '• Actief database-tabblad: ' + sheet.getName() + '\n' +
     '• Totaal binnengekomen aanvragen: ' + aantalAanvragen + '\n' +
     '• Afgevangen fouten/blokkades in logboek: ' + aantalFouten,
@@ -693,16 +727,17 @@ function richtDatabaseIn() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var sheet = haalReactieSheet();
 
-  // 1. Zorg voor strakke kolomkoppen op N, O, P en Q (kolom 14 t/m 17)
-  sheet.getRange(1, 14, 1, 4).setValues([[
+  // 1. Zorg voor strakke kolomkoppen op N, O, P, Q en R (kolom 14 t/m 18)
+  sheet.getRange(1, 14, 1, 5).setValues([[
     'Status',
     'Laatst gemaild',
     'Opdracht-ID',
-    'Offerte PDF (Drive)'
+    'Offerte PDF (Drive)',
+    'Projectmap (Drive)'
   ]]);
 
-  // 2. Maak de volledige headerrij (A1:Q1) op in Ferro Marketing huisstijl
-  var headerRange = sheet.getRange(1, 1, 1, 17);
+  // 2. Maak de volledige headerrij (A1:R1) op in Ferro Marketing huisstijl
+  var headerRange = sheet.getRange(1, 1, 1, 18);
   headerRange
     .setBackground('#1e293b')
     .setFontColor('#ffffff')
@@ -711,8 +746,8 @@ function richtDatabaseIn() {
   sheet.setRowHeight(1, 34);
   sheet.setFrozenRows(1);
 
-  // 3. Schoon oude dropdowns op uit O, P en Q en zet dropdown op Kolom N (Status)
-  sheet.getRange(2, 15, 99, 3).clearDataValidations();
+  // 3. Schoon oude dropdowns op uit O, P, Q en R en zet dropdown op Kolom N (Status)
+  sheet.getRange(2, 15, 99, 4).clearDataValidations();
   var statusRegel = SpreadsheetApp.newDataValidation()
     .requireValueInList(['Offerte verzonden', 'In behandeling', 'Geblokkeerd', 'Afgerond', 'Duplicaat genegeerd'], true)
     .setAllowInvalid(false)
@@ -835,8 +870,8 @@ function richtDatabaseIn() {
   dash.insertChart(chart);
 
   SpreadsheetApp.getUi().alert(
-    '✅ Executive CRM Dashboard ingericht!',
-    'Je dashboard heeft nu KPI-kaarten, omzetberekening, conversiepercentages en een automatische grafiek zonder rasterlijnen!',
+    '✅ Executive CRM Dashboard & Drive-structuur ingericht!',
+    'Kolom R (Projectmap Drive) is toegevoegd en alle nieuwe aanvragen krijgen nu automatisch een eigen klantmap met 3 studio-submappen!',
     SpreadsheetApp.getUi().ButtonSet.OK
   );
 }
@@ -864,6 +899,7 @@ function doPost(e) {
     sheet.getRange(nieuweRij, 15).setValue('Offerte verzonden');
     sheet.getRange(nieuweRij, 16).setValue(opdrachtId);
 
+    var projectMappen = maakKlantProjectMap(opdrachtId, data.bedrijfsnaam);
     var offerteResultaat = maakOffertePdf(
       opdrachtId,
       data.bedrijfsnaam,
@@ -871,40 +907,44 @@ function doPost(e) {
       data.email,
       data.kanalen,
       data.omschrijving,
-      data.budget
+      data.budget,
+      projectMappen.klantMap
     );
 
     sheet.getRange(nieuweRij, 17).setValue(offerteResultaat.pdfUrl);
+    sheet.getRange(nieuweRij, 18).setValue(projectMappen.klantMapUrl);
     kleurStatusRij(sheet, nieuweRij, 'Offerte verzonden');
 
-    var onderwerp = 'Uw persoonlijke offerte & creatief voorstel [' + opdrachtId + '] — Ferro Marketing';
+    var onderwerp = 'Uw persoonlijke offerte & projectmap [' + opdrachtId + '] — Ferro Marketing';
     var inhoudHtml = `
       <p style="margin-top: 0;">Geachte <strong>${data.contactpersoon}</strong>,</p>
-      <p>Hartelijk dank voor uw aanvraag via onze website namens <strong>${data.bedrijfsnaam}</strong>. Wij hebben uw projectaanvraag geregistreerd onder dossiernummer <strong>${opdrachtId}</strong> en direct een gepersonaliseerd offertevoorstel voor uw poster-, logo- of reclameproject opgesteld.</p>
-      <p>U vindt de volledige offerte in PDF-formaat in de bijlage van deze e-mail of direct via de knop hieronder. Een van onze vaste projectbegeleiders neemt binnen <strong>één werkdag</strong> persoonlijk contact met u op om uw wensen door te spreken.</p>
+      <p>Hartelijk dank voor uw aanvraag via onze website namens <strong>${data.bedrijfsnaam}</strong>. Wij hebben uw projectaanvraag geregistreerd onder dossiernummer <strong>${opdrachtId}</strong>, direct een eigen projectmap in Google Drive ingericht en een gepersonaliseerde offerte voor u opgesteld.</p>
+      <p>U vindt de volledige offerte in PDF-formaat in de bijlage van deze e-mail of via onderstaande knoppen. Een van onze vaste projectbegeleiders neemt binnen <strong>één werkdag</strong> persoonlijk contact met u op.</p>
     `;
 
     var htmlBericht = maakHtmlTemplate(
       'ONLINE STUDIO-AANVRAAG',
-      'Uw offertevoorstel staat klaar',
-      'Wij hebben uw briefing voor ' + data.bedrijfsnaam + ' ontvangen en direct een maatwerkvoorstel opgesteld.',
+      'Uw offertevoorstel & projectmap staan klaar',
+      'Wij hebben uw briefing voor ' + data.bedrijfsnaam + ' ontvangen, een projectmap ingericht en direct een maatwerkvoorstel opgesteld.',
       'WEBSITE AANVRAAG',
       '#2563eb',
       1,
       inhoudHtml,
       '📄 Bekijk Officiële Offerte (PDF)',
-      offerteResultaat.pdfUrl
+      offerteResultaat.pdfUrl,
+      '📂 Open Studio Projectmap',
+      projectMappen.klantMapUrl
     );
 
     MailApp.sendEmail({
       to: data.email,
       subject: onderwerp,
-      body: 'Geachte ' + data.contactpersoon + ', hartelijk dank voor uw aanvraag (' + opdrachtId + ') bij Ferro Marketing. In de bijlage vindt u uw gepersonaliseerde offerte.',
+      body: 'Geachte ' + data.contactpersoon + ', hartelijk dank voor uw aanvraag (' + opdrachtId + ') bij Ferro Marketing. In de bijlage vindt u uw gepersonaliseerde offerte. Uw projectmap: ' + projectMappen.klantMapUrl,
       htmlBody: htmlBericht,
       attachments: [offerteResultaat.pdfBlob]
     });
 
-    return ContentService.createTextOutput(JSON.stringify({ status: 'ok', opdrachtId: opdrachtId }))
+    return ContentService.createTextOutput(JSON.stringify({ status: 'ok', opdrachtId: opdrachtId, projectMapUrl: projectMappen.klantMapUrl }))
       .setMimeType(ContentService.MimeType.JSON);
   } catch (fout) {
     logFoutmelding('Website-formulier (doPost)', 'Fout bij verwerken website-aanvraag', fout.message);
