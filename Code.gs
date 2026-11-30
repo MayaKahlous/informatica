@@ -117,6 +117,25 @@ function berekenOfferteBedragen(budgetTekst) {
   };
 }
 
+// Hulpfunctie: telt alle geschatte offertebedragen op voor het Executive Dashboard
+function berekenTotaleOmzet() {
+  var sheet = haalReactieSheet();
+  var laatsteRij = sheet.getLastRow();
+  if (laatsteRij < 2) return 0;
+
+  var budgetten = sheet.getRange(2, 7, laatsteRij - 1, 1).getValues();
+  var totaal = 0;
+
+  for (var i = 0; i < budgetten.length; i++) {
+    var schoon = (budgetten[i][0] || '').toString().replace(/[^\d.,]/g, '').replace(',', '.');
+    var bedrag = parseFloat(schoon);
+    if (!isNaN(bedrag) && bedrag > 0) {
+      totaal += bedrag;
+    }
+  }
+  return totaal;
+}
+
 // Hulpfunctie: haalt of maakt een eigen map in Google Drive voor alle PDF-offertes
 function haalOfMaakOfferteMap() {
   var mappen = DriveApp.getFoldersByName(OFFERTE_MAP_NAAM);
@@ -413,7 +432,7 @@ function voerAutomatischeTestUit() {
 }
 
 // =========================================================================
-// 5. BEDRIJFSMENU & PROFESSIONELE CRM DATABASE-INRICHTING
+// 5. BEDRIJFSMENU & EXECUTIVE CRM DASHBOARD INRICHTING
 // =========================================================================
 function onOpen() {
   SpreadsheetApp.getUi()
@@ -471,41 +490,130 @@ function richtDatabaseIn() {
     .build();
   sheet.getRange(2, 14, 99, 1).setDataValidation(statusRegel);
 
-  // 4. Bouw of update een strak KPI-overzicht op het tabblad 'Dashboard'
+  // 4. Bouw het Executive CRM Dashboard
   var dash = ss.getSheetByName('Dashboard');
   if (!dash) {
     dash = ss.insertSheet('Dashboard');
   }
-  var sheetNaam = "'" + sheet.getName() + "'";
+  dash.clear();
+  dash.setHiddenGridlines(true); // Verbergt standaard Excel-rasterlijnen voor een strakke app-look
 
-  dash.getRange('A1:C1').merge()
-    .setValue('FERRO MARKETING — LIVE CRM & PROJECT DASHBOARD')
+  // Verwijder eventuele oude grafieken eerst
+  var oudeGrafieken = dash.getCharts();
+  for (var c = 0; c < oudeGrafieken.length; c++) {
+    dash.removeChart(oudeGrafieken[c]);
+  }
+
+  var sheetNaam = "'" + sheet.getName() + "'";
+  var subtotaalOmzet = berekenTotaleOmzet();
+  var omzetInclBtw = subtotaalOmzet * 1.21;
+
+  // Kolombreedtes instellen voor perfecte marges en kaart-layout
+  dash.setColumnWidth(1, 24);   // Linker marge
+  dash.setColumnWidth(2, 220);  // Kaart 1 / Tabel kolom 1
+  dash.setColumnWidth(3, 24);   // Tussenruimte
+  dash.setColumnWidth(4, 220);  // Kaart 2 / Tabel kolom 2
+  dash.setColumnWidth(5, 24);   // Tussenruimte
+  dash.setColumnWidth(6, 220);  // Kaart 3 / Tabel kolom 3
+  dash.setColumnWidth(7, 24);   // Tussenruimte
+  dash.setColumnWidth(8, 220);  // Kaart 4
+  dash.setColumnWidth(9, 24);   // Rechter marge
+
+  // Top-banner
+  dash.setRowHeight(1, 16);
+  dash.getRange('B2:H2').merge()
+    .setValue('  FERRO MARKETING  |  EXECUTIVE CRM & PIPELINE DASHBOARD')
+    .setBackground('#0f172a')
+    .setFontColor('#ffffff')
+    .setFontWeight('bold')
+    .setFontSize(14)
+    .setVerticalAlignment('middle');
+  dash.setRowHeight(2, 46);
+  dash.setRowHeight(3, 16);
+
+  // 4 KPI-KAARTEN (Rij 4 = Label, Rij 5 = Groot Cijfer)
+  dash.setRowHeight(4, 26);
+  dash.setRowHeight(5, 44);
+
+  var kaarten = [
+    { kolom: 'B', titel: 'TOTAAL AANVRAGEN', formule: '=MAX(0; COUNTA(' + sheetNaam + '!B2:B100))', kleur: '#2563eb', format: '0' },
+    { kolom: 'D', titel: 'IN BEHANDELING', formule: '=COUNTIF(' + sheetNaam + '!N2:N100; "In behandeling")', kleur: '#d97706', format: '0' },
+    { kolom: 'F', titel: 'AFGERONDE PROJECTEN', formule: '=COUNTIF(' + sheetNaam + '!N2:N100; "Afgerond")', kleur: '#16a34a', format: '0' },
+    { kolom: 'H', titel: 'PIPELINE WAARDE (INCL. BTW)', formule: omzetInclBtw, kleur: '#0f172a', format: '€ #,##0.00' }
+  ];
+
+  for (var k = 0; k < kaarten.length; k++) {
+    var item = kaarten[k];
+    dash.getRange(item.kolom + '4')
+      .setValue(item.titel)
+      .setBackground('#f1f5f9')
+      .setFontColor('#475569')
+      .setFontWeight('bold')
+      .setFontSize(9)
+      .setHorizontalAlignment('center')
+      .setVerticalAlignment('middle')
+      .setBorder(true, true, false, true, false, false, '#cbd5e1', SpreadsheetApp.BorderStyle.SOLID);
+
+    dash.getRange(item.kolom + '5')
+      .setValue(item.formule)
+      .setNumberFormat(item.format)
+      .setBackground('#ffffff')
+      .setFontColor(item.kleur)
+      .setFontWeight('bold')
+      .setFontSize(20)
+      .setHorizontalAlignment('center')
+      .setVerticalAlignment('middle')
+      .setBorder(false, true, true, true, false, false, '#cbd5e1', SpreadsheetApp.BorderStyle.SOLID);
+  }
+
+  dash.setRowHeight(6, 22);
+
+  // PIPELINE DETAILTABEL (Kolom B t/m D, Rij 7 t/m 12)
+  dash.getRange('B7:D7').setValues([['Pipeline Status', 'Aantal', 'Aandeel (%)']]);
+  dash.getRange('B7:D7')
     .setBackground('#1e293b')
     .setFontColor('#ffffff')
     .setFontWeight('bold')
-    .setFontSize(13)
     .setVerticalAlignment('middle');
-  dash.setRowHeight(1, 38);
+  dash.setRowHeight(7, 30);
 
-  dash.getRange('A3:C8').setValues([
-    ['KPI / Onderdeel', 'Live Aantal', 'Toelichting'],
-    ['Totaal binnengekomen aanvragen', '=MAX(0; COUNTA(' + sheetNaam + '!B2:B100))', 'Alle unieke aanvragen in de database'],
-    ['Offertes verzonden (openstaand)', '=COUNTIF(' + sheetNaam + '!N2:N100; "Offerte verzonden")', 'Wacht op reactie of start van klant'],
-    ['Campagnes in behandeling', '=COUNTIF(' + sheetNaam + '!N2:N100; "In behandeling")', 'Actieve projecten in uitvoering'],
-    ['Afgeronde projecten', '=COUNTIF(' + sheetNaam + '!N2:N100; "Afgerond")', 'Succesvol opgeleverde opdrachten'],
-    ['Geblokkeerd / Foutlogboek', '=COUNTIF(' + sheetNaam + '!N2:N100; "Geblokkeerd") + COUNTIF(' + sheetNaam + '!N2:N100; "Duplicaat genegeerd")', 'Afgevangen ongeldige of dubbele invoer']
+  dash.getRange('B8:D12').setValues([
+    ['Offertes verzonden', '=COUNTIF(' + sheetNaam + '!N2:N100; "Offerte verzonden")', '=IFERROR(C8/$B$5; 0)'],
+    ['Campagnes in behandeling', '=COUNTIF(' + sheetNaam + '!N2:N100; "In behandeling")', '=IFERROR(C9/$B$5; 0)'],
+    ['Afgeronde projecten', '=COUNTIF(' + sheetNaam + '!N2:N100; "Afgerond")', '=IFERROR(C10/$B$5; 0)'],
+    ['Geblokkeerd (validatie)', '=COUNTIF(' + sheetNaam + '!N2:N100; "Geblokkeerd")', '=IFERROR(C11/$B$5; 0)'],
+    ['Duplicaten voorkomen', '=COUNTIF(' + sheetNaam + '!N2:N100; "Duplicaat genegeerd")', '=IFERROR(C12/$B$5; 0)']
   ]);
 
-  dash.getRange('A3:C3').setBackground('#2563eb').setFontColor('#ffffff').setFontWeight('bold');
-  dash.getRange('A4:C8').setBorder(true, true, true, true, true, true, '#cbd5e1', SpreadsheetApp.BorderStyle.SOLID);
-  dash.getRange('B4:B8').setFontWeight('bold').setHorizontalAlignment('center');
-  dash.autoResizeColumns(1, 3);
+  for (var r = 8; r <= 12; r++) {
+    dash.setRowHeight(r, 28);
+    var rijKleur = (r % 2 === 0) ? '#ffffff' : '#f8fafc';
+    dash.getRange('B' + r + ':D' + r).setBackground(rijKleur).setVerticalAlignment('middle');
+  }
+
+  dash.getRange('B7:D12').setBorder(true, true, true, true, true, true, '#e2e8f0', SpreadsheetApp.BorderStyle.SOLID);
+  dash.getRange('C8:C12').setHorizontalAlignment('center').setFontWeight('bold');
+  dash.getRange('D8:D12').setHorizontalAlignment('center').setNumberFormat('0.0%');
+
+  // AUTOMATISCH RINGDIAGRAM RECHTS NAAST DE TABEL (Kolom F t/m H)
+  var chart = dash.newChart()
+    .setChartType(Charts.ChartType.PIE)
+    .addRange(dash.getRange('B7:C12'))
+    .setOption('title', 'Verdeling Aanvragen per Status')
+    .setOption('pieHole', 0.55)
+    .setOption('colors', ['#2563eb', '#d97706', '#16a34a', '#dc2626', '#64748b'])
+    .setOption('legend', { position: 'right', textStyle: { color: '#334155', fontSize: 11 } })
+    .setOption('titleTextStyle', { color: '#0f172a', fontSize: 13, bold: true })
+    .setPosition(7, 6, 0, 0)
+    .setOption('width', 464)
+    .setOption('height', 240)
+    .build();
+
+  dash.insertChart(chart);
 
   SpreadsheetApp.getUi().alert(
-    '✅ CRM-Database & Dashboard ingericht!',
-    '• Kolomkoppen (N t/m Q) zijn opgemaakt in huisstijl.\n' +
-    '• Status-dropdowns staan actief in Kolom N.\n' +
-    '• Het tabblad "Dashboard" is bijgewerkt met live KPI-formules!',
+    '✅ Executive CRM Dashboard ingericht!',
+    'Je dashboard heeft nu KPI-kaarten, omzetberekening, conversiepercentages en een automatische grafiek zonder rasterlijnen!',
     SpreadsheetApp.getUi().ButtonSet.OK
   );
 }
