@@ -13,6 +13,42 @@ function haalReactieSheet() {
          ss.getSheets()[0];
 }
 
+// Hulpfunctie: kleurt de rij automatisch op basis van de status in Kolom N
+function kleurStatusRij(sheet, rij, status) {
+  if (!sheet || rij < 2) return;
+  var kleur = '#ffffff';
+  if (status === 'Offerte verzonden') kleur = '#eff6ff';      // Zacht blauw
+  else if (status === 'In behandeling') kleur = '#fef3c7';    // Zacht geel/oranje
+  else if (status === 'Geblokkeerd' || status === 'Duplicaat genegeerd') kleur = '#fee2e2'; // Zacht rood
+  else if (status === 'Afgerond') kleur = '#dcfce7';          // Zacht groen
+
+  sheet.getRange(rij, 1, 1, 17).setBackground(kleur);
+}
+
+// Hulpfunctie: plant automatisch een opvolg-taak in Google Agenda over 3 dagen
+function planOpvolgHerinnering(opdrachtId, bedrijfsnaam, contactpersoon, email, pdfUrl) {
+  try {
+    var overDrieDagen = new Date(new Date().getTime() + 3 * 24 * 60 * 60 * 1000);
+    overDrieDagen.setHours(10, 0, 0, 0);
+    var eindTijd = new Date(overDrieDagen.getTime() + 30 * 60 * 1000);
+
+    CalendarApp.getDefaultCalendar().createEvent(
+      '📞 Offerte opvolgen: ' + bedrijfsnaam + ' (' + opdrachtId + ')',
+      overDrieDagen,
+      eindTijd,
+      {
+        description: 'Automatische herinnering vanuit Ferro Marketing systeem.\n\n' +
+                     '• Opdracht-ID: ' + opdrachtId + '\n' +
+                     '• Bedrijf: ' + bedrijfsnaam + '\n' +
+                     '• Contactpersoon: ' + contactpersoon + ' (' + email + ')\n' +
+                     '• Offerte PDF: ' + pdfUrl
+      }
+    );
+  } catch (agendaFout) {
+    logFoutmelding('Agenda-koppeling (' + opdrachtId + ')', 'Kon agenda-taak niet aanmaken (geen hinder voor offerte)', agendaFout.message);
+  }
+}
+
 // Hulpfunctie: HTML e-mailtemplate in huisstijl
 function maakHtmlTemplate(titel, badgeTekst, badgeKleur, inhoudHtml) {
   return `
@@ -125,7 +161,6 @@ function bijFormulierInzending(e) {
       sheet.getRange(rij, 16).setValue(opdrachtId); // Kolom P: Opdracht-ID
     }
 
-    // Zoek naar een e-mailadres in de ingevulde antwoorden
     var gevondenEmail = '';
     for (var i = 0; i < antwoorden.length; i++) {
       if (antwoorden[i] && antwoorden[i].toString().indexOf('@') !== -1) {
@@ -139,14 +174,20 @@ function bijFormulierInzending(e) {
 
     // LASTIG GEVAL 1: Geen of ongeldig e-mailadres
     if (gevondenEmail === '' || !isGeldigEmail(gevondenEmail)) {
-      if (sheet && rij >= 2) sheet.getRange(rij, 14).setValue('Geblokkeerd');
+      if (sheet && rij >= 2) {
+        sheet.getRange(rij, 14).setValue('Geblokkeerd');
+        kleurStatusRij(sheet, rij, 'Geblokkeerd');
+      }
       logFoutmelding('Formulier-inzending (' + opdrachtId + ')', 'Geen of ongeldig e-mailadres opgegeven', gevondenEmail || '(leeg)');
       return;
     }
 
     // LASTIG GEVAL 2: Dubbele inzending binnen 10 minuten blokkeren
     if (isDubbeleAanvraag(sheet, rij, bedrijfsnaam, gevondenEmail)) {
-      if (sheet && rij >= 2) sheet.getRange(rij, 14).setValue('Duplicaat genegeerd');
+      if (sheet && rij >= 2) {
+        sheet.getRange(rij, 14).setValue('Duplicaat genegeerd');
+        kleurStatusRij(sheet, rij, 'Duplicaat genegeerd');
+      }
       logFoutmelding('Formulier-inzending (' + opdrachtId + ')', 'Dubbele aanvraag binnen 10 min geblokkeerd (bestaande offerte blijft gelijk)', bedrijfsnaam + ' / ' + gevondenEmail);
       return;
     }
@@ -172,6 +213,7 @@ function bijFormulierInzending(e) {
       antwoorden[6] || 'Op aanvraag'
     );
 
+    // Verstuur PDF-offerte naar de klant
     MailApp.sendEmail({
       to: gevondenEmail,
       subject: onderwerp,
@@ -180,11 +222,27 @@ function bijFormulierInzending(e) {
       attachments: [offerteResultaat.pdfBlob]
     });
 
-    // Sla status en directe Drive-link van de PDF op in de Sheet (Kolom N, O en Q)
+    // Verstuur interne notificatie naar het eigen team-account
+    var teamEmail = Session.getActiveUser().getEmail();
+    if (teamEmail && isGeldigEmail(teamEmail)) {
+      MailApp.sendEmail({
+        to: teamEmail,
+        subject: '[TEAM] Nieuwe offerte verstuurd: ' + bedrijfsnaam + ' (' + opdrachtId + ')',
+        body: 'Nieuwe aanvraag ontvangen van ' + contactpersoon + ' (' + bedrijfsnaam + ', ' + gevondenEmail + ').\n' +
+              'Opdracht-ID: ' + opdrachtId + '\n' +
+              'Bekijk PDF in Drive: ' + offerteResultaat.pdfUrl
+      });
+    }
+
+    // Plan automatisch een opvolg-herinnering over 3 dagen in Google Agenda
+    planOpvolgHerinnering(opdrachtId, bedrijfsnaam, contactpersoon, gevondenEmail, offerteResultaat.pdfUrl);
+
+    // Sla status, Drive-link en kleurcodering op in de Sheet (Kolom N, O en Q)
     if (sheet && rij >= 2) {
       sheet.getRange(rij, 14).setValue('Offerte verzonden');
       sheet.getRange(rij, 15).setValue('Offerte verzonden');
       sheet.getRange(rij, 17).setValue(offerteResultaat.pdfUrl);
+      kleurStatusRij(sheet, rij, 'Offerte verzonden');
     }
 
   } catch (fout) {
@@ -209,6 +267,9 @@ function bijStatusWijziging(e) {
 
     var nieuweStatus = e.range.getValue().toString().trim();
     if (!nieuweStatus) return;
+
+    // Kleur de rij direct mee in de sheet
+    kleurStatusRij(sheet, rij, nieuweStatus);
 
     // LASTIG GEVAL 3: Dubbele mail voorkomen via Kolom O (kolom 15)
     var laatstGemaildeStatus = sheet.getRange(rij, 15).getValue().toString().trim();
@@ -352,12 +413,14 @@ function voerAutomatischeTestUit() {
 }
 
 // =========================================================================
-// 5. BEDRIJFSMENU IN GOOGLE SHEETS
+// 5. BEDRIJFSMENU & PROFESSIONELE CRM DATABASE-INRICHTING
 // =========================================================================
 function onOpen() {
   SpreadsheetApp.getUi()
     .createMenu('🚀 Ferro Marketing')
     .addItem('📊 Voer live systeemcheck uit', 'voerSysteemCheckUit')
+    .addSeparator()
+    .addItem('🛠️ Richt CRM-database & KPI-dashboard in', 'richtDatabaseIn')
     .addToUi();
 }
 
@@ -371,84 +434,12 @@ function voerSysteemCheckUit() {
 
   SpreadsheetApp.getUi().alert(
     '✅ Ferro Marketing - Systeemstatus',
-    'Alle koppelingen en triggers zijn actief!\n\n' +
+    'Alle koppelingen, kleurcodering, Drive-opslag en Agenda-triggers zijn actief!\n\n' +
     '• Actief database-tabblad: ' + sheet.getName() + '\n' +
     '• Totaal binnengekomen aanvragen: ' + aantalAanvragen + '\n' +
     '• Afgevangen fouten/blokkades in logboek: ' + aantalFouten,
     SpreadsheetApp.getUi().ButtonSet.OK
   );
-}
-// =========================================================================
-// 6. WEBHOOK / API-EINDPUNT (doPost voor directe JSON-aanvragen)
-// =========================================================================
-function doPost(e) {
-  try {
-    var data = JSON.parse(e.postData.contents);
-    var sheet = haalReactieSheet();
-    var nieuweRij = sheet.getLastRow() + 1;
-    var opdrachtId = maakOpdrachtId(nieuweRij);
-
-    // Zet de website-aanvraag netjes in de Sheet
-    sheet.getRange(nieuweRij, 1, 1, 7).setValues([[
-      new Date(),
-      data.bedrijfsnaam,
-      data.contactpersoon,
-      data.email,
-      data.kanalen || '-',
-      data.omschrijving,
-      data.budget
-    ]]);
-    sheet.getRange(nieuweRij, 14).setValue('Offerte verzonden'); // Kolom N (status)
-    sheet.getRange(nieuweRij, 15).setValue('Offerte verzonden'); // Kolom O (laatst gemaild)
-    sheet.getRange(nieuweRij, 16).setValue(opdrachtId);          // Kolom P (Opdracht-ID)
-
-    // Maak de PDF en verstuur de mail
-    var offerteResultaat = maakOffertePdf(
-      opdrachtId,
-      data.bedrijfsnaam,
-      data.contactpersoon,
-      data.email,
-      data.kanalen,
-      data.omschrijving,
-      data.budget
-    );
-
-    sheet.getRange(nieuweRij, 17).setValue(offerteResultaat.pdfUrl); // Kolom Q (Drive-link)
-    kleurStatusRij(sheet, nieuweRij, 'Offerte verzonden');
-
-    var onderwerp = 'Bevestiging & Offerte Ferro Marketing (' + opdrachtId + ')';
-    var inhoudHtml = `
-      <p>Beste <strong>${data.contactpersoon}</strong>,</p>
-      <p>Bedankt voor je aanvraag via onze website voor <strong>${data.bedrijfsnaam}</strong>! Onder referentienummer <strong>${opdrachtId}</strong> hebben wij direct een gepersonaliseerde offerte voor je opgesteld (zie bijlage).</p>
-    `;
-    var htmlBericht = maakHtmlTemplate('Offerte & Bevestiging (' + opdrachtId + ')', 'WEBSITE AANVRAAG', '#2563eb', inhoudHtml);
-
-    MailApp.sendEmail({
-      to: data.email,
-      subject: onderwerp,
-      body: 'Beste ' + data.contactpersoon + ', bedankt voor uw aanvraag (' + opdrachtId + '). In de bijlage vindt u uw offerte.',
-      htmlBody: htmlBericht,
-      attachments: [offerteResultaat.pdfBlob]
-    });
-
-    return ContentService.createTextOutput(JSON.stringify({ status: 'ok', opdrachtId: opdrachtId }))
-      .setMimeType(ContentService.MimeType.JSON);
-  } catch (fout) {
-    logFoutmelding('Website-formulier (doPost)', 'Fout bij verwerken website-aanvraag', fout.message);
-    return ContentService.createTextOutput(JSON.stringify({ status: 'error', message: fout.message }))
-      .setMimeType(ContentService.MimeType.JSON);
-  }
-}
-// =========================================================================
-// 7. PROFESSIONELE CRM DATABASE-INRICHTING & MENU
-// =========================================================================
-function onOpen() {
-  SpreadsheetApp.getUi()
-    .createMenu('🚀 Ferro Marketing')
-    .addItem('📊 Voer live systeemcheck uit', 'voerSysteemCheckUit')
-    .addSeparator()
-    .addItem('🛠️ Richt CRM-database & KPI-dashboard in', 'richtDatabaseIn')
-    .addToUi();
 }
 
 function richtDatabaseIn() {
@@ -517,4 +508,64 @@ function richtDatabaseIn() {
     '• Het tabblad "Dashboard" is bijgewerkt met live KPI-formules!',
     SpreadsheetApp.getUi().ButtonSet.OK
   );
+}
+
+// =========================================================================
+// 6. WEBHOOK / API-EINDPUNT (doPost voor directe JSON-aanvragen)
+// =========================================================================
+function doPost(e) {
+  try {
+    var data = JSON.parse(e.postData.contents);
+    var sheet = haalReactieSheet();
+    var nieuweRij = sheet.getLastRow() + 1;
+    var opdrachtId = maakOpdrachtId(nieuweRij);
+
+    sheet.getRange(nieuweRij, 1, 1, 7).setValues([[
+      new Date(),
+      data.bedrijfsnaam,
+      data.contactpersoon,
+      data.email,
+      data.kanalen || '-',
+      data.omschrijving,
+      data.budget
+    ]]);
+    sheet.getRange(nieuweRij, 14).setValue('Offerte verzonden'); // Kolom N (status)
+    sheet.getRange(nieuweRij, 15).setValue('Offerte verzonden'); // Kolom O (laatst gemaild)
+    sheet.getRange(nieuweRij, 16).setValue(opdrachtId);          // Kolom P (Opdracht-ID)
+
+    var offerteResultaat = maakOffertePdf(
+      opdrachtId,
+      data.bedrijfsnaam,
+      data.contactpersoon,
+      data.email,
+      data.kanalen,
+      data.omschrijving,
+      data.budget
+    );
+
+    sheet.getRange(nieuweRij, 17).setValue(offerteResultaat.pdfUrl); // Kolom Q (Drive-link)
+    kleurStatusRij(sheet, nieuweRij, 'Offerte verzonden');
+
+    var onderwerp = 'Bevestiging & Offerte Ferro Marketing (' + opdrachtId + ')';
+    var inhoudHtml = `
+      <p>Beste <strong>${data.contactpersoon}</strong>,</p>
+      <p>Bedankt voor je aanvraag via onze website voor <strong>${data.bedrijfsnaam}</strong>! Onder referentienummer <strong>${opdrachtId}</strong> hebben wij direct een gepersonaliseerde offerte voor je opgesteld (zie bijlage).</p>
+    `;
+    var htmlBericht = maakHtmlTemplate('Offerte & Bevestiging (' + opdrachtId + ')', 'WEBSITE AANVRAAG', '#2563eb', inhoudHtml);
+
+    MailApp.sendEmail({
+      to: data.email,
+      subject: onderwerp,
+      body: 'Beste ' + data.contactpersoon + ', bedankt voor uw aanvraag (' + opdrachtId + '). In de bijlage vindt u uw offerte.',
+      htmlBody: htmlBericht,
+      attachments: [offerteResultaat.pdfBlob]
+    });
+
+    return ContentService.createTextOutput(JSON.stringify({ status: 'ok', opdrachtId: opdrachtId }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (fout) {
+    logFoutmelding('Website-formulier (doPost)', 'Fout bij verwerken website-aanvraag', fout.message);
+    return ContentService.createTextOutput(JSON.stringify({ status: 'error', message: fout.message }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
 }
