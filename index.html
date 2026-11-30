@@ -242,42 +242,11 @@
   </section>
 
   <section id="aanvraag">
+   <section id="aanvraag">
     <h2>Vraag vrijblijvend een offerte aan</h2>
     <p class="subtitle">Ontvang binnen enkele seconden je persoonlijke offerte per e-mail</p>
-    <div class="form-box">
-      <form id="offerteForm">
-        <div class="form-group">
-          <label for="bedrijfsnaam">Bedrijfsnaam *</label>
-          <input type="text" id="bedrijfsnaam" required placeholder="Bijv. Bakkerij De Zon" />
-        </div>
-        <div class="form-group">
-          <label for="contactpersoon">Contactpersoon *</label>
-          <input type="text" id="contactpersoon" required placeholder="Voor- en achternaam" />
-        </div>
-        <div class="form-group">
-          <label for="email">Zakelijk e-mailadres *</label>
-          <input type="email" id="email" required placeholder="naam@bedrijf.nl" />
-        </div>
-        <div class="form-group">
-          <label for="kanalen">Gewenste kanalen / website</label>
-          <input type="text" id="kanalen" placeholder="Bijv. Instagram, TikTok, www.bedrijf.nl" />
-        </div>
-        <div class="form-group">
-          <label for="omschrijving">Waar kunnen we je mee helpen? *</label>
-          <textarea id="omschrijving" rows="4" required placeholder="Vertel kort over je doelen en gewenste campagne..."></textarea>
-        </div>
-        <div class="form-group">
-          <label for="budget">Geïndiceerd budget</label>
-          <select id="budget">
-            <option value="€500 - €1.000">€500 - €1.000</option>
-            <option value="€1.000 - €2.500" selected>€1.000 - €2.500</option>
-            <option value="€2.500 - €5.000">€2.500 - €5.000</option>
-            <option value="€5.000+">€5.000+</option>
-          </select>
-        </div>
-        <button type="submit" class="btn" id="submitBtn" style="width: 100%;">Offerte aanvragen</button>
-        <div id="statusMsg" class="status-msg"></div>
-      </form>
+    <div class="form-box" style="padding: 1rem;">
+      <iframe src="PLAK_HIER_JOUW_LINK" width="100%" height="950" frameborder="0" marginheight="0" marginwidth="0">Laden…</iframe>
     </div>
   </section>
 
@@ -285,45 +254,5 @@
     &copy; 2026 Ferro Marketing — Maya, Anastasia, Alessandra & Livia
   </footer>
 
-  <script>
-    // Stap 2: Hier plakken we straks jullie Apps Script Web App URL in!
-    const WEB_APP_URL = "https://script.google.com/a/macros/fiorettileerling.nl/s/AKfycbwZehhWr1YkEVVJ96K9knXjKIIENVPelUTB3Sy8x4Habj7hWLGdGN9eFJ_FkT52V3hc/exec;"
-
-    document.getElementById("offerteForm").addEventListener("submit", async function(e) {
-      e.preventDefault();
-      const btn = document.getElementById("submitBtn");
-      const status = document.getElementById("statusMsg");
-      btn.disabled = true;
-      btn.textContent = "Bezig met verwerken...";
-      status.className = "status-msg";
-
-      const payload = {
-        bedrijfsnaam: document.getElementById("bedrijfsnaam").value,
-        contactpersoon: document.getElementById("contactpersoon").value,
-        email: document.getElementById("email").value,
-        kanalen: document.getElementById("kanalen").value,
-        omschrijving: document.getElementById("omschrijving").value,
-        budget: document.getElementById("budget").value
-      };
-
-      try {
-        await fetch(WEB_APP_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
-        status.textContent = "✅ Aanvraag ontvangen! Je gepersonaliseerde PDF-offerte is naar je e-mailadres verstuurd.";
-        status.className = "status-msg status-ok";
-        document.getElementById("offerteForm").reset();
-      } catch (err) {
-        status.textContent = "❌ Er ging iets mis bij het versturen. Probeer het opnieuw.";
-        status.className = "status-msg status-err";
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Offerte aanvragen";
-      }
-    });
-  </script>
 </body>
 </html>
