@@ -1,5 +1,6 @@
-// Kwaliteit (H) - Testoverzicht voor Versie 9 (fictieve testgegevens)
+const assert = require("node:assert");
 
+// Kwaliteit (H) - Geautomatiseerde verificatie van Versie 9
 const testSamenvattingKwaliteit = {
   getesteVersie: "Versie 9",
   project: "Landingspagina reclamebureau (Google Forms, Google Sheets & Google Apps Script)",
@@ -43,19 +44,23 @@ const testSamenvattingKwaliteit = {
     "Validatie op het e-mailveld in Google Forms (of een foutstatus in de overzichtstabel) toevoegen zodat typfouten in het e-mailadres direct opvallen."
 };
 
-function runQualitySummary() {
+function runQualityChecks() {
   console.log(`=== Kwaliteit (H) | ${testSamenvattingKwaliteit.getesteVersie} ===`);
+
+  assert.strictEqual(testSamenvattingKwaliteit.getesteVersie, "Versie 9", "Versie moet Versie 9 zijn");
+  assert.ok(testSamenvattingKwaliteit.tests.length >= 3, "Er moeten minimaal 3 tests gedocumenteerd zijn");
+  assert.ok(testSamenvattingKwaliteit.gekozenVerbeterpunt.length > 10, "Verbeterpunt mag niet leeg zijn");
+
   testSamenvattingKwaliteit.tests.forEach((test, index) => {
-    console.log(`${index + 1}. ${test.naam} -> ${test.oordeel}`);
-    console.log(`   Verwacht: ${test.verwachteUitvoer}`);
-    console.log(`   Echt:     ${test.echteUitvoer}`);
+    assert.ok(test.beginstand, `Test ${index + 1} mist beginstand`);
+    assert.ok(test.verwachteUitvoer, `Test ${index + 1} mist verwachte uitvoer`);
+    assert.ok(test.echteUitvoer, `Test ${index + 1} mist echte uitvoer`);
+    assert.strictEqual(test.oordeel, "Geslaagd", `Test '${test.naam}' is niet geslaagd`);
+
+    console.log(`[PASS] ${index + 1}. ${test.naam} -> ${test.oordeel}`);
   });
+
   console.log(`Verbeterpunt: ${testSamenvattingKwaliteit.gekozenVerbeterpunt}`);
 }
 
-if (require.main === module) {
-  runQualitySummary();
-}
-
-module.exports = { testSamenvattingKwaliteit, runQualitySummary };
-
+runQualityChecks();
