@@ -7,7 +7,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232563eb'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='bold' font-size='34' fill='%23ffffff'%3EF%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --primary: #1d4ed8;
@@ -21,19 +21,19 @@
       --text: #0f172a;
       --text-soft: #475569;
       --border: #e2e8f0;
-      --shadow: 0 16px 38px rgba(15, 23, 42, 0.08);
-      --shadow-lg: 0 26px 60px rgba(29, 78, 216, 0.18);
+      --shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 28px 65px rgba(29, 78, 216, 0.2);
     }
 
     body.dark {
-      --bg: #050811;
-      --surface: #0d1424;
-      --surface-alt: #162036;
+      --bg: #040711;
+      --surface: #0c1322;
+      --surface-alt: #151f34;
       --text: #f8fafc;
       --text-soft: #94a3b8;
       --border: #1e293b;
-      --shadow: 0 16px 38px rgba(0, 0, 0, 0.55);
-      --shadow-lg: 0 26px 60px rgba(37, 99, 235, 0.28);
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+      --shadow-lg: 0 28px 65px rgba(37, 99, 235, 0.3);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -46,6 +46,19 @@
       line-height: 1.6;
       transition: background-color 0.35s ease, color 0.35s ease;
       overflow-x: hidden;
+    }
+
+    /* Cursor Spotlight */
+    .cursor-glow {
+      position: fixed;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.11), transparent 70%);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 999;
+      transition: opacity 0.3s;
     }
 
     /* Scroll leesbalk */
@@ -62,16 +75,16 @@
       position: sticky;
       top: 0;
       z-index: 1000;
-      background: rgba(255, 255, 255, 0.82);
+      background: rgba(255, 255, 255, 0.84);
       backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
       transition: background 0.3s ease;
     }
 
-    body.dark header { background: rgba(5, 8, 17, 0.82); }
+    body.dark header { background: rgba(4, 7, 17, 0.84); }
 
     .nav-container {
-      max-width: 1200px;
+      max-width: 1220px;
       margin: 0 auto;
       padding: 0.85rem 1.5rem;
       display: flex;
@@ -102,12 +115,12 @@
       box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35);
     }
 
-    nav { display: flex; align-items: center; gap: 1.35rem; }
+    nav { display: flex; align-items: center; gap: 1.3rem; }
     nav a {
       text-decoration: none;
       color: var(--text-soft);
       font-weight: 600;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       transition: color 0.2s;
     }
     nav a:hover { color: var(--primary-light); }
@@ -146,12 +159,12 @@
       cursor: pointer;
     }
 
-    /* Interactieve Canvas Hero */
+    /* Interactieve 3D Particle Hero */
     .hero {
       position: relative;
-      background: radial-gradient(circle at 80% 15%, #1d4ed8 0%, #0f172a 55%, #050811 100%);
+      background: radial-gradient(circle at 80% 15%, #1d4ed8 0%, #0f172a 55%, #040711 100%);
       color: #ffffff;
-      padding: 6.2rem 1.5rem 5.2rem;
+      padding: 6.4rem 1.5rem 5.4rem;
       text-align: center;
       overflow: hidden;
     }
@@ -162,12 +175,12 @@
       width: 100%;
       height: 100%;
       pointer-events: none;
-      opacity: 0.75;
+      opacity: 0.85;
     }
 
     .hero-inner {
       position: relative;
-      max-width: 900px;
+      max-width: 920px;
       margin: 0 auto;
       z-index: 2;
     }
@@ -196,11 +209,11 @@
 
     @keyframes pulse {
       0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.35); }
+      50% { transform: scale(1.4); }
     }
 
     .hero h1 {
-      font-size: clamp(2.35rem, 5.2vw, 4rem);
+      font-size: clamp(2.4rem, 5.4vw, 4.1rem);
       font-weight: 800;
       line-height: 1.1;
       letter-spacing: -0.035em;
@@ -229,7 +242,7 @@
     .hero p {
       font-size: 1.15rem;
       color: rgba(255, 255, 255, 0.88);
-      max-width: 670px;
+      max-width: 680px;
       margin: 0 auto 2.3rem;
     }
 
@@ -270,7 +283,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
       gap: 1.25rem;
-      background: rgba(13, 20, 36, 0.65);
+      background: rgba(12, 19, 34, 0.68);
       backdrop-filter: blur(14px);
       border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 18px;
@@ -279,7 +292,7 @@
 
     .stat-item strong {
       display: block;
-      font-size: 1.8rem;
+      font-size: 1.85rem;
       font-weight: 800;
       color: #38bdf8;
     }
@@ -299,7 +312,7 @@
       display: inline-block;
       animation: marquee 24s linear infinite;
       font-weight: 800;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       letter-spacing: 0.08em;
       color: var(--text-soft);
     }
@@ -328,7 +341,7 @@
 
     .section-header {
       text-align: center;
-      max-width: 700px;
+      max-width: 710px;
       margin: 0 auto 3.25rem;
     }
 
@@ -390,13 +403,88 @@
     .service-list li { padding: 0.28rem 0; }
     .service-list li::before { content: "✓ "; color: var(--accent); font-weight: 800; }
 
-    /* Live ROI & Campagne Simulator */
+    /* Interactieve Voor / Na Vergelijker */
     .band {
       background: var(--surface);
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
     }
 
+    .compare-box {
+      max-width: 920px;
+      margin: 0 auto;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      user-select: none;
+    }
+
+    .compare-stage {
+      position: relative;
+      height: 330px;
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: #fff;
+    }
+
+    .compare-after, .compare-before {
+      position: absolute;
+      inset: 0;
+      padding: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .compare-after {
+      background: linear-gradient(135deg, #1d4ed8, #06b6d4);
+      align-items: flex-end;
+      text-align: right;
+    }
+
+    .compare-before {
+      background: #1e293b;
+      clip-path: inset(0 50% 0 0);
+    }
+
+    .compare-divider {
+      position: absolute;
+      top: 0; bottom: 0;
+      left: 50%;
+      width: 4px;
+      background: #ffffff;
+      box-shadow: 0 0 18px rgba(0,0,0,0.5);
+      pointer-events: none;
+    }
+
+    .compare-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 46px; height: 46px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: #0f172a;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.35);
+      pointer-events: none;
+    }
+
+    .compare-slider {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: ew-resize;
+      z-index: 5;
+    }
+
+    /* Live ROI & Campagne Simulator */
     .calc-box {
       background: var(--bg);
       border: 1px solid var(--border);
@@ -479,7 +567,6 @@
       text-align: center;
       background: #ffffff;
       color: #0f172a;
-      text-decoration: none;
       padding: 0.9rem 1.2rem;
       border-radius: 11px;
       font-weight: 800;
@@ -490,6 +577,65 @@
       transition: transform 0.2s;
     }
     .calc-cta:hover { transform: translateY(-2px); }
+
+    /* Interactieve Systeem-Architectuur (Informatica Showcase) */
+    .pipeline-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .node-btn {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      color: var(--text);
+      border-radius: 16px;
+      padding: 1.25rem 1rem;
+      text-align: center;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s;
+      box-shadow: var(--shadow);
+    }
+
+    .node-btn.active, .node-btn:hover {
+      border-color: var(--primary-light);
+      transform: translateY(-4px);
+    }
+
+    .node-step {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--primary-light);
+      background: rgba(59, 130, 246, 0.12);
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      margin-bottom: 0.5rem;
+    }
+
+    .node-btn h4 { font-size: 1rem; margin-bottom: 0.25rem; }
+    .node-btn span { font-size: 0.8rem; color: var(--text-soft); }
+
+    .pipeline-console {
+      background: #090e1c;
+      color: #e2e8f0;
+      border-radius: 16px;
+      padding: 1.5rem 1.75rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88rem;
+      border: 1px solid #1e293b;
+      box-shadow: var(--shadow);
+    }
+
+    .console-bar {
+      display: flex;
+      gap: 0.45rem;
+      margin-bottom: 0.9rem;
+    }
+    .c-dot { width: 11px; height: 11px; border-radius: 50%; }
 
     /* Portfolio + Filter + Modal */
     .filter-bar { display: flex; justify-content: center; gap: 0.65rem; flex-wrap: wrap; margin-bottom: 2.25rem; }
@@ -652,7 +798,7 @@
     }
     .plan-banner.show { display: flex; }
 
-    /* Live Assistent Widget rechtsonder */
+    /* Live Assistent Widget */
     .chat-fab {
       position: fixed;
       bottom: 22px;
@@ -721,7 +867,7 @@
 
     /* Footer */
     footer {
-      background: #050811;
+      background: #040711;
       color: rgba(255, 255, 255, 0.75);
       padding: 4rem 1.5rem 2rem;
     }
@@ -741,7 +887,7 @@
       font-size: 0.85rem; color: rgba(255, 255, 255, 0.55);
     }
 
-    @media (max-width: 860px) {
+    @media (max-width: 880px) {
       .calc-box { grid-template-columns: 1fr; }
       .mobile-toggle { display: block; }
       nav {
@@ -750,11 +896,13 @@
         border-bottom: 1px solid var(--border);
       }
       nav.open { display: flex; }
+      .cursor-glow { display: none; }
     }
   </style>
 </head>
 <body>
 
+  <div class="cursor-glow" id="cursorGlow"></div>
   <div class="scroll-progress" id="scrollProgress"></div>
 
   <!-- Navigatie -->
@@ -767,9 +915,10 @@
       <button class="mobile-toggle" id="menuBtn" aria-label="Menu">☰</button>
       <nav id="mainNav">
         <a href="#diensten">Diensten</a>
+        <a href="#impact">Voor &amp; Na</a>
         <a href="#calculator">Live Simulator</a>
         <a href="#portfolio">Portfolio</a>
-        <a href="#pakketten">Pakketten</a>
+        <a href="#architectuur">Systeem</a>
         <a href="#team">Team</a>
         <button class="theme-btn" id="themeToggle" title="Wissel licht/donker">🌙</button>
         <a href="#aanvraag" class="nav-cta">Direct Offerte</a>
@@ -783,7 +932,7 @@
     <div class="hero-inner">
       <span class="hero-pill"><span class="pulse-dot"></span> Automatische PDF-Offerte Engine Actief</span>
       <h1>Wij maken merken<br><span class="gradient-text" id="typedWord">onvergetelijk</span><span class="cursor-bar"></span></h1>
-      <p>Ferro Marketing combineert creatieve reclame met slimme automatisering. Simuleer je campagne-bereik en ontvang binnen 60 seconden een officiële PDF-offerte per e-mail.</p>
+      <p>Ferro Marketing combineert creatieve reclame met slimme automatisering. Simuleer je campagne-bereik, test onze systeemarchitectuur en ontvang binnen 60 seconden een officiële PDF-offerte.</p>
       <div class="hero-buttons">
         <a href="#aanvraag" class="btn-primary">Direct PDF-offerte aanvragen</a>
         <a href="#calculator" class="btn-secondary">Start Live Simulator</a>
@@ -835,7 +984,7 @@
     <div class="section-header">
       <span class="section-tag">Onze Expertise</span>
       <h2>Alles voor een krachtige marktpositie</h2>
-      <p class="subtitle">Beweeg over onze diensten — wij combineren creatief design met meetbaar resultaat.</p>
+      <p class="subtitle">Beweeg je muis over onze diensten — wij combineren creatief design met meetbaar resultaat.</p>
     </div>
 
     <div class="services-grid">
@@ -872,212 +1021,232 @@
     </div>
   </section>
 
-  <!-- Live Campagne Simulator -->
-  <div class="band" id="calculator">
+  <!-- Interactieve Voor / Na Vergelijker -->
+  <div class="band" id="impact">
     <section class="reveal">
       <div class="section-header">
-        <span class="section-tag">Interactieve Web-App</span>
-        <h2>Live Campagne &amp; Bereik Simulator</h2>
-        <p class="subtitle">Schuif met je budget en kanalen om live je bereik, kliks en ideale pakket te berekenen.</p>
+        <span class="section-tag">Interactieve Vergelijking</span>
+        <h2>Sleep de balk: het verschil van Ferro</h2>
+        <p class="subtitle">Verschuif de hendel van links naar rechts en zie wat een professionele campagne doet.</p>
       </div>
 
-      <div class="calc-box">
-        <div>
-          <div class="calc-group">
-            <div class="calc-label">
-              <label for="budgetRange">Maandelijks advertentiebudget</label>
-              <span id="budgetVal">€ 500</span>
-            </div>
-            <input type="range" id="budgetRange" min="150" max="2500" step="50" value="500" />
+      <div class="compare-box">
+        <div class="compare-stage">
+          <div class="compare-after">
+            <span class="case-badge">MET FERRO MARKETING</span>
+            <h3 style="font-size: 1.9rem; margin: 0.6rem 0;">+240% Bereik &amp; 4,2x Meer Kliks</h3>
+            <p style="max-width: 360px; opacity: 0.92;">Consistente huisstijl, doelgerichte Reels en geautomatiseerde klantopvolging.</p>
           </div>
-
-          <div class="calc-group">
-            <div class="calc-label">
-              <label for="channelRange">Aantal social media kanalen</label>
-              <span id="channelVal">2 kanalen</span>
-            </div>
-            <input type="range" id="channelRange" min="1" max="4" step="1" value="2" />
+          <div class="compare-before" id="compareBefore">
+            <span class="case-badge">ZONDER STRATEGIE</span>
+            <h3 style="font-size: 1.9rem; margin: 0.6rem 0;">Losse posts &amp; weinig bereik</h3>
+            <p style="max-width: 360px; opacity: 0.8;">Geen herkenbare merkidentiteit, onregelmatige plaatsingen en gemiste klanten.</p>
           </div>
-
-          <div class="calc-group">
-            <div class="calc-label"><span>Primair campagnedoel</span></div>
-            <div class="goal-pills">
-              <button type="button" class="goal-btn active" data-mult="1.25">Zichtbaarheid</button>
-              <button type="button" class="goal-btn" data-mult="1.0">Website Kliks</button>
-              <button type="button" class="goal-btn" data-mult="1.45">Nieuwe Klanten</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="calc-result">
-          <div>
-            <h3 style="font-size: 1.05rem; opacity: 0.85; margin-bottom: 1rem;">Live Campagne-prognose / maand</h3>
-            <div class="metric-row">
-              <span>Verwacht bereik</span>
-              <strong id="reachOut">32.400 personen</strong>
-            </div>
-            <div class="metric-row">
-              <span>Geschatte kliks</span>
-              <strong id="clicksOut">1.458 kliks</strong>
-            </div>
-            <div class="metric-row" style="border: none;">
-              <span>Aanbevolen pakket</span>
-              <strong id="pkgOut" style="font-size: 1.05rem; color: #34d399;">Groei Campagne</strong>
-            </div>
-            <div class="bar-meter"><div class="bar-fill" id="impactBar"></div></div>
-          </div>
-          <button type="button" class="calc-cta" id="applyPlanBtn">Zet dit plan klaar in het offerteformulier ↓</button>
+          <div class="compare-divider" id="compareLine"></div>
+          <div class="compare-handle" id="compareHandle">⇄</div>
+          <input type="range" min="5" max="95" value="50" class="compare-slider" id="compareRange" aria-label="Vergelijk voor en na" />
         </div>
       </div>
     </section>
   </div>
+
+  <!-- Live Campagne Simulator -->
+  <section id="calculator" class="reveal">
+    <div class="section-header">
+      <span class="section-tag">Interactieve Web-App</span>
+      <h2>Live Campagne &amp; Bereik Simulator</h2>
+      <p class="subtitle">Schuif met je budget en kanalen om live je bereik, kliks en ideale pakket te berekenen.</p>
+    </div>
+
+    <div class="calc-box">
+      <div>
+        <div class="calc-group">
+          <div class="calc-label">
+            <label for="budgetRange">Maandelijks advertentiebudget</label>
+            <span id="budgetVal">€ 500</span>
+          </div>
+          <input type="range" id="budgetRange" min="150" max="2500" step="50" value="500" />
+        </div>
+
+        <div class="calc-group">
+          <div class="calc-label">
+            <label for="channelRange">Aantal social media kanalen</label>
+            <span id="channelVal">2 kanalen</span>
+          </div>
+          <input type="range" id="channelRange" min="1" max="4" step="1" value="2" />
+        </div>
+
+        <div class="calc-group">
+          <div class="calc-label"><span>Primair campagnedoel</span></div>
+          <div class="goal-pills">
+            <button type="button" class="goal-btn active" data-mult="1.25">Zichtbaarheid</button>
+            <button type="button" class="goal-btn" data-mult="1.0">Website Kliks</button>
+            <button type="button" class="goal-btn" data-mult="1.45">Nieuwe Klanten</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="calc-result">
+        <div>
+          <h3 style="font-size: 1.05rem; opacity: 0.85; margin-bottom: 1rem;">Live Campagne-prognose / maand</h3>
+          <div class="metric-row">
+            <span>Verwacht bereik</span>
+            <strong id="reachOut">32.400 personen</strong>
+          </div>
+          <div class="metric-row">
+            <span>Geschatte kliks</span>
+            <strong id="clicksOut">1.458 kliks</strong>
+          </div>
+          <div class="metric-row" style="border: none;">
+            <span>Aanbevolen pakket</span>
+            <strong id="pkgOut" style="font-size: 1.05rem; color: #34d399;">Groei Campagne</strong>
+          </div>
+          <div class="bar-meter"><div class="bar-fill" id="impactBar"></div></div>
+        </div>
+        <button type="button" class="calc-cta" id="applyPlanBtn">Zet dit plan klaar in het offerteformulier ↓</button>
+      </div>
+    </div>
+  </section>
 
   <!-- Portfolio -->
-  <section id="portfolio" class="reveal">
-    <div class="section-header">
-      <span class="section-tag">Portfolio &amp; Cases</span>
-      <h2>Bewezen resultaten voor onze klanten</h2>
-      <p class="subtitle">Filter op categorie en klik op een kaart om de volledige case study te openen.</p>
-    </div>
-
-    <div class="filter-bar">
-      <button class="filter-btn active" data-filter="all">Alles</button>
-      <button class="filter-btn" data-filter="social">Social Media</button>
-      <button class="filter-btn" data-filter="branding">Merkidentiteit</button>
-      <button class="filter-btn" data-filter="video">Video &amp; Reclame</button>
-    </div>
-
-    <div class="cases-grid">
-      <div class="case-card" data-category="social" data-title="Bakkerij De Zon — Zomercampagne" data-result="+240% lokaal bereik &amp; 450 extra winkelbezoekers" data-detail="Lokale Instagram- en Facebookcampagne met korte video's van verse zomerproducten en een gerichte actie binnen 8 km.">
-        <div class="case-banner blue">
-          <span class="case-badge">Social Media</span>
-          <div class="case-metric">+240% Bereik</div>
-        </div>
-        <div class="case-body">
-          <h3>Bakkerij De Zon</h3>
-          <p>Lokale social campagne die binnen drie weken honderden nieuwe klanten opleverde.</p>
-          <span class="case-link">Open case study →</span>
-        </div>
-      </div>
-
-      <div class="case-card" data-category="branding" data-title="Velo Fit Club — Complete Rebrand" data-result="100% nieuwe merkidentiteit &amp; 180 nieuwe leden" data-detail="Ontwerp van nieuw logo, kleurenpalet, sportkleding-prints, posters en social media templates voor een moderne sportschool.">
-        <div class="case-banner teal">
-          <span class="case-badge">Merkidentiteit</span>
-          <div class="case-metric">Volledige Rebrand</div>
-        </div>
-        <div class="case-body">
-          <h3>Velo Fit Club</h3>
-          <p>Nieuwe huisstijl, logo en promotiemateriaal voor een ambitieuze sportclub.</p>
-          <span class="case-link">Open case study →</span>
-        </div>
-      </div>
-
-      <div class="case-card" data-category="video" data-title="Koffiebar Lokaal — Reels Serie" data-result="28.000+ weergaven &amp; 3,8x hogere doorklikratio" data-detail="Drie sfeervolle TikTok- en Instagram Reels-video's met pakkende hooks en copywriting zorgden in week één voor een explosie aan interactie.">
-        <div class="case-banner indigo">
-          <span class="case-badge">Video &amp; Reclame</span>
-          <div class="case-metric">3,8x Meer Kliks</div>
-        </div>
-        <div class="case-body">
-          <h3>Koffiebar Lokaal</h3>
-          <p>Korte promotievideo's en advertentieteksten die de aandacht direct vasthouden.</p>
-          <span class="case-link">Open case study →</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Pakketten -->
-  <div class="band" id="pakketten">
+  <div class="band" id="portfolio">
     <section class="reveal">
       <div class="section-header">
-        <span class="section-tag">Pakketten</span>
-        <h2>Transparante bundels op maat</h2>
-        <p class="subtitle">Kies een pakket en ontvang hieronder direct een gepersonaliseerde PDF-offerte.</p>
+        <span class="section-tag">Portfolio &amp; Cases</span>
+        <h2>Bewezen resultaten voor onze klanten</h2>
+        <p class="subtitle">Filter op categorie en klik op een kaart om de volledige case study te openen.</p>
       </div>
 
-      <div class="pricing-grid">
-        <div class="price-card">
-          <div>
-            <h3>Starter Boost</h3>
-            <div class="price-amount">€ 249 <span>/ eenmalig</span></div>
-            <ul class="price-features">
-              <li>Intake &amp; doelgroepanalyse</li>
-              <li>3 social media posts op maat</li>
-              <li>1 digitale promotiebanner</li>
-              <li>2 revisierondes inbegrepen</li>
-            </ul>
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">Alles</button>
+        <button class="filter-btn" data-filter="social">Social Media</button>
+        <button class="filter-btn" data-filter="branding">Merkidentiteit</button>
+        <button class="filter-btn" data-filter="video">Video &amp; Reclame</button>
+      </div>
+
+      <div class="cases-grid">
+        <div class="case-card" data-category="social" data-title="Bakkerij De Zon — Zomercampagne" data-result="+240% lokaal bereik &amp; 450 extra winkelbezoekers" data-detail="Lokale Instagram- en Facebookcampagne met korte video's van verse zomerproducten en een gerichte actie binnen 8 km.">
+          <div class="case-banner blue">
+            <span class="case-badge">Social Media</span>
+            <div class="case-metric">+240% Bereik</div>
           </div>
-          <a href="#aanvraag" class="price-btn">Kies Starter Boost</a>
+          <div class="case-body">
+            <h3>Bakkerij De Zon</h3>
+            <p>Lokale social campagne die binnen drie weken honderden nieuwe klanten opleverde.</p>
+            <span class="case-link">Open case study →</span>
+          </div>
         </div>
 
-        <div class="price-card featured">
-          <span class="popular-tag">Meest gekozen</span>
-          <div>
-            <h3>Groei Campagne</h3>
-            <div class="price-amount">€ 549 <span>/ campagne</span></div>
-            <ul class="price-features">
-              <li>Volledige campagnestrategie</li>
-              <li>8 social media posts + 2 Reels</li>
-              <li>Huisstijl-templates op maat</li>
-              <li>Instagram &amp; TikTok advertentie-opzet</li>
-              <li>Persoonlijke projectbegeleiding</li>
-            </ul>
+        <div class="case-card" data-category="branding" data-title="Velo Fit Club — Complete Rebrand" data-result="100% nieuwe merkidentiteit &amp; 180 nieuwe leden" data-detail="Ontwerp van nieuw logo, kleurenpalet, sportkleding-prints, posters en social media templates voor een moderne sportschool.">
+          <div class="case-banner teal">
+            <span class="case-badge">Merkidentiteit</span>
+            <div class="case-metric">Volledige Rebrand</div>
           </div>
-          <a href="#aanvraag" class="price-btn">Kies Groei Campagne</a>
+          <div class="case-body">
+            <h3>Velo Fit Club</h3>
+            <p>Nieuwe huisstijl, logo en promotiemateriaal voor een ambitieuze sportclub.</p>
+            <span class="case-link">Open case study →</span>
+          </div>
         </div>
 
-        <div class="price-card">
-          <div>
-            <h3>Full-Service Maatwerk</h3>
-            <div class="price-amount">Op maat <span>/ offerte</span></div>
-            <ul class="price-features">
-              <li>Complete merkidentiteit &amp; Brand Guide</li>
-              <li>Videoproductie op locatie</li>
-              <li>Doorlopend beheer van alle kanalen</li>
-              <li>Maandelijkse groeianalyse</li>
-            </ul>
+        <div class="case-card" data-category="video" data-title="Koffiebar Lokaal — Reels Serie" data-result="28.000+ weergaven &amp; 3,8x hogere doorklikratio" data-detail="Drie sfeervolle TikTok- en Instagram Reels-video's met pakkende hooks en copywriting zorgden in week één voor een explosie aan interactie.">
+          <div class="case-banner indigo">
+            <span class="case-badge">Video &amp; Reclame</span>
+            <div class="case-metric">3,8x Meer Kliks</div>
           </div>
-          <a href="#aanvraag" class="price-btn">Vraag maatwerk aan</a>
+          <div class="case-body">
+            <h3>Koffiebar Lokaal</h3>
+            <p>Korte promotievideo's en advertentieteksten die de aandacht direct vasthouden.</p>
+            <span class="case-link">Open case study →</span>
+          </div>
         </div>
       </div>
     </section>
   </div>
 
-  <!-- Team -->
-  <section id="team" class="reveal">
+  <!-- Technische Systeem-Architectuur (Informatica Showcase) -->
+  <section id="architectuur" class="reveal">
     <div class="section-header">
-      <span class="section-tag">Ons Team</span>
-      <h2>De specialisten van Ferro Marketing</h2>
-      <p class="subtitle">Vier gedreven krachten die strategie, design en techniek combineren.</p>
+      <span class="section-tag">Technische Architectuur</span>
+      <h2>Hoe onze geautomatiseerde offerte-engine werkt</h2>
+      <p class="subtitle">Klik op een stap in onze cloud-pipeline om de datastroom van frontend naar PDF te bekijken.</p>
     </div>
 
-    <div class="team-grid">
-      <div class="team-card tilt-card">
-        <div class="avatar">MK</div>
-        <h3>Maya Kahlous</h3>
-        <span class="team-role">Strategie &amp; Webtechniek</span>
-        <p>Verantwoordelijk voor digitale campagnes, webintegratie en geautomatiseerde offertesystemen.</p>
+    <div class="pipeline-grid">
+      <button type="button" class="node-btn active" data-log="[STAP 1 — FRONTEND] GitHub Pages (index.html) host de responsieve web-app en sluit het Google Formulier veilig in via een sandboxed iframe.">
+        <span class="node-step">01. FRONTEND</span>
+        <h4>GitHub Pages</h4>
+        <span>HTML5 / CSS3 / ES6 JS</span>
+      </button>
+      <button type="button" class="node-btn" data-log="[STAP 2 — INPUT] Google Forms valideert verplichte velden (bedrijfsnaam, doelgroep, e-mailadres) en verstuurt een gestructureerd POST-event.">
+        <span class="node-step">02. INVOER</span>
+        <h4>Google Forms</h4>
+        <span>Validatie &amp; Verzending</span>
+      </button>
+      <button type="button" class="node-btn" data-log="[STAP 3 — DATABASE] Google Sheets (tabblad Form_Responses2) slaat elke aanvraag op als nieuwe recordrij met tijdstempel en unieke sleutel.">
+        <span class="node-step">03. DATABASE</span>
+        <h4>Google Sheets</h4>
+        <span>Form_Responses2</span>
+      </button>
+      <button type="button" class="node-btn" data-log="[STAP 4 — BACKEND TRIGGER] Google Apps Script (Code.gs) vuurt via onFormSubmit(), genereert een uniek Opdracht-ID en vult een Google Docs-sjabloon.">
+        <span class="node-step">04. BACKEND</span>
+        <h4>Apps Script</h4>
+        <span>Code.gs + PDF Engine</span>
+      </button>
+      <button type="button" class="node-btn" data-log="[STAP 5 — OUTPUT] Het document wordt geconverteerd naar PDF, opgeslagen in Google Drive en direct als bijlage gemaild naar de klant.">
+        <span class="node-step">05. OUTPUT</span>
+        <h4>Gmail &amp; Drive</h4>
+        <span>PDF-Offerte &lt; 60 sec</span>
+      </button>
+    </div>
+
+    <div class="pipeline-console">
+      <div class="console-bar">
+        <span class="c-dot" style="background:#ef4444;"></span>
+        <span class="c-dot" style="background:#f59e0b;"></span>
+        <span class="c-dot" style="background:#10b981;"></span>
       </div>
-      <div class="team-card tilt-card">
-        <div class="avatar">AD</div>
-        <h3>Anastasia Damaskou</h3>
-        <span class="team-role">Creative Direction</span>
-        <p>Bewaakt de visuele lijn, merkidentiteit en het creatieve concept achter elke reclame.</p>
-      </div>
-      <div class="team-card tilt-card">
-        <div class="avatar">AK</div>
-        <h3>Alessandra Kuilboer</h3>
-        <span class="team-role">Client Relations &amp; Projecten</span>
-        <p>Eerste aanspreekpunt voor klanten en verantwoordelijk voor planning en offertebeheer.</p>
-      </div>
-      <div class="team-card tilt-card">
-        <div class="avatar">LH</div>
-        <h3>Livia Huang</h3>
-        <span class="team-role">Content &amp; Doelgroepanalyse</span>
-        <p>Vertaalt klantwensen naar pakkende content en onderzoekt waar de doelgroep het beste reageert.</p>
-      </div>
+      <div id="consoleText">[STAP 1 — FRONTEND] GitHub Pages (index.html) host de responsieve web-app en sluit het Google Formulier veilig in via een sandboxed iframe.</div>
     </div>
   </section>
+
+  <!-- Team -->
+  <div class="band" id="team">
+    <section class="reveal">
+      <div class="section-header">
+        <span class="section-tag">Ons Team</span>
+        <h2>De specialisten van Ferro Marketing</h2>
+        <p class="subtitle">Vier gedreven krachten die strategie, design en techniek combineren.</p>
+      </div>
+
+      <div class="team-grid">
+        <div class="team-card tilt-card">
+          <div class="avatar">MK</div>
+          <h3>Maya Kahlous</h3>
+          <span class="team-role">Strategie &amp; Webtechniek</span>
+          <p>Verantwoordelijk voor digitale campagnes, webintegratie en geautomatiseerde offertesystemen.</p>
+        </div>
+        <div class="team-card tilt-card">
+          <div class="avatar">AD</div>
+          <h3>Anastasia Damaskou</h3>
+          <span class="team-role">Creative Direction</span>
+          <p>Bewaakt de visuele lijn, merkidentiteit en het creatieve concept achter elke reclame.</p>
+        </div>
+        <div class="team-card tilt-card">
+          <div class="avatar">AK</div>
+          <h3>Alessandra Kuilboer</h3>
+          <span class="team-role">Client Relations &amp; Projecten</span>
+          <p>Eerste aanspreekpunt voor klanten en verantwoordelijk voor planning en offertebeheer.</p>
+        </div>
+        <div class="team-card tilt-card">
+          <div class="avatar">LH</div>
+          <h3>Livia Huang</h3>
+          <span class="team-role">Content &amp; Doelgroepanalyse</span>
+          <p>Vertaalt klantwensen naar pakkende content en onderzoekt waar de doelgroep het beste reageert.</p>
+        </div>
+      </div>
+    </section>
+  </div>
 
   <!-- Offerte Formulier -->
   <section id="aanvraag" class="reveal">
@@ -1120,14 +1289,15 @@
         <h4>Navigatie</h4>
         <ul>
           <li><a href="#diensten">Diensten</a></li>
+          <li><a href="#impact">Voor &amp; Na</a></li>
           <li><a href="#calculator">Live Simulator</a></li>
-          <li><a href="#portfolio">Portfolio</a></li>
-          <li><a href="#pakketten">Pakketten</a></li>
+          <li><a href="#architectuur">Systeemarchitectuur</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h4>Over Ons</h4>
         <ul>
+          <li><a href="#portfolio">Portfolio</a></li>
           <li><a href="#team">Ons Team</a></li>
           <li><a href="#aanvraag">Offerte aanvragen</a></li>
         </ul>
@@ -1177,7 +1347,13 @@
   </div>
 
   <script>
-    // 1. Scroll voortgangsbalk
+    // 1. Cursor spotlight & scroll voortgang
+    const glow = document.getElementById('cursorGlow');
+    window.addEventListener('mousemove', e => {
+      glow.style.left = e.clientX + 'px';
+      glow.style.top = e.clientY + 'px';
+    });
+
     window.addEventListener('scroll', () => {
       const scrolled = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
       document.getElementById('scrollProgress').style.width = scrolled + '%';
@@ -1227,12 +1403,12 @@
       mouse.x = e.clientX - rect.left;
       mouse.y = e.clientY - rect.top;
     });
-    for (let i = 0; i < 42; i++) {
+    for (let i = 0; i < 45; i++) {
       particles.push({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
-        vx: (Math.random() - 0.5) * 0.6,
-        vy: (Math.random() - 0.5) * 0.6
+        vx: (Math.random() - 0.5) * 0.65,
+        vy: (Math.random() - 0.5) * 0.65
       });
     }
     function animateParticles() {
@@ -1242,26 +1418,25 @@
         if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
         if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(56, 189, 248, 0.75)';
+        ctx.arc(p.x, p.y, 2.2, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.8)';
         ctx.fill();
         for (let j = i + 1; j < particles.length; j++) {
-          const dx = p.x - particles[j].x, dy = p.y - particles[j].y;
-          const dist = Math.hypot(dx, dy);
-          if (dist < 120) {
+          const dist = Math.hypot(p.x - particles[j].x, p.y - particles[j].y);
+          if (dist < 125) {
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = `rgba(96, 165, 250, ${0.22 * (1 - dist / 120)})`;
+            ctx.strokeStyle = `rgba(96, 165, 250, ${0.24 * (1 - dist / 125)})`;
             ctx.stroke();
           }
         }
         const mDist = Math.hypot(p.x - mouse.x, p.y - mouse.y);
-        if (mDist < 150) {
+        if (mDist < 160) {
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(mouse.x, mouse.y);
-          ctx.strokeStyle = `rgba(52, 211, 153, ${0.45 * (1 - mDist / 150)})`;
+          ctx.strokeStyle = `rgba(52, 211, 153, ${0.5 * (1 - mDist / 160)})`;
           ctx.stroke();
         }
       });
@@ -1296,14 +1471,23 @@
         const r = card.getBoundingClientRect();
         const x = (e.clientX - r.left) / r.width - 0.5;
         const y = (e.clientY - r.top) / r.height - 0.5;
-        card.style.transform = `perspective(700px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-4px)`;
+        card.style.transform = `perspective(700px) rotateY(${x * 9}deg) rotateX(${-y * 9}deg) translateY(-4px)`;
       });
       card.addEventListener('mouseleave', () => {
         card.style.transform = 'perspective(700px) rotateY(0) rotateX(0)';
       });
     });
 
-    // 8. Live Campagne Simulator + Plan-koppeling
+    // 8. Interactieve Voor / Na Slider
+    const compareRange = document.getElementById('compareRange');
+    compareRange.addEventListener('input', () => {
+      const val = compareRange.value;
+      document.getElementById('compareBefore').style.clipPath = `inset(0 ${100 - val}% 0 0)`;
+      document.getElementById('compareLine').style.left = val + '%';
+      document.getElementById('compareHandle').style.left = val + '%';
+    });
+
+    // 9. Live Campagne Simulator + Plan-koppeling
     const budgetRange = document.getElementById('budgetRange');
     const channelRange = document.getElementById('channelRange');
     const goalBtns = document.querySelectorAll('.goal-btn');
@@ -1347,7 +1531,7 @@
     document.getElementById('applyPlanBtn').addEventListener('click', () => {
       navigator.clipboard?.writeText(currentSummary);
       const banner = document.getElementById('planBanner');
-      document.getElementById('planBannerText').textContent = '✓ ' + currentSummary + ' (gekopieerd naar klembord — plak in het formulier!)';
+      document.getElementById('planBannerText').textContent = '✓ ' + currentSummary + ' (gekopieerd — plak in het formulier!)';
       banner.classList.add('show');
       document.getElementById('aanvraag').scrollIntoView({ behavior: 'smooth' });
     });
@@ -1355,7 +1539,17 @@
       navigator.clipboard?.writeText(currentSummary);
     });
 
-    // 9. Portfolio Filter + Modal
+    // 10. Interactieve Systeem-Architectuur Console
+    const nodeBtns = document.querySelectorAll('.node-btn');
+    nodeBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        nodeBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('consoleText').textContent = btn.dataset.log;
+      });
+    });
+
+    // 11. Portfolio Filter + Modal
     const filterBtns = document.querySelectorAll('.filter-btn');
     const caseCards = document.querySelectorAll('.case-card');
     filterBtns.forEach(btn => {
@@ -1382,7 +1576,7 @@
     document.getElementById('modalCta').addEventListener('click', () => modal.classList.remove('open'));
     modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
 
-    // 10. Live Assistent Widget
+    // 12. Live Assistent Widget
     const chatBox = document.getElementById('chatBox');
     document.getElementById('chatFab').addEventListener('click', () => chatBox.classList.toggle('open'));
     document.getElementById('chatClose').addEventListener('click', () => chatBox.classList.remove('open'));
