@@ -378,3 +378,64 @@ function voerSysteemCheckUit() {
     SpreadsheetApp.getUi().ButtonSet.OK
   );
 }
+// =========================================================================
+// 6. WEBHOOK / API-EINDPUNT (doPost voor directe JSON-aanvragen)
+// =========================================================================
+function doPost(e) {
+  try {
+    var data = JSON.parse(e.postData.contents);
+    var sheet = haalReactieSheet();
+    var nieuweRij = sheet.getLastRow() + 1;
+    var opdrachtId = maakOpdrachtId(nieuweRij);
+
+    // Zet de website-aanvraag netjes in de Sheet
+    sheet.getRange(nieuweRij, 1, 1, 7).setValues([[
+      new Date(),
+      data.bedrijfsnaam,
+      data.contactpersoon,
+      data.email,
+      data.kanalen || '-',
+      data.omschrijving,
+      data.budget
+    ]]);
+    sheet.getRange(nieuweRij, 14).setValue('Offerte verzonden'); // Kolom N (status)
+    sheet.getRange(nieuweRij, 15).setValue('Offerte verzonden'); // Kolom O (laatst gemaild)
+    sheet.getRange(nieuweRij, 16).setValue(opdrachtId);          // Kolom P (Opdracht-ID)
+
+    // Maak de PDF en verstuur de mail
+    var offerteResultaat = maakOffertePdf(
+      opdrachtId,
+      data.bedrijfsnaam,
+      data.contactpersoon,
+      data.email,
+      data.kanalen,
+      data.omschrijving,
+      data.budget
+    );
+
+    sheet.getRange(nieuweRij, 17).setValue(offerteResultaat.pdfUrl); // Kolom Q (Drive-link)
+    kleurStatusRij(sheet, nieuweRij, 'Offerte verzonden');
+
+    var onderwerp = 'Bevestiging & Offerte Ferro Marketing (' + opdrachtId + ')';
+    var inhoudHtml = `
+      <p>Beste <strong>${data.contactpersoon}</strong>,</p>
+      <p>Bedankt voor je aanvraag via onze website voor <strong>${data.bedrijfsnaam}</strong>! Onder referentienummer <strong>${opdrachtId}</strong> hebben wij direct een gepersonaliseerde offerte voor je opgesteld (zie bijlage).</p>
+    `;
+    var htmlBericht = maakHtmlTemplate('Offerte & Bevestiging (' + opdrachtId + ')', 'WEBSITE AANVRAAG', '#2563eb', inhoudHtml);
+
+    MailApp.sendEmail({
+      to: data.email,
+      subject: onderwerp,
+      body: 'Beste ' + data.contactpersoon + ', bedankt voor uw aanvraag (' + opdrachtId + '). In de bijlage vindt u uw offerte.',
+      htmlBody: htmlBericht,
+      attachments: [offerteResultaat.pdfBlob]
+    });
+
+    return ContentService.createTextOutput(JSON.stringify({ status: 'ok', opdrachtId: opdrachtId }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (fout) {
+    logFoutmelding('Website-formulier (doPost)', 'Fout bij verwerken website-aanvraag', fout.message);
+    return ContentService.createTextOutput(JSON.stringify({ status: 'error', message: fout.message }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
