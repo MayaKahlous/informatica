@@ -23,3 +23,13 @@ jobs:
 
       - name: Voer tests.js uit
         run: node tests.js
+
+      - name: Zet samenvatting op Summary-pagina
+        run: |
+          echo "## Kwaliteit (H) — Testoverzicht Versie 9" >> $GITHUB_STEP_SUMMARY
+          echo '```text' >> $GITHUB_STEP_SUMMARY
+          node tests.js >> $GITHUB_STEP_SUMMARY
+          echo '```' >> $GITHUB_STEP_SUMMARY
+
+
+        
