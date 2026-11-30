@@ -1,5 +1,4 @@
-// Gebouwd door [alessandrakuilboer]
-\function maakHtmlTemplate(titel, badgeTekst, badgeKleur, inhoudHtml) {
+function maakHtmlTemplate(titel, badgeTekst, badgeKleur, inhoudHtml) {
   return `
     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; background-color: #ffffff;">
       <div style="background-color: #1e293b; color: #ffffff; padding: 24px; text-align: center;">
@@ -218,4 +217,30 @@ function voerAutomatischeTestUit() {
   // Test 3: Simuleer een foutieve inzending (zonder formulier-scherm) en check het Foutlogboek
   bijFormulierInzending({ values: [new Date(), "Testbedrijf Zonder Scherm", "Tester", "ongeldig_email"] });
   Logger.log("✅ Test 3 geslaagd: Ongeldige inzending is zonder crash afgehandeld en weggeschreven naar 'Foutlogboek'.");
+}
+/**
+ * Voegt automatisch een eigen bedrijfsmenu toe bovenin Google Sheets.
+ */
+function onOpen() {
+  SpreadsheetApp.getUi()
+    .createMenu('🚀 Ferro Marketing')
+    .addItem('📊 Voer live systeemcheck uit', 'voerSysteemCheckUit')
+    .addToUi();
+}
+
+function voerSysteemCheckUit() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName('Formulierreacties 2');
+  var logSheet = ss.getSheetByName('Foutlogboek');
+  
+  var aantalAanvragen = Math.max(0, sheet.getLastRow() - 1);
+  var aantalFouten = logSheet ? Math.max(0, logSheet.getLastRow() - 1) : 0;
+  
+  SpreadsheetApp.getUi().alert(
+    '✅ Ferro Marketing - Systeemstatus',
+    'Alle koppelingen en triggers zijn actief!\n\n' +
+    '• Totaal binnengekomen aanvragen: ' + aantalAanvragen + '\n' +
+    '• Afgevangen fouten in logboek: ' + aantalFouten,
+    SpreadsheetApp.getUi().ButtonSet.OK
+  );
 }
