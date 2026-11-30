@@ -1,0 +1,25 @@
+name: Kwaliteit (H) - Versie 9 Checks
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  run-quality-tests:
+    name: Controleer testverslag en checks
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Haal repository-code op
+        uses: actions/checkout@v4
+
+      - name: Installeer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Voer tests.js uit
+        run: node tests.js
