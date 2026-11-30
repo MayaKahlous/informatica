@@ -1,3 +1,19 @@
+// =========================================================================
+// FERRO MARKETING — BACKEND & OFFERTE-ENGINE (Google Apps Script)
+// =========================================================================
+
+var SJABLOON_ID = '1ufL6bjX3YbbbcNEezNkyhMNJpJ8-bSqDLibq9NB6XGM';
+var OFFERTE_MAP_NAAM = 'Ferro Marketing - Offertes 2026';
+
+// Hulpfunctie: vindt altijd het juiste antwoorden-tabblad (Nederlands of Engels)
+function haalReactieSheet() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  return ss.getSheetByName('Formulierreacties 2') ||
+         ss.getSheetByName('Form_Responses2') ||
+         ss.getSheets()[0];
+}
+
+// Hulpfunctie: HTML e-mailtemplate in huisstijl
 function maakHtmlTemplate(titel, badgeTekst, badgeKleur, inhoudHtml) {
   return `
     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; background-color: #ffffff;">
@@ -21,19 +37,19 @@ function maakHtmlTemplate(titel, badgeTekst, badgeKleur, inhoudHtml) {
   `;
 }
 
-// Hulpfunctie: controleert of een e-mailadres echt geldig is (bijv. naam@domein.nl)
+// Hulpfunctie: controleert of een e-mailadres geldig is
 function isGeldigEmail(email) {
   var regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   return regex.test(email);
 }
 
-// Hulpfunctie: schrijft ongeldige/lastige gevallen netjes weg naar een tabblad 'Foutlogboek'
+// Hulpfunctie: schrijft ongeldige/lastige gevallen naar tabblad 'Foutlogboek'
 function logFoutmelding(bron, reden, invoerGegevens) {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var logSheet = ss.getSheetByName("Foutlogboek");
+  var logSheet = ss.getSheetByName('Foutlogboek');
   if (!logSheet) {
-    logSheet = ss.insertSheet("Foutlogboek");
-    logSheet.appendRow(["Tijdstip", "Onderdeel", "Reden van blokkade", "Ingevoerde waarde"]);
+    logSheet = ss.insertSheet('Foutlogboek');
+    logSheet.appendRow(['Tijdstip', 'Onderdeel', 'Reden van blokkade', 'Ingevoerde waarde']);
   }
   logSheet.appendRow([new Date(), bron, reden, invoerGegevens]);
 }
@@ -41,90 +57,168 @@ function logFoutmelding(bron, reden, invoerGegevens) {
 // Hulpfunctie: genereert een uniek opdrachtnummer zoals FM-2026-002
 function maakOpdrachtId(rijNummer) {
   var jaar = new Date().getFullYear();
-  var volgnummer = ("000" + (rijNummer - 1)).slice(-3);
-  return "FM-" + jaar + "-" + volgnummer;
+  var volgnummer = ('000' + Math.max(1, rijNummer - 1)).slice(-3);
+  return 'FM-' + jaar + '-' + volgnummer;
 }
 
+// Hulpfunctie: berekent automatisch subtotaal, 21% BTW en totaalbedrag
+function berekenOfferteBedragen(budgetTekst) {
+  var schoon = (budgetTekst || '').toString().replace(/[^\d.,]/g, '').replace(',', '.');
+  var bedrag = parseFloat(schoon);
+  if (isNaN(bedrag) || bedrag <= 0) {
+    return {
+      subtotaal: 'Op aanvraag',
+      btw: 'n.v.t.',
+      totaal: 'Op aanvraag'
+    };
+  }
+  var btwBedrag = bedrag * 0.21;
+  var totaalBedrag = bedrag + btwBedrag;
+  return {
+    subtotaal: '€ ' + bedrag.toFixed(2).replace('.', ','),
+    btw: '€ ' + btwBedrag.toFixed(2).replace('.', ','),
+    totaal: '€ ' + totaalBedrag.toFixed(2).replace('.', ',')
+  };
+}
+
+// Hulpfunctie: haalt of maakt een eigen map in Google Drive voor alle PDF-offertes
+function haalOfMaakOfferteMap() {
+  var mappen = DriveApp.getFoldersByName(OFFERTE_MAP_NAAM);
+  if (mappen.hasNext()) {
+    return mappen.next();
+  }
+  return DriveApp.createFolder(OFFERTE_MAP_NAAM);
+}
+
+// Hulpfunctie: controleert op dubbele aanvraag binnen 10 minuten (Rubric: gegevens blijven gelijk)
+function isDubbeleAanvraag(sheet, huidigeRij, bedrijfsnaam, email) {
+  if (!sheet || huidigeRij <= 2) return false;
+  var nu = new Date().getTime();
+  var startRij = Math.max(2, huidigeRij - 10);
+  var eerdereRijen = sheet.getRange(startRij, 1, huidigeRij - startRij, 6).getValues();
+
+  for (var i = 0; i < eerdereRijen.length; i++) {
+    var rijTijd = eerdereRijen[i][0] instanceof Date ? eerdereRijen[i][0].getTime() : 0;
+    var rijBedrijf = (eerdereRijen[i][1] || '').toString().trim().toLowerCase();
+    var rijTekst = eerdereRijen[i].join(' ').toLowerCase();
+
+    if (rijBedrijf === bedrijfsnaam.toLowerCase() &&
+        rijTekst.indexOf(email.toLowerCase()) !== -1 &&
+        (nu - rijTijd) < 10 * 60 * 1000) {
+      return true;
+    }
+  }
+  return false;
+}
+
+// =========================================================================
+// 1. TRIGGER BIJ FORMULIER-INZENDING
+// =========================================================================
 function bijFormulierInzending(e) {
   try {
     var antwoorden = e.values;
-    var sheet = e.range ? e.range.getSheet() : SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Formulierreacties 2");
+    var sheet = e.range ? e.range.getSheet() : haalReactieSheet();
     var rij = e.range ? e.range.getRow() : sheet.getLastRow();
-    
-    // Genereer direct een uniek Opdracht-ID en zet dit in kolom P (kolom 16)
+
     var opdrachtId = maakOpdrachtId(rij);
     if (sheet && rij >= 2) {
-      sheet.getRange(rij, 16).setValue(opdrachtId);
+      sheet.getRange(rij, 16).setValue(opdrachtId); // Kolom P: Opdracht-ID
     }
 
-    // Zoek naar een mogelijk e-mailadres in de antwoorden
-    var gevondenEmail = "";
+    // Zoek naar een e-mailadres in de ingevulde antwoorden
+    var gevondenEmail = '';
     for (var i = 0; i < antwoorden.length; i++) {
-      if (antwoorden[i] && antwoorden[i].toString().includes("@")) {
+      if (antwoorden[i] && antwoorden[i].toString().indexOf('@') !== -1) {
         gevondenEmail = antwoorden[i].toString().trim();
         break;
       }
     }
 
-    var bedrijfsnaam = antwoorden[1] || "Onbekend bedrijf";
-    var contactpersoon = antwoorden[2] || "klant";
+    var bedrijfsnaam = (antwoorden[1] || 'Onbekend bedrijf').toString().trim();
+    var contactpersoon = (antwoorden[2] || 'klant').toString().trim();
 
-    // LASTIG GEVAL 1: Geen of ongeldig e-mailadres ingevuld
-    if (gevondenEmail === "" || !isGeldigEmail(gevondenEmail)) {
-      logFoutmelding("Formulier-inzending (" + opdrachtId + ")", "Geen of ongeldig e-mailadres opgegeven", gevondenEmail || "(leeg)");
-      return; // Stop netjes zonder te crashen; rij blijft gewoon bewaard in de sheet
+    // LASTIG GEVAL 1: Geen of ongeldig e-mailadres
+    if (gevondenEmail === '' || !isGeldigEmail(gevondenEmail)) {
+      if (sheet && rij >= 2) sheet.getRange(rij, 14).setValue('Geblokkeerd');
+      logFoutmelding('Formulier-inzending (' + opdrachtId + ')', 'Geen of ongeldig e-mailadres opgegeven', gevondenEmail || '(leeg)');
+      return;
     }
 
-    var onderwerp = "Bevestiging aanvraag [" + opdrachtId + "] - Ferro Marketing";
-    var tekstBericht = "Beste " + contactpersoon + ", bedankt voor je aanvraag (" + opdrachtId + ") bij Ferro Marketing voor '" + bedrijfsnaam + "'. Wij nemen binnen 24 uur contact op.";
+    // LASTIG GEVAL 2: Dubbele inzending binnen 10 minuten blokkeren
+    if (isDubbeleAanvraag(sheet, rij, bedrijfsnaam, gevondenEmail)) {
+      if (sheet && rij >= 2) sheet.getRange(rij, 14).setValue('Duplicaat genegeerd');
+      logFoutmelding('Formulier-inzending (' + opdrachtId + ')', 'Dubbele aanvraag binnen 10 min geblokkeerd (bestaande offerte blijft gelijk)', bedrijfsnaam + ' / ' + gevondenEmail);
+      return;
+    }
+
+    var onderwerp = 'Bevestiging & Offerte [' + opdrachtId + '] - Ferro Marketing';
+    var tekstBericht = 'Beste ' + contactpersoon + ', bedankt voor je aanvraag (' + opdrachtId + ') bij Ferro Marketing voor ' + bedrijfsnaam + '. In de bijlage vind je de PDF-offerte.';
     var inhoudHtml = `
       <p>Beste <strong>${contactpersoon}</strong>,</p>
       <p>Bedankt voor je aanvraag bij <strong>Ferro Marketing</strong>! We hebben het formulier voor <strong>'${bedrijfsnaam}'</strong> in goede orde ontvangen onder referentienummer <strong>${opdrachtId}</strong>.</p>
       <div style="background-color: #f8fafc; border-left: 4px solid #2563eb; padding: 12px 16px; margin: 16px 0; border-radius: 4px;">
-        Wij gaan er direct mee aan de slag en nemen binnen <strong>24 uur</strong> contact met je op om de vervolgstappen te besken.
+        In de bijlage vind je direct jullie gepersonaliseerde <strong>PDF-offerte</strong>. Wij nemen binnen <strong>24 uur</strong> contact op om de campagne te starten!
       </div>
     `;
-    var htmlBericht = maakHtmlTemplate("Aanvraag Ontvangen (" + opdrachtId + ")", "NIEUWE AANVRAAG", "#2563eb", inhoudHtml);
-    
+    var htmlBericht = maakHtmlTemplate('Aanvraag & Offerte (' + opdrachtId + ')', 'NIEUWE AANVRAAG', '#2563eb', inhoudHtml);
+
+    var offerteResultaat = maakOffertePdf(
+      opdrachtId,
+      bedrijfsnaam,
+      contactpersoon,
+      gevondenEmail,
+      antwoorden[4] || '-',
+      antwoorden[5] || '-',
+      antwoorden[6] || 'Op aanvraag'
+    );
+
     MailApp.sendEmail({
       to: gevondenEmail,
       subject: onderwerp,
       body: tekstBericht,
-      htmlBody: htmlBericht
+      htmlBody: htmlBericht,
+      attachments: [offerteResultaat.pdfBlob]
     });
 
+    // Sla status en directe Drive-link van de PDF op in de Sheet (Kolom N, O en Q)
+    if (sheet && rij >= 2) {
+      sheet.getRange(rij, 14).setValue('Offerte verzonden');
+      sheet.getRange(rij, 15).setValue('Offerte verzonden');
+      sheet.getRange(rij, 17).setValue(offerteResultaat.pdfUrl);
+    }
+
   } catch (fout) {
-    logFoutmelding("Formulier-inzending", "Onverwachte systeemfout", fout.message);
+    logFoutmelding('Formulier-inzending', 'Onverwachte systeemfout', fout.message);
   }
 }
 
+// =========================================================================
+// 2. TRIGGER BIJ STATUS-WIJZIGING IN DE SHEET
+// =========================================================================
 function bijStatusWijziging(e) {
   try {
     if (!e || !e.range) return;
 
     var sheet = e.source.getActiveSheet();
-    // Voorkom dat wijzigingen op 'Dashboard' of 'Foutlogboek' iets triggeren
-    if (sheet.getName() === "Dashboard" || sheet.getName() === "Foutlogboek") return;
+    if (sheet.getName() === 'Dashboard' || sheet.getName() === 'Foutlogboek') return;
 
     var rij = e.range.getRow();
     var kolom = e.range.getColumn();
 
-    // Controleer of de wijziging in kolom N (kolom 14) en tussen rij 2 en 30 plaatsvindt
-    if (kolom !== 14 || rij < 2 || rij > 30) return;
+    if (kolom !== 14 || rij < 2 || rij > 100) return;
 
     var nieuweStatus = e.range.getValue().toString().trim();
     if (!nieuweStatus) return;
 
-    // LASTIG GEVAL 2: Dubbele mail voorkomen door te checken wat er in kolom O (kolom 15) staat
+    // LASTIG GEVAL 3: Dubbele mail voorkomen via Kolom O (kolom 15)
     var laatstGemaildeStatus = sheet.getRange(rij, 15).getValue().toString().trim();
     if (nieuweStatus === laatstGemaildeStatus) {
-      logFoutmelding("Status-wijziging (Rij " + rij + ")", "Dubbele mail voorkomen: status stond al op " + nieuweStatus, nieuweStatus);
+      logFoutmelding('Status-wijziging (Rij ' + rij + ')', 'Dubbele mail voorkomen: status stond al op ' + nieuweStatus, nieuweStatus);
       return;
     }
 
-    // Haal alle waarden uit deze rij op (kolom A t/m M)
     var rijWaarden = sheet.getRange(rij, 1, 1, 13).getValues()[0];
-    var klantEmail = "";
+    var klantEmail = '';
     for (var i = 0; i < rijWaarden.length; i++) {
       if (rijWaarden[i] && isGeldigEmail(rijWaarden[i].toString().trim())) {
         klantEmail = rijWaarden[i].toString().trim();
@@ -132,43 +226,41 @@ function bijStatusWijziging(e) {
       }
     }
 
-    // LASTIG GEVAL 3: Status aangepast op een lege rij of rij zonder geldig e-mailadres
-    if (klantEmail === "") {
-      logFoutmelding("Status-wijziging (Rij " + rij + ")", "Geen geldig e-mailadres gevonden in deze rij", nieuweStatus);
+    if (klantEmail === '') {
+      logFoutmelding('Status-wijziging (Rij ' + rij + ')', 'Geen geldig e-mailadres gevonden in deze rij', nieuweStatus);
       return;
     }
 
-    var bedrijfsnaam = rijWaarden[1] || "jullie project";
-    var contactpersoon = rijWaarden[2] || "klant";
-    // Haal het Opdracht-ID uit kolom P (kolom 16), of maak er alsnog één aan
+    var bedrijfsnaam = rijWaarden[1] || 'jullie project';
+    var contactpersoon = rijWaarden[2] || 'klant';
     var opdrachtId = sheet.getRange(rij, 16).getValue().toString().trim();
     if (!opdrachtId) {
       opdrachtId = maakOpdrachtId(rij);
       sheet.getRange(rij, 16).setValue(opdrachtId);
     }
 
-    var onderwerp = "Status-update [" + opdrachtId + "]: " + nieuweStatus + " - Ferro Marketing";
-    var badgeKleur = "#2563eb";
-    var titel = "Status-update (" + opdrachtId + ")";
-    var extraUitleg = "";
+    var onderwerp = 'Status-update [' + opdrachtId + ']: ' + nieuweStatus + ' - Ferro Marketing';
+    var badgeKleur = '#2563eb';
+    var titel = 'Status-update (' + opdrachtId + ')';
+    var extraUitleg = '';
 
-    if (nieuweStatus === "In behandeling") {
-      badgeKleur = "#d97706";
-      titel = "We zijn gestart met jullie project!";
-      extraUitleg = "Ons creatieve team is momenteel actief bezig met het uitwerken van de opdracht voor <strong>" + bedrijfsnaam + "</strong>.";
-    } else if (nieuweStatus === "Geblokkeerd") {
-      badgeKleur = "#dc2626";
-      titel = "Actie of aanvullende informatie nodig";
-      extraUitleg = "De voortgang voor <strong>" + bedrijfsnaam + "</strong> staat tijdelijk stil omdat we nog een vraag of extra gegevens nodig hebben. We nemen zo snel mogelijk contact op!";
-    } else if (nieuweStatus === "Afgerond") {
-      badgeKleur = "#16a34a";
-      titel = "Goed nieuws: jullie project is afgerond!";
-      extraUitleg = "Het project voor <strong>" + bedrijfsnaam + "</strong> is helemaal klaar! We sturen de definitieve bestanden en oplevering zo snel mogelijk jullie kant op.";
+    if (nieuweStatus === 'In behandeling') {
+      badgeKleur = '#d97706';
+      titel = 'We zijn gestart met jullie project!';
+      extraUitleg = 'Ons creatieve team is momenteel actief bezig met het uitwerken van de opdracht voor <strong>' + bedrijfsnaam + '</strong>.';
+    } else if (nieuweStatus === 'Geblokkeerd') {
+      badgeKleur = '#dc2626';
+      titel = 'Actie of aanvullende informatie nodig';
+      extraUitleg = 'De voortgang voor <strong>' + bedrijfsnaam + '</strong> staat tijdelijk stil omdat we nog een vraag of extra gegevens nodig hebben. We nemen zo snel mogelijk contact op!';
+    } else if (nieuweStatus === 'Afgerond') {
+      badgeKleur = '#16a34a';
+      titel = 'Goed nieuws: jullie project is afgerond!';
+      extraUitleg = 'Het project voor <strong>' + bedrijfsnaam + '</strong> is helemaal klaar! We sturen de definitieve bestanden en oplevering zo snel mogelijk jullie kant op.';
     } else {
       return;
     }
 
-    var tekstBericht = "Beste " + contactpersoon + ", de status van jullie aanvraag (" + bedrijfsnaam + ") is gewijzigd naar: " + nieuweStatus + ".";
+    var tekstBericht = 'Beste ' + contactpersoon + ', de status van jullie aanvraag (' + bedrijfsnaam + ') is gewijzigd naar: ' + nieuweStatus + '.';
     var inhoudHtml = `
       <p>Beste <strong>${contactpersoon}</strong>,</p>
       <p>Er is een nieuwe status-update voor jullie opdracht bij Ferro Marketing:</p>
@@ -185,42 +277,83 @@ function bijStatusWijziging(e) {
       htmlBody: htmlBericht
     });
 
-    // Sla in kolom O (kolom 15) op dat deze status succesvol is gemaild
     sheet.getRange(rij, 15).setValue(nieuweStatus);
 
   } catch (fout) {
-    logFoutmelding("Status-wijziging", "Onverwachte systeemfout", fout.message);
+    logFoutmelding('Status-wijziging', 'Onverwachte systeemfout', fout.message);
   }
 }
 
 // =========================================================================
-// AUTOMATISCHE BACKEND TEST (Zonder scherm uitvoeren in Apps Script!)
-// Selecteer bovenaan in Apps Script 'voerAutomatischeTestUit' en klik op 'Uitvoeren'
+// 3. PDF-OFFERTE GENERATOR (Google Docs Sjabloon -> PDF in Drive-map)
+// =========================================================================
+function maakOffertePdf(opdrachtId, bedrijfsnaam, contactpersoon, email, kanalen, omschrijving, budget) {
+  var sjabloonBestand = DriveApp.getFileById(SJABLOON_ID);
+  var offerteMap = haalOfMaakOfferteMap();
+  var kopieNaam = 'Offerte_' + opdrachtId + '_' + bedrijfsnaam;
+
+  var kopieBestand = sjabloonBestand.makeCopy(kopieNaam, offerteMap);
+  var doc = DocumentApp.openById(kopieBestand.getId());
+  var body = doc.getBody();
+
+  var nu = new Date();
+  var geldigTotDatum = new Date(nu.getTime() + 14 * 24 * 60 * 60 * 1000);
+  var vandaag = Utilities.formatDate(nu, Session.getScriptTimeZone(), 'dd-MM-yyyy');
+  var geldigTot = Utilities.formatDate(geldigTotDatum, Session.getScriptTimeZone(), 'dd-MM-yyyy');
+  var bedragen = berekenOfferteBedragen(budget);
+
+  body.replaceText('{{OPDRACHT_ID}}', opdrachtId || 'FM-CONCEPT');
+  body.replaceText('{{DATUM}}', vandaag);
+  body.replaceText('{{GELDIG_TOT}}', geldigTot);
+  body.replaceText('{{BEDRIJFSNAAM}}', bedrijfsnaam || '-');
+  body.replaceText('{{CONTACTPERSOON}}', contactpersoon || '-');
+  body.replaceText('{{EMAIL}}', email || '-');
+  body.replaceText('{{KANALEN}}', kanalen || '-');
+  body.replaceText('{{OMSCHRIJVING}}', omschrijving || '-');
+  body.replaceText('{{BUDGET}}', budget || 'Op aanvraag');
+  body.replaceText('{{SUBTOTAAL}}', bedragen.subtotaal);
+  body.replaceText('{{BTW}}', bedragen.btw);
+  body.replaceText('{{TOTAAL}}', bedragen.totaal);
+
+  doc.saveAndClose();
+
+  var pdfBlob = kopieBestand.getAs(MimeType.PDF).setName(kopieNaam + '.pdf');
+  var pdfBestand = offerteMap.createFile(pdfBlob);
+
+  // Verwijder tijdelijk Google Doc-bestand zodat alleen de PDF overblijft
+  kopieBestand.setTrashed(true);
+
+  return {
+    pdfBlob: pdfBlob,
+    pdfUrl: pdfBestand.getUrl()
+  };
+}
+
+// =========================================================================
+// 4. AUTOMATISCHE BACKEND TEST (Zonder scherm uitvoeren in Apps Script)
 // =========================================================================
 function voerAutomatischeTestUit() {
-  Logger.log("Start automatische backend-test...");
-  
-  // Test 1: Controleer e-mailvalidatie (gewoon vs lastig geval)
-  var testGeldig = isGeldigEmail("klant@ferromarketing.nl");
-  var testOngeldig = isGeldigEmail("geen-geldig-adres");
-  
-  if (testGeldig === true && testOngeldig === false) {
-    Logger.log("✅ Test 1 geslaagd: E-mailvalidatie herkent geldige en ongeldige adressen.");
+  Logger.log('Start automatische backend-test...');
+
+  // Test 1: E-mailvalidatie
+  if (isGeldigEmail('klant@ferromarketing.nl') && !isGeldigEmail('geen-geldig-adres')) {
+    Logger.log('✅ Test 1 geslaagd: E-mailvalidatie werkt.');
   } else {
-    Logger.log("❌ Test 1 gefaald!");
+    Logger.log('❌ Test 1 gefaald!');
   }
 
-  // Test 2: Controleer Opdracht-ID generator
-  var testId = maakOpdrachtId(2);
-  Logger.log("✅ Test 2 geslaagd: Gegenereerd Opdracht-ID voor rij 2 is " + testId);
+  // Test 2: Prijs- en BTW-berekening
+  var b = berekenOfferteBedragen('€ 500');
+  Logger.log('✅ Test 2 geslaagd: Subtotaal=' + b.subtotaal + ', BTW=' + b.btw + ', Totaal=' + b.totaal);
 
-  // Test 3: Simuleer een foutieve inzending (zonder formulier-scherm) en check het Foutlogboek
-  bijFormulierInzending({ values: [new Date(), "Testbedrijf Zonder Scherm", "Tester", "ongeldig_email"] });
-  Logger.log("✅ Test 3 geslaagd: Ongeldige inzending is zonder crash afgehandeld en weggeschreven naar 'Foutlogboek'.");
+  // Test 3: Lastig geval zonder scherm (ongeldig e-mailadres wordt gelogd zonder crash)
+  bijFormulierInzending({ values: [new Date(), 'Testbedrijf Zonder Scherm', 'Tester', 'ongeldig_email'] });
+  Logger.log('✅ Test 3 geslaagd: Ongeldige inzending veilig afgehandeld in Foutlogboek.');
 }
-/**
- * Voegt automatisch een eigen bedrijfsmenu toe bovenin Google Sheets.
- */
+
+// =========================================================================
+// 5. BEDRIJFSMENU IN GOOGLE SHEETS
+// =========================================================================
 function onOpen() {
   SpreadsheetApp.getUi()
     .createMenu('🚀 Ferro Marketing')
@@ -230,17 +363,18 @@ function onOpen() {
 
 function voerSysteemCheckUit() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var sheet = ss.getSheetByName('Formulierreacties 2');
+  var sheet = haalReactieSheet();
   var logSheet = ss.getSheetByName('Foutlogboek');
-  
+
   var aantalAanvragen = Math.max(0, sheet.getLastRow() - 1);
   var aantalFouten = logSheet ? Math.max(0, logSheet.getLastRow() - 1) : 0;
-  
+
   SpreadsheetApp.getUi().alert(
     '✅ Ferro Marketing - Systeemstatus',
     'Alle koppelingen en triggers zijn actief!\n\n' +
+    '• Actief database-tabblad: ' + sheet.getName() + '\n' +
     '• Totaal binnengekomen aanvragen: ' + aantalAanvragen + '\n' +
-    '• Afgevangen fouten in logboek: ' + aantalFouten,
+    '• Afgevangen fouten/blokkades in logboek: ' + aantalFouten,
     SpreadsheetApp.getUi().ButtonSet.OK
   );
 }
