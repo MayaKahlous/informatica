@@ -4,6 +4,7 @@
 
 var SJABLOON_ID = '1ufL6bjX3YbbbcNEezNkyhMNJpJ8-bSqDLibq9NB6XGM';
 var OFFERTE_MAP_NAAM = 'Ferro Marketing - Offertes 2026';
+var TEAM_EMAIL = 'alessandrakuilboer@fiorettileerling.nl';
 
 // Hulpfunctie: vindt altijd het juiste antwoorden-tabblad (Nederlands of Engels)
 function haalReactieSheet() {
@@ -440,24 +441,7 @@ function bijFormulierInzending(e) {
       attachments: [offerteResultaat.pdfBlob]
     });
 
-    // Verstuur interne notificatie naar het eigen team-account
-    var teamEmail = Session.getActiveUser().getEmail();
-    if (teamEmail && isGeldigEmail(teamEmail)) {
-      MailApp.sendEmail({
-        to: teamEmail,
-        subject: '[STUDIO TEAM] Nieuwe offerte & map aangemaakt: ' + bedrijfsnaam + ' (' + opdrachtId + ')',
-        body: 'Nieuwe aanvraag ontvangen van ' + contactpersoon + ' (' + bedrijfsnaam + ', ' + gevondenEmail + ').\n' +
-              'Dossiernummer: ' + opdrachtId + '\n' +
-              'Gewenste uiting: ' + kanalen + '\n' +
-              'Offerte PDF: ' + offerteResultaat.pdfUrl + '\n' +
-              'Projectmap (met submappen): ' + projectMappen.klantMapUrl
-      });
-    }
-
-    // Plan automatisch een opvolg-herinnering over 3 dagen in Google Agenda
-    planOpvolgHerinnering(opdrachtId, bedrijfsnaam, contactpersoon, gevondenEmail, offerteResultaat.pdfUrl, projectMappen.klantMapUrl);
-
-    // Sla status, Drive-links en kleurcodering op in de Sheet (Kolom N, O, Q en R)
+    // Sla status, Drive-links en kleurcodering DIRECT op in de Sheet (Kolom N, O, Q en R)
     if (sheet && rij >= 2) {
       sheet.getRange(rij, 14).setValue('Offerte verzonden');
       sheet.getRange(rij, 15).setValue('Offerte verzonden');
@@ -465,6 +449,26 @@ function bijFormulierInzending(e) {
       sheet.getRange(rij, 18).setValue(projectMappen.klantMapUrl);
       kleurStatusRij(sheet, rij, 'Offerte verzonden');
     }
+
+    // Verstuur interne notificatie naar het vaste team-account
+    try {
+      if (TEAM_EMAIL && isGeldigEmail(TEAM_EMAIL)) {
+        MailApp.sendEmail({
+          to: TEAM_EMAIL,
+          subject: '[STUDIO TEAM] Nieuwe offerte & map aangemaakt: ' + bedrijfsnaam + ' (' + opdrachtId + ')',
+          body: 'Nieuwe aanvraag ontvangen van ' + contactpersoon + ' (' + bedrijfsnaam + ', ' + gevondenEmail + ').\n' +
+                'Dossiernummer: ' + opdrachtId + '\n' +
+                'Gewenste uiting: ' + kanalen + '\n' +
+                'Offerte PDF: ' + offerteResultaat.pdfUrl + '\n' +
+                'Projectmap (met submappen): ' + projectMappen.klantMapUrl
+        });
+      }
+    } catch (teamMailFout) {
+      logFoutmelding('Team-notificatie (' + opdrachtId + ')', 'Kon interne teammail niet sturen', teamMailFout.message);
+    }
+
+    // Plan automatisch een opvolg-herinnering over 3 dagen in Google Agenda
+    planOpvolgHerinnering(opdrachtId, bedrijfsnaam, contactpersoon, gevondenEmail, offerteResultaat.pdfUrl, projectMappen.klantMapUrl);
 
   } catch (fout) {
     logFoutmelding('Formulier-inzending', 'Onverwachte systeemfout', fout.message);
@@ -748,6 +752,7 @@ function richtDatabaseIn() {
 
   // 3. Schoon oude dropdowns op uit O, P, Q en R en zet dropdown op Kolom N (Status)
   sheet.getRange(2, 15, 99, 4).clearDataValidations();
+  sheet.getRange(2, 14, 99, 5).setFontColor('#0f172a').setFontWeight('normal');
   var statusRegel = SpreadsheetApp.newDataValidation()
     .requireValueInList(['Offerte verzonden', 'In behandeling', 'Geblokkeerd', 'Afgerond', 'Duplicaat genegeerd'], true)
     .setAllowInvalid(false)
@@ -871,7 +876,7 @@ function richtDatabaseIn() {
 
   SpreadsheetApp.getUi().alert(
     '✅ Executive CRM Dashboard & Drive-structuur ingericht!',
-    'Kolom R (Projectmap Drive) is toegevoegd en alle nieuwe aanvragen krijgen nu automatisch een eigen klantmap met 3 studio-submappen!',
+    'Kolom R (Projectmap Drive) en teamnotificaties zijn ingericht. Alle nieuwe aanvragen vullen nu direct Kolom N t/m R!',
     SpreadsheetApp.getUi().ButtonSet.OK
   );
 }
