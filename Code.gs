@@ -439,3 +439,82 @@ function doPost(e) {
       .setMimeType(ContentService.MimeType.JSON);
   }
 }
+// =========================================================================
+// 7. PROFESSIONELE CRM DATABASE-INRICHTING & MENU
+// =========================================================================
+function onOpen() {
+  SpreadsheetApp.getUi()
+    .createMenu('🚀 Ferro Marketing')
+    .addItem('📊 Voer live systeemcheck uit', 'voerSysteemCheckUit')
+    .addSeparator()
+    .addItem('🛠️ Richt CRM-database & KPI-dashboard in', 'richtDatabaseIn')
+    .addToUi();
+}
+
+function richtDatabaseIn() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = haalReactieSheet();
+
+  // 1. Zorg voor strakke kolomkoppen op N, O, P en Q (kolom 14 t/m 17)
+  sheet.getRange(1, 14, 1, 4).setValues([[
+    'Status',
+    'Laatst gemaild',
+    'Opdracht-ID',
+    'Offerte PDF (Drive)'
+  ]]);
+
+  // 2. Maak de volledige headerrij (A1:Q1) op in Ferro Marketing huisstijl
+  var headerRange = sheet.getRange(1, 1, 1, 17);
+  headerRange
+    .setBackground('#1e293b')
+    .setFontColor('#ffffff')
+    .setFontWeight('bold')
+    .setVerticalAlignment('middle');
+  sheet.setRowHeight(1, 34);
+  sheet.setFrozenRows(1);
+
+  // 3. Zet een strak dropdown-menu op Kolom N (Status) voor rij 2 t/m 100
+  var statusRegel = SpreadsheetApp.newDataValidation()
+    .requireValueInList(['Offerte verzonden', 'In behandeling', 'Geblokkeerd', 'Afgerond', 'Duplicaat genegeerd'], true)
+    .setAllowInvalid(false)
+    .build();
+  sheet.getRange(2, 14, 99, 1).setDataValidation(statusRegel);
+
+  // 4. Bouw of update een strak KPI-overzicht op het tabblad 'Dashboard'
+  var dash = ss.getSheetByName('Dashboard');
+  if (!dash) {
+    dash = ss.insertSheet('Dashboard');
+  }
+  var sheetNaam = "'" + sheet.getName() + "'";
+
+  dash.getRange('A1:C1').merge()
+    .setValue('FERRO MARKETING — LIVE CRM & PROJECT DASHBOARD')
+    .setBackground('#1e293b')
+    .setFontColor('#ffffff')
+    .setFontWeight('bold')
+    .setFontSize(13)
+    .setVerticalAlignment('middle');
+  dash.setRowHeight(1, 38);
+
+  dash.getRange('A3:C8').setValues([
+    ['KPI / Onderdeel', 'Live Aantal', 'Toelichting'],
+    ['Totaal binnengekomen aanvragen', '=MAX(0; COUNTA(' + sheetNaam + '!B2:B100))', 'Alle unieke aanvragen in de database'],
+    ['Offertes verzonden (openstaand)', '=COUNTIF(' + sheetNaam + '!N2:N100; "Offerte verzonden")', 'Wacht op reactie of start van klant'],
+    ['Campagnes in behandeling', '=COUNTIF(' + sheetNaam + '!N2:N100; "In behandeling")', 'Actieve projecten in uitvoering'],
+    ['Afgeronde projecten', '=COUNTIF(' + sheetNaam + '!N2:N100; "Afgerond")', 'Succesvol opgeleverde opdrachten'],
+    ['Geblokkeerd / Foutlogboek', '=COUNTIF(' + sheetNaam + '!N2:N100; "Geblokkeerd") + COUNTIF(' + sheetNaam + '!N2:N100; "Duplicaat genegeerd")', 'Afgevangen ongeldige of dubbele invoer']
+  ]);
+
+  dash.getRange('A3:C3').setBackground('#2563eb').setFontColor('#ffffff').setFontWeight('bold');
+  dash.getRange('A4:C8').setBorder(true, true, true, true, true, true, '#cbd5e1', SpreadsheetApp.BorderStyle.SOLID);
+  dash.getRange('B4:B8').setFontWeight('bold').setHorizontalAlignment('center');
+  dash.autoResizeColumns(1, 3);
+
+  SpreadsheetApp.getUi().alert(
+    '✅ CRM-Database & Dashboard ingericht!',
+    '• Kolomkoppen (N t/m Q) zijn opgemaakt in huisstijl.\n' +
+    '• Status-dropdowns staan actief in Kolom N.\n' +
+    '• Het tabblad "Dashboard" is bijgewerkt met live KPI-formules!',
+    SpreadsheetApp.getUi().ButtonSet.OK
+  );
+}
