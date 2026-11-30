@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ferro Marketing — Next-Gen Reclame- &amp; Groeibureau</title>
-  <meta name="description" content="Ferro Marketing combineert creatieve campagnes met slimme data. Bereken direct je campagne-impact en ontvang binnen 60 seconden een PDF-offerte." />
+  <title>Ferro Marketing — Next-Gen Creatief &amp; Data-gedreven Bureau</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232563eb'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='bold' font-size='34' fill='%23ffffff'%3EF%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -22,50 +21,40 @@
       --text: #0f172a;
       --text-soft: #475569;
       --border: #e2e8f0;
-      --shadow: 0 14px 34px rgba(15, 23, 42, 0.07);
-      --shadow-lg: 0 24px 54px rgba(29, 78, 216, 0.16);
+      --shadow: 0 16px 38px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 26px 60px rgba(29, 78, 216, 0.18);
     }
 
     body.dark {
-      --bg: #070b14;
-      --surface: #0f172a;
-      --surface-alt: #1e293b;
+      --bg: #050811;
+      --surface: #0d1424;
+      --surface-alt: #162036;
       --text: #f8fafc;
       --text-soft: #94a3b8;
       --border: #1e293b;
-      --shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
-      --shadow-lg: 0 24px 54px rgba(37, 99, 235, 0.25);
+      --shadow: 0 16px 38px rgba(0, 0, 0, 0.55);
+      --shadow-lg: 0 26px 60px rgba(37, 99, 235, 0.28);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.6;
-      transition: background-color 0.3s ease, color 0.3s ease;
+      transition: background-color 0.35s ease, color 0.35s ease;
       overflow-x: hidden;
     }
 
-    /* Scroll voortgangsbalk */
+    /* Scroll leesbalk */
     .scroll-progress {
       position: fixed;
-      top: 0;
-      left: 0;
-      height: 3px;
-      width: 0%;
-      background: linear-gradient(90deg, var(--primary-light), var(--accent), var(--purple));
-      z-index: 2000;
-      transition: width 0.1s linear;
+      top: 0; left: 0;
+      height: 3px; width: 0%;
+      background: linear-gradient(90deg, #3b82f6, #06b6d4, #8b5cf6);
+      z-index: 3000;
     }
 
     /* Navigatie */
@@ -73,20 +62,18 @@
       position: sticky;
       top: 0;
       z-index: 1000;
-      background: rgba(255, 255, 255, 0.85);
-      backdrop-filter: blur(14px);
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
       transition: background 0.3s ease;
     }
 
-    body.dark header {
-      background: rgba(7, 11, 20, 0.85);
-    }
+    body.dark header { background: rgba(5, 8, 17, 0.82); }
 
     .nav-container {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 0.9rem 1.5rem;
+      padding: 0.85rem 1.5rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -105,24 +92,17 @@
     }
 
     .logo-badge {
-      width: 38px;
-      height: 38px;
+      width: 38px; height: 38px;
       border-radius: 11px;
       background: linear-gradient(135deg, var(--primary), var(--accent));
-      color: #ffffff;
+      color: #fff;
       display: grid;
       place-items: center;
       font-weight: 800;
-      font-size: 1.15rem;
-      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35);
     }
 
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 1.4rem;
-    }
-
+    nav { display: flex; align-items: center; gap: 1.35rem; }
     nav a {
       text-decoration: none;
       color: var(--text-soft);
@@ -130,43 +110,30 @@
       font-size: 0.9rem;
       transition: color 0.2s;
     }
-
-    nav a:hover {
-      color: var(--primary-light);
-    }
+    nav a:hover { color: var(--primary-light); }
 
     .theme-btn {
       background: var(--surface-alt);
       border: 1px solid var(--border);
       color: var(--text);
-      width: 38px;
-      height: 38px;
+      width: 38px; height: 38px;
       border-radius: 10px;
       cursor: pointer;
       font-size: 1rem;
       display: grid;
       place-items: center;
-      transition: transform 0.2s;
-    }
-
-    .theme-btn:hover {
-      transform: scale(1.06);
     }
 
     .nav-cta {
       background: linear-gradient(135deg, var(--primary), var(--primary-light));
-      color: #ffffff !important;
+      color: #fff !important;
       padding: 0.6rem 1.2rem;
       border-radius: 10px;
       font-weight: 700 !important;
-      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.28);
-      transition: transform 0.2s, box-shadow 0.2s !important;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.3);
+      transition: transform 0.2s;
     }
-
-    .nav-cta:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.4);
-    }
+    .nav-cta:hover { transform: translateY(-2px); }
 
     .mobile-toggle {
       display: none;
@@ -179,68 +146,66 @@
       cursor: pointer;
     }
 
-    /* Hero Sectie met bewegende lichtgloed */
+    /* Interactieve Canvas Hero */
     .hero {
       position: relative;
-      background: radial-gradient(circle at 80% 20%, #2563eb 0%, #1e3a8a 42%, #070b14 100%);
+      background: radial-gradient(circle at 80% 15%, #1d4ed8 0%, #0f172a 55%, #050811 100%);
       color: #ffffff;
-      padding: 6rem 1.5rem 5rem;
+      padding: 6.2rem 1.5rem 5.2rem;
       text-align: center;
       overflow: hidden;
     }
 
-    .hero::before {
-      content: "";
+    #heroCanvas {
       position: absolute;
-      width: 520px;
-      height: 520px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(6, 182, 212, 0.28), transparent 70%);
-      top: -140px;
-      left: -100px;
-      animation: floatGlow 8s ease-in-out infinite alternate;
+      inset: 0;
+      width: 100%;
+      height: 100%;
       pointer-events: none;
-    }
-
-    @keyframes floatGlow {
-      from { transform: translate(0, 0) scale(1); }
-      to { transform: translate(60px, 40px) scale(1.15); }
+      opacity: 0.75;
     }
 
     .hero-inner {
       position: relative;
-      max-width: 880px;
+      max-width: 900px;
       margin: 0 auto;
-      z-index: 1;
+      z-index: 2;
     }
 
     .hero-pill {
       display: inline-flex;
       align-items: center;
       gap: 0.55rem;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      padding: 0.42rem 1.05rem;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(8px);
+      padding: 0.42rem 1.1rem;
       border-radius: 999px;
       font-size: 0.85rem;
       font-weight: 600;
-      margin-bottom: 1.4rem;
+      margin-bottom: 1.45rem;
     }
 
     .pulse-dot {
-      width: 8px;
-      height: 8px;
+      width: 8px; height: 8px;
       border-radius: 50%;
       background: #34d399;
       box-shadow: 0 0 0 5px rgba(52, 211, 153, 0.25);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.35); }
     }
 
     .hero h1 {
-      font-size: clamp(2.3rem, 5vw, 3.85rem);
+      font-size: clamp(2.35rem, 5.2vw, 4rem);
       font-weight: 800;
       line-height: 1.1;
       letter-spacing: -0.035em;
       margin-bottom: 1.3rem;
+      min-height: 2.2em;
     }
 
     .gradient-text {
@@ -248,6 +213,18 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
+
+    .cursor-bar {
+      display: inline-block;
+      width: 3px;
+      height: 0.9em;
+      background: #38bdf8;
+      margin-left: 4px;
+      vertical-align: middle;
+      animation: blink 0.85s infinite;
+    }
+
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
 
     .hero p {
       font-size: 1.15rem;
@@ -270,15 +247,10 @@
       padding: 0.95rem 1.9rem;
       border-radius: 12px;
       font-weight: 800;
-      font-size: 1rem;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
       transition: transform 0.2s, box-shadow 0.2s;
     }
-
-    .btn-primary:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.35);
-    }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 18px 36px rgba(0, 0, 0, 0.36); }
 
     .btn-secondary {
       background: rgba(255, 255, 255, 0.1);
@@ -288,13 +260,9 @@
       padding: 0.95rem 1.8rem;
       border-radius: 12px;
       font-weight: 700;
-      font-size: 1rem;
       transition: background 0.2s;
     }
-
-    .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.2);
-    }
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.2); }
 
     .stats-bar {
       max-width: 980px;
@@ -302,8 +270,8 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
       gap: 1.25rem;
-      background: rgba(15, 23, 42, 0.52);
-      backdrop-filter: blur(12px);
+      background: rgba(13, 20, 36, 0.65);
+      backdrop-filter: blur(14px);
       border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 18px;
       padding: 1.5rem;
@@ -311,17 +279,40 @@
 
     .stat-item strong {
       display: block;
-      font-size: 1.7rem;
+      font-size: 1.8rem;
       font-weight: 800;
-      color: #ffffff;
+      color: #38bdf8;
     }
 
-    .stat-item span {
-      font-size: 0.88rem;
-      color: rgba(255, 255, 255, 0.8);
+    .stat-item span { font-size: 0.88rem; color: rgba(255, 255, 255, 0.82); }
+
+    /* Oneindige Marquee Balk */
+    .marquee-wrap {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 0;
+      overflow: hidden;
+      white-space: nowrap;
     }
 
-    /* Secties & Reveal Animatie */
+    .marquee-track {
+      display: inline-block;
+      animation: marquee 24s linear infinite;
+      font-weight: 800;
+      font-size: 0.9rem;
+      letter-spacing: 0.08em;
+      color: var(--text-soft);
+    }
+
+    .marquee-track span { margin: 0 1.75rem; }
+    .marquee-track .dot { color: var(--primary-light); }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* Algemene Secties */
     section {
       max-width: 1200px;
       margin: 0 auto;
@@ -330,18 +321,14 @@
 
     .reveal {
       opacity: 0;
-      transform: translateY(24px);
+      transform: translateY(26px);
       transition: opacity 0.65s ease, transform 0.65s ease;
     }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
 
     .section-header {
       text-align: center;
-      max-width: 690px;
+      max-width: 700px;
       margin: 0 auto 3.25rem;
     }
 
@@ -365,71 +352,45 @@
       margin-bottom: 0.7rem;
     }
 
-    .subtitle {
-      color: var(--text-soft);
-      font-size: 1.05rem;
-    }
+    .subtitle { color: var(--text-soft); font-size: 1.05rem; }
 
-    /* Diensten */
+    /* 3D Tilt Diensten Kaarten */
     .services-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 1.75rem;
     }
 
-    .service-card {
+    .tilt-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
+      border-radius: 20px;
       padding: 2.15rem;
       box-shadow: var(--shadow);
-      transition: transform 0.25s ease, border-color 0.25s ease;
+      transition: transform 0.15s ease, border-color 0.25s ease;
+      transform-style: preserve-3d;
     }
 
-    .service-card:hover {
-      transform: translateY(-6px);
-      border-color: var(--primary-light);
-    }
+    .tilt-card:hover { border-color: var(--primary-light); }
 
     .service-icon {
-      width: 52px;
-      height: 52px;
+      width: 54px; height: 54px;
       border-radius: 14px;
-      background: linear-gradient(135deg, rgba(37, 99, 235, 0.14), rgba(6, 182, 212, 0.14));
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.15), rgba(6, 182, 212, 0.15));
       display: grid;
       place-items: center;
-      font-size: 1.55rem;
+      font-size: 1.6rem;
       margin-bottom: 1.25rem;
     }
 
-    .service-card h3 {
-      font-size: 1.24rem;
-      font-weight: 700;
-      margin-bottom: 0.6rem;
-    }
+    .tilt-card h3 { font-size: 1.24rem; font-weight: 700; margin-bottom: 0.6rem; }
+    .tilt-card p { color: var(--text-soft); font-size: 0.95rem; margin-bottom: 1.1rem; }
 
-    .service-card p {
-      color: var(--text-soft);
-      font-size: 0.95rem;
-      margin-bottom: 1.1rem;
-    }
+    .service-list { list-style: none; font-size: 0.88rem; }
+    .service-list li { padding: 0.28rem 0; }
+    .service-list li::before { content: "✓ "; color: var(--accent); font-weight: 800; }
 
-    .service-list {
-      list-style: none;
-      font-size: 0.88rem;
-    }
-
-    .service-list li {
-      padding: 0.28rem 0;
-    }
-
-    .service-list li::before {
-      content: "✓ ";
-      color: var(--accent);
-      font-weight: 800;
-    }
-
-    /* Interactieve Campagne Calculator */
+    /* Live ROI & Campagne Simulator */
     .band {
       background: var(--surface);
       border-top: 1px solid var(--border);
@@ -440,17 +401,14 @@
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 22px;
-      padding: 2.25rem;
+      padding: 2.35rem;
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
-      gap: 2.25rem;
+      gap: 2.35rem;
       box-shadow: var(--shadow);
     }
 
-    .calc-group {
-      margin-bottom: 1.65rem;
-    }
-
+    .calc-group { margin-bottom: 1.65rem; }
     .calc-label {
       display: flex;
       justify-content: space-between;
@@ -458,31 +416,21 @@
       font-size: 0.95rem;
       margin-bottom: 0.6rem;
     }
-
-    .calc-label span {
-      color: var(--primary-light);
-      font-weight: 800;
-    }
+    .calc-label span { color: var(--primary-light); font-weight: 800; }
 
     input[type="range"] {
       width: 100%;
       accent-color: var(--primary-light);
       height: 8px;
-      border-radius: 8px;
       cursor: pointer;
     }
 
-    .goal-pills {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.6rem;
-    }
-
+    .goal-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
     .goal-btn {
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 0.65rem 0.5rem;
+      padding: 0.68rem 0.5rem;
       border-radius: 10px;
       font-family: inherit;
       font-weight: 700;
@@ -490,27 +438,16 @@
       cursor: pointer;
       transition: all 0.2s;
     }
-
-    .goal-btn.active {
-      background: var(--primary);
-      color: #ffffff;
-      border-color: var(--primary);
-    }
+    .goal-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
     .calc-result {
-      background: linear-gradient(145deg, #0f172a, #1e3a8a);
+      background: linear-gradient(145deg, #090e1c, #1e3a8a);
       color: #ffffff;
       border-radius: 18px;
       padding: 2rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-    }
-
-    .calc-result h3 {
-      font-size: 1.1rem;
-      opacity: 0.85;
-      margin-bottom: 1.2rem;
     }
 
     .metric-row {
@@ -520,10 +457,20 @@
       padding: 0.85rem 0;
       border-bottom: 1px solid rgba(255, 255, 255, 0.14);
     }
+    .metric-row strong { font-size: 1.35rem; color: #38bdf8; }
 
-    .metric-row strong {
-      font-size: 1.35rem;
-      color: #38bdf8;
+    .bar-meter {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 0.75rem;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 55%;
+      background: linear-gradient(90deg, #38bdf8, #34d399);
+      transition: width 0.35s ease;
     }
 
     .calc-cta {
@@ -533,25 +480,19 @@
       background: #ffffff;
       color: #0f172a;
       text-decoration: none;
-      padding: 0.85rem 1.2rem;
+      padding: 0.9rem 1.2rem;
       border-radius: 11px;
       font-weight: 800;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+      font-size: 0.95rem;
       transition: transform 0.2s;
     }
+    .calc-cta:hover { transform: translateY(-2px); }
 
-    .calc-cta:hover {
-      transform: translateY(-2px);
-    }
-
-    /* Portfolio Cases + Modal */
-    .filter-bar {
-      display: flex;
-      justify-content: center;
-      gap: 0.65rem;
-      flex-wrap: wrap;
-      margin-bottom: 2.25rem;
-    }
-
+    /* Portfolio + Filter + Modal */
+    .filter-bar { display: flex; justify-content: center; gap: 0.65rem; flex-wrap: wrap; margin-bottom: 2.25rem; }
     .filter-btn {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -562,35 +503,20 @@
       font-weight: 700;
       font-size: 0.88rem;
       cursor: pointer;
-      transition: all 0.2s;
     }
+    .filter-btn.active, .filter-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    .filter-btn.active,
-    .filter-btn:hover {
-      background: var(--primary);
-      color: #ffffff;
-      border-color: var(--primary);
-    }
-
-    .cases-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(305px, 1fr));
-      gap: 1.75rem;
-    }
-
+    .cases-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(305px, 1fr)); gap: 1.75rem; }
     .case-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
       overflow: hidden;
       box-shadow: var(--shadow);
-      transition: transform 0.25s ease;
       cursor: pointer;
+      transition: transform 0.25s ease;
     }
-
-    .case-card:hover {
-      transform: translateY(-5px);
-    }
+    .case-card:hover { transform: translateY(-6px); }
 
     .case-banner {
       height: 155px;
@@ -598,97 +524,49 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      color: #ffffff;
+      color: #fff;
     }
-
     .case-banner.blue { background: linear-gradient(135deg, #1e3a8a, #3b82f6); }
     .case-banner.teal { background: linear-gradient(135deg, #0f766e, #06b6d4); }
     .case-banner.indigo { background: linear-gradient(135deg, #312e81, #6366f1); }
 
-    .case-badge {
-      align-self: flex-start;
-      background: rgba(255, 255, 255, 0.22);
-      padding: 0.25rem 0.75rem;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 700;
-    }
+    .case-badge { align-self: flex-start; background: rgba(255, 255, 255, 0.22); padding: 0.25rem 0.75rem; border-radius: 999px; font-size: 0.76rem; font-weight: 700; }
+    .case-metric { font-size: 1.65rem; font-weight: 800; }
+    .case-body { padding: 1.55rem; }
+    .case-body p { font-size: 0.92rem; color: var(--text-soft); margin: 0.45rem 0 0.9rem; }
+    .case-link { font-size: 0.86rem; font-weight: 700; color: var(--primary-light); }
 
-    .case-metric {
-      font-size: 1.65rem;
-      font-weight: 800;
-    }
-
-    .case-body {
-      padding: 1.55rem;
-    }
-
-    .case-body h3 {
-      font-size: 1.15rem;
-      margin-bottom: 0.45rem;
-    }
-
-    .case-body p {
-      font-size: 0.92rem;
-      color: var(--text-soft);
-      margin-bottom: 0.9rem;
-    }
-
-    .case-link {
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--primary-light);
-    }
-
-    /* Case Modal */
+    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(7, 11, 20, 0.72);
-      backdrop-filter: blur(6px);
+      background: rgba(5, 8, 17, 0.75);
+      backdrop-filter: blur(8px);
       display: none;
       place-items: center;
       padding: 1.25rem;
-      z-index: 3000;
+      z-index: 3500;
     }
-
-    .modal-backdrop.open {
-      display: grid;
-    }
-
+    .modal-backdrop.open { display: grid; }
     .modal-card {
       background: var(--surface);
       color: var(--text);
       border: 1px solid var(--border);
       max-width: 560px;
       width: 100%;
-      border-radius: 20px;
-      padding: 2rem;
+      border-radius: 22px;
+      padding: 2.1rem;
       box-shadow: var(--shadow-lg);
       position: relative;
     }
-
     .modal-close {
-      position: absolute;
-      top: 1.1rem;
-      right: 1.2rem;
-      background: var(--surface-alt);
-      border: none;
-      color: var(--text);
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      font-size: 1.1rem;
-      cursor: pointer;
+      position: absolute; top: 1.1rem; right: 1.2rem;
+      background: var(--surface-alt); border: none; color: var(--text);
+      width: 36px; height: 36px; border-radius: 50%; font-size: 1.1rem; cursor: pointer;
     }
 
     /* Pakketten */
-    .pricing-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
-      gap: 1.75rem;
-    }
-
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(295px, 1fr)); gap: 1.75rem; }
     .price-card {
       background: var(--bg);
       border: 1px solid var(--border);
@@ -699,79 +577,26 @@
       justify-content: space-between;
       position: relative;
     }
-
-    .price-card.featured {
-      background: var(--surface);
-      border: 2px solid var(--primary-light);
-      box-shadow: var(--shadow-lg);
-    }
-
+    .price-card.featured { background: var(--surface); border: 2px solid var(--primary-light); box-shadow: var(--shadow-lg); }
     .popular-tag {
-      position: absolute;
-      top: -13px;
-      right: 1.5rem;
+      position: absolute; top: -13px; right: 1.5rem;
       background: linear-gradient(90deg, var(--primary), var(--accent));
-      color: #ffffff;
-      font-size: 0.76rem;
-      font-weight: 800;
-      padding: 0.3rem 0.85rem;
-      border-radius: 999px;
+      color: #fff; font-size: 0.76rem; font-weight: 800; padding: 0.3rem 0.85rem; border-radius: 999px;
     }
-
-    .price-amount {
-      font-size: 2.2rem;
-      font-weight: 800;
-      margin: 1rem 0;
-    }
-
-    .price-amount span {
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: var(--text-soft);
-    }
-
-    .price-features {
-      list-style: none;
-      margin-bottom: 1.75rem;
-      font-size: 0.92rem;
-    }
-
-    .price-features li {
-      padding: 0.48rem 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .price-features li::before {
-      content: "✓ ";
-      color: var(--success);
-      font-weight: 800;
-    }
-
+    .price-amount { font-size: 2.2rem; font-weight: 800; margin: 1rem 0; }
+    .price-amount span { font-size: 0.9rem; font-weight: 500; color: var(--text-soft); }
+    .price-features { list-style: none; margin-bottom: 1.75rem; font-size: 0.92rem; }
+    .price-features li { padding: 0.48rem 0; border-bottom: 1px solid var(--border); }
+    .price-features li::before { content: "✓ "; color: var(--success); font-weight: 800; }
     .price-btn {
-      display: block;
-      text-align: center;
-      text-decoration: none;
-      padding: 0.85rem 1.2rem;
-      border-radius: 11px;
-      font-weight: 700;
-      border: 1px solid var(--primary-light);
-      color: var(--primary-light);
-      transition: all 0.2s;
+      display: block; text-align: center; text-decoration: none;
+      padding: 0.85rem 1.2rem; border-radius: 11px; font-weight: 700;
+      border: 1px solid var(--primary-light); color: var(--primary-light);
     }
-
-    .price-card.featured .price-btn,
-    .price-btn:hover {
-      background: var(--primary);
-      color: #ffffff;
-    }
+    .price-card.featured .price-btn, .price-btn:hover { background: var(--primary); color: #fff; }
 
     /* Team */
-    .team-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1.5rem;
-    }
-
+    .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
     .team-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -779,94 +604,15 @@
       padding: 1.9rem 1.5rem;
       text-align: center;
       box-shadow: var(--shadow);
-      transition: transform 0.25s ease;
     }
-
-    .team-card:hover {
-      transform: translateY(-5px);
-    }
-
     .avatar {
-      width: 70px;
-      height: 70px;
-      border-radius: 50%;
+      width: 70px; height: 70px; border-radius: 50%;
       background: linear-gradient(135deg, var(--primary), var(--accent));
-      color: #ffffff;
-      font-weight: 800;
-      font-size: 1.35rem;
-      display: grid;
-      place-items: center;
-      margin: 0 auto 1rem;
+      color: #fff; font-weight: 800; font-size: 1.35rem;
+      display: grid; place-items: center; margin: 0 auto 1rem;
     }
-
-    .team-role {
-      display: inline-block;
-      color: var(--primary-light);
-      font-weight: 700;
-      font-size: 0.85rem;
-      margin: 0.25rem 0 0.65rem;
-    }
-
-    .team-card p {
-      color: var(--text-soft);
-      font-size: 0.9rem;
-    }
-
-    /* FAQ */
-    .faq-list {
-      max-width: 820px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 0.9rem;
-    }
-
-    .faq-item {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-    }
-
-    .faq-question {
-      width: 100%;
-      background: none;
-      border: none;
-      padding: 1.2rem 1.4rem;
-      text-align: left;
-      font-family: inherit;
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--text);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      cursor: pointer;
-    }
-
-    .faq-answer {
-      max-height: 0;
-      overflow: hidden;
-      padding: 0 1.4rem;
-      color: var(--text-soft);
-      font-size: 0.94rem;
-      transition: max-height 0.3s ease, padding 0.3s ease;
-    }
-
-    .faq-item.open .faq-answer {
-      max-height: 220px;
-      padding: 0 1.4rem 1.25rem;
-    }
-
-    .faq-item.open .faq-icon {
-      transform: rotate(45deg);
-    }
-
-    .faq-icon {
-      font-size: 1.35rem;
-      color: var(--primary-light);
-      transition: transform 0.2s ease;
-    }
+    .team-role { display: inline-block; color: var(--primary-light); font-weight: 700; font-size: 0.85rem; margin: 0.25rem 0 0.65rem; }
+    .team-card p { color: var(--text-soft); font-size: 0.9rem; }
 
     /* Formulier */
     .form-box {
@@ -878,7 +624,6 @@
       box-shadow: var(--shadow-lg);
       overflow: hidden;
     }
-
     .form-topbar {
       background: #eff6ff;
       border-bottom: 1px solid #dbeafe;
@@ -893,85 +638,118 @@
       font-weight: 700;
     }
 
+    .plan-banner {
+      display: none;
+      background: #ecfdf5;
+      color: #065f46;
+      border-bottom: 1px solid #a7f3d0;
+      padding: 0.85rem 1.5rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .plan-banner.show { display: flex; }
+
+    /* Live Assistent Widget rechtsonder */
+    .chat-fab {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 2500;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 0.85rem 1.25rem;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.9rem;
+      box-shadow: 0 14px 32px rgba(29, 78, 216, 0.4);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .chat-box {
+      position: fixed;
+      bottom: 80px;
+      right: 22px;
+      width: 330px;
+      max-width: calc(100vw - 44px);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow-lg);
+      z-index: 2500;
+      display: none;
+      overflow: hidden;
+    }
+    .chat-box.open { display: block; }
+    .chat-head {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: #fff;
+      padding: 1rem 1.15rem;
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: flex;
+      justify-content: space-between;
+    }
+    .chat-body { padding: 1rem; font-size: 0.88rem; }
+    .chat-msg {
+      background: var(--surface-alt);
+      padding: 0.75rem 0.9rem;
+      border-radius: 12px;
+      margin-bottom: 0.75rem;
+    }
+    .chat-chips { display: flex; flex-direction: column; gap: 0.45rem; }
+    .chat-chip {
+      text-align: left;
+      background: none;
+      border: 1px solid var(--primary-light);
+      color: var(--primary-light);
+      padding: 0.5rem 0.75rem;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chat-chip:hover { background: var(--primary-light); color: #fff; }
+
     /* Footer */
     footer {
-      background: #070b14;
+      background: #050811;
       color: rgba(255, 255, 255, 0.75);
       padding: 4rem 1.5rem 2rem;
     }
-
     .footer-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 2.25rem;
-      padding-bottom: 2.5rem;
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2.25rem; padding-bottom: 2.5rem;
       border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
-
-    .footer-brand h3 {
-      color: #ffffff;
-      font-size: 1.25rem;
-      margin-bottom: 0.65rem;
-    }
-
-    .footer-col h4 {
-      color: #ffffff;
-      font-size: 0.98rem;
-      margin-bottom: 0.9rem;
-    }
-
-    .footer-col ul {
-      list-style: none;
-    }
-
-    .footer-col li {
-      margin-bottom: 0.5rem;
-      font-size: 0.9rem;
-    }
-
-    .footer-col a {
-      color: rgba(255, 255, 255, 0.75);
-      text-decoration: none;
-    }
-
-    .footer-col a:hover {
-      color: #ffffff;
-    }
-
+    .footer-brand h3, .footer-col h4 { color: #fff; margin-bottom: 0.75rem; }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 0.5rem; font-size: 0.9rem; }
+    .footer-col a { color: rgba(255, 255, 255, 0.75); text-decoration: none; }
     .footer-bottom {
-      max-width: 1200px;
-      margin: 1.5rem auto 0;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      font-size: 0.85rem;
-      color: rgba(255, 255, 255, 0.55);
+      max-width: 1200px; margin: 1.5rem auto 0;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;
+      font-size: 0.85rem; color: rgba(255, 255, 255, 0.55);
     }
 
     @media (max-width: 860px) {
-      .calc-box {
-        grid-template-columns: 1fr;
-      }
-      .mobile-toggle {
-        display: block;
-      }
+      .calc-box { grid-template-columns: 1fr; }
+      .mobile-toggle { display: block; }
       nav {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        background: var(--surface);
-        flex-direction: column;
-        padding: 1.25rem;
+        display: none; position: absolute; top: 100%; left: 0; right: 0;
+        background: var(--surface); flex-direction: column; padding: 1.25rem;
         border-bottom: 1px solid var(--border);
       }
-      nav.open {
-        display: flex;
-      }
+      nav.open { display: flex; }
     }
   </style>
 </head>
@@ -989,81 +767,102 @@
       <button class="mobile-toggle" id="menuBtn" aria-label="Menu">☰</button>
       <nav id="mainNav">
         <a href="#diensten">Diensten</a>
-        <a href="#calculator">ROI Calculator</a>
+        <a href="#calculator">Live Simulator</a>
         <a href="#portfolio">Portfolio</a>
         <a href="#pakketten">Pakketten</a>
         <a href="#team">Team</a>
-        <button class="theme-btn" id="themeToggle" title="Wissel donker/licht thema">🌙</button>
+        <button class="theme-btn" id="themeToggle" title="Wissel licht/donker">🌙</button>
         <a href="#aanvraag" class="nav-cta">Direct Offerte</a>
       </nav>
     </div>
   </header>
 
-  <!-- Hero -->
+  <!-- Interactieve 3D Particle Hero -->
   <div class="hero">
+    <canvas id="heroCanvas"></canvas>
     <div class="hero-inner">
-      <span class="hero-pill"><span class="pulse-dot"></span> Geautomatiseerde Offerte-Engine Live</span>
-      <h1>Wij bouwen merken die <span class="gradient-text">blijven hangen</span></h1>
-      <p>Van high-impact social media campagnes tot complete merkidentiteiten. Bereken direct jouw verwachte bereik en ontvang binnen 60 seconden een officiële PDF-offerte.</p>
+      <span class="hero-pill"><span class="pulse-dot"></span> Automatische PDF-Offerte Engine Actief</span>
+      <h1>Wij maken merken<br><span class="gradient-text" id="typedWord">onvergetelijk</span><span class="cursor-bar"></span></h1>
+      <p>Ferro Marketing combineert creatieve reclame met slimme automatisering. Simuleer je campagne-bereik en ontvang binnen 60 seconden een officiële PDF-offerte per e-mail.</p>
       <div class="hero-buttons">
-        <a href="#aanvraag" class="btn-primary">Vraag PDF-offerte aan</a>
-        <a href="#calculator" class="btn-secondary">Test Campagne Calculator</a>
+        <a href="#aanvraag" class="btn-primary">Direct PDF-offerte aanvragen</a>
+        <a href="#calculator" class="btn-secondary">Start Live Simulator</a>
       </div>
 
       <div class="stats-bar">
         <div class="stat-item">
-          <strong data-target="60" data-prefix="< " data-suffix=" sec">&lt; 60 sec</strong>
-          <span>Automatische PDF-offerte</span>
+          <strong class="counter" data-target="60" data-prefix="< " data-suffix=" sec">&lt; 60 sec</strong>
+          <span>PDF-offerte in je inbox</span>
         </div>
         <div class="stat-item">
-          <strong data-target="185" data-prefix="+" data-suffix="%">+185%</strong>
-          <span>Gemiddelde bereikgroei</span>
+          <strong class="counter" data-target="185" data-prefix="+" data-suffix="%">+185%</strong>
+          <span>Gemiddelde groei in bereik</span>
         </div>
         <div class="stat-item">
-          <strong data-target="48" data-suffix="+">48+</strong>
-          <span>Succesvolle campagnes</span>
+          <strong class="counter" data-target="48" data-suffix="+">48+</strong>
+          <span>Afgeronde campagnes</span>
         </div>
         <div class="stat-item">
           <strong>4,9 / 5 ★</strong>
-          <span>Klantbeoordeling</span>
+          <span>Klanttevredenheid</span>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Diensten -->
+  <!-- Lopende Marquee Balk -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span>SOCIAL MEDIA CAMPAGNES</span><span class="dot">✦</span>
+      <span>MERKIDENTITEIT &amp; HUISSTIJL</span><span class="dot">✦</span>
+      <span>TIKTOK &amp; REELS PRODUCTIE</span><span class="dot">✦</span>
+      <span>BAKKERIJ DE ZON</span><span class="dot">✦</span>
+      <span>VELO FIT CLUB</span><span class="dot">✦</span>
+      <span>KOFFIEBAR LOKAAL</span><span class="dot">✦</span>
+      <span>AUTOMATISCHE PDF-OFFERTES</span><span class="dot">✦</span>
+      <span>SOCIAL MEDIA CAMPAGNES</span><span class="dot">✦</span>
+      <span>MERKIDENTITEIT &amp; HUISSTIJL</span><span class="dot">✦</span>
+      <span>TIKTOK &amp; REELS PRODUCTIE</span><span class="dot">✦</span>
+      <span>BAKKERIJ DE ZON</span><span class="dot">✦</span>
+      <span>VELO FIT CLUB</span><span class="dot">✦</span>
+      <span>KOFFIEBAR LOKAAL</span><span class="dot">✦</span>
+      <span>AUTOMATISCHE PDF-OFFERTES</span><span class="dot">✦</span>
+    </div>
+  </div>
+
+  <!-- Diensten met 3D Tilt -->
   <section id="diensten" class="reveal">
     <div class="section-header">
       <span class="section-tag">Onze Expertise</span>
-      <h2>Full-service marketing voor moderne merken</h2>
-      <p class="subtitle">Strategie, creatief ontwerp en slimme automatisering onder één dak.</p>
+      <h2>Alles voor een krachtige marktpositie</h2>
+      <p class="subtitle">Beweeg over onze diensten — wij combineren creatief design met meetbaar resultaat.</p>
     </div>
 
     <div class="services-grid">
-      <div class="service-card">
+      <div class="tilt-card">
         <div class="service-icon">📱</div>
         <h3>Social Media Campagnes</h3>
-        <p>Gerichte campagnes voor Instagram, TikTok en LinkedIn waarmee je jouw doelgroep dagelijks bereikt.</p>
+        <p>Doelgerichte campagnes voor Instagram, TikTok en LinkedIn waarmee je jouw ideale klant bereikt.</p>
         <ul class="service-list">
           <li>Contentkalenders &amp; advertentiebeheer</li>
-          <li>Doelgroep- en concurrentieonderzoek</li>
-          <li>Data-gedreven optimalisatie</li>
+          <li>Doelgroep- en concurrentieanalyse</li>
+          <li>Maandelijkse prestatierapportage</li>
         </ul>
       </div>
-      <div class="service-card">
+      <div class="tilt-card">
         <div class="service-icon">🎨</div>
         <h3>Merkidentiteit &amp; Huisstijl</h3>
-        <p>Een onderscheidende visuele stijl die zorgt voor directe herkenning en vertrouwen.</p>
+        <p>Een herkenbare visuele identiteit die vertrouwen wekt bij elke klant die jouw merk ziet.</p>
         <ul class="service-list">
           <li>Logo-ontwerp &amp; kleurenpalet</li>
-          <li>Posters, banners &amp; social templates</li>
+          <li>Posters, flyers &amp; online banners</li>
           <li>Compleet merkhandboek</li>
         </ul>
       </div>
-      <div class="service-card">
+      <div class="tilt-card">
         <div class="service-icon">🎬</div>
         <h3>Reclamevideo &amp; Copywriting</h3>
-        <p>Korte, krachtige video's en wervende teksten die kijkers veranderen in klanten.</p>
+        <p>Korte, krachtige reclamevideo's en pakkende teksten die kijkers veranderen in klanten.</p>
         <ul class="service-list">
           <li>TikTok &amp; Instagram Reels productie</li>
           <li>Productfotografie &amp; editing</li>
@@ -1073,13 +872,13 @@
     </div>
   </section>
 
-  <!-- Interactieve Campagne & ROI Calculator -->
+  <!-- Live Campagne Simulator -->
   <div class="band" id="calculator">
     <section class="reveal">
       <div class="section-header">
-        <span class="section-tag">Interactieve Tool</span>
-        <h2>Campagne &amp; Bereik Calculator</h2>
-        <p class="subtitle">Stel hieronder je campagne samen en zie direct welk bereik en pakket bij jouw doel passen.</p>
+        <span class="section-tag">Interactieve Web-App</span>
+        <h2>Live Campagne &amp; Bereik Simulator</h2>
+        <p class="subtitle">Schuif met je budget en kanalen om live je bereik, kliks en ideale pakket te berekenen.</p>
       </div>
 
       <div class="calc-box">
@@ -1101,34 +900,33 @@
           </div>
 
           <div class="calc-group">
-            <div class="calc-label">
-              <span>Primair campagnedoel</span>
-            </div>
+            <div class="calc-label"><span>Primair campagnedoel</span></div>
             <div class="goal-pills">
-              <button type="button" class="goal-btn active" data-mult="1.2" data-pkg="Groei Campagne">Zichtbaarheid</button>
-              <button type="button" class="goal-btn" data-mult="1.0" data-pkg="Groei Campagne">Website Kliks</button>
-              <button type="button" class="goal-btn" data-mult="1.4" data-pkg="Full-Service Maatwerk">Nieuwe Klanten</button>
+              <button type="button" class="goal-btn active" data-mult="1.25">Zichtbaarheid</button>
+              <button type="button" class="goal-btn" data-mult="1.0">Website Kliks</button>
+              <button type="button" class="goal-btn" data-mult="1.45">Nieuwe Klanten</button>
             </div>
           </div>
         </div>
 
         <div class="calc-result">
           <div>
-            <h3>Geschatte Campagne-impact / maand</h3>
+            <h3 style="font-size: 1.05rem; opacity: 0.85; margin-bottom: 1rem;">Live Campagne-prognose / maand</h3>
             <div class="metric-row">
               <span>Verwacht bereik</span>
               <strong id="reachOut">32.400 personen</strong>
             </div>
             <div class="metric-row">
-              <span>Geschatte kliks / interacties</span>
-              <strong id="clicksOut">1.450 kliks</strong>
+              <span>Geschatte kliks</span>
+              <strong id="clicksOut">1.458 kliks</strong>
             </div>
             <div class="metric-row" style="border: none;">
               <span>Aanbevolen pakket</span>
               <strong id="pkgOut" style="font-size: 1.05rem; color: #34d399;">Groei Campagne</strong>
             </div>
+            <div class="bar-meter"><div class="bar-fill" id="impactBar"></div></div>
           </div>
-          <a href="#aanvraag" class="calc-cta">Vraag offerte aan voor dit plan →</a>
+          <button type="button" class="calc-cta" id="applyPlanBtn">Zet dit plan klaar in het offerteformulier ↓</button>
         </div>
       </div>
     </section>
@@ -1138,8 +936,8 @@
   <section id="portfolio" class="reveal">
     <div class="section-header">
       <span class="section-tag">Portfolio &amp; Cases</span>
-      <h2>Resultaten waar we trots op zijn</h2>
-      <p class="subtitle">Klik op een projectkaart om de volledige aanpak en cijfers te bekijken.</p>
+      <h2>Bewezen resultaten voor onze klanten</h2>
+      <p class="subtitle">Filter op categorie en klik op een kaart om de volledige case study te openen.</p>
     </div>
 
     <div class="filter-bar">
@@ -1150,7 +948,7 @@
     </div>
 
     <div class="cases-grid">
-      <div class="case-card" data-category="social" data-title="Bakkerij De Zon — Zomercampagne" data-result="+240% lokaal bereik &amp; 450 extra winkelbezoekers" data-detail="Voor Bakkerij De Zon ontwikkelden wij een lokale Instagram- en Facebookcampagne met korte video's van verse zomerproducten en een gerichte kortingsactie binnen een straal van 8 km.">
+      <div class="case-card" data-category="social" data-title="Bakkerij De Zon — Zomercampagne" data-result="+240% lokaal bereik &amp; 450 extra winkelbezoekers" data-detail="Lokale Instagram- en Facebookcampagne met korte video's van verse zomerproducten en een gerichte actie binnen 8 km.">
         <div class="case-banner blue">
           <span class="case-badge">Social Media</span>
           <div class="case-metric">+240% Bereik</div>
@@ -1158,11 +956,11 @@
         <div class="case-body">
           <h3>Bakkerij De Zon</h3>
           <p>Lokale social campagne die binnen drie weken honderden nieuwe klanten opleverde.</p>
-          <span class="case-link">Bekijk case study →</span>
+          <span class="case-link">Open case study →</span>
         </div>
       </div>
 
-      <div class="case-card" data-category="branding" data-title="Velo Fit Club — Complete Rebrand" data-result="100% nieuwe merkidentiteit &amp; 180 nieuwe leden" data-detail="Wij ontwierpen een krachtig nieuw logo, kleurenpalet, sportkleding-prints, posters en social media templates waarmee Velo Fit Club zich direct onderscheidde in de regio.">
+      <div class="case-card" data-category="branding" data-title="Velo Fit Club — Complete Rebrand" data-result="100% nieuwe merkidentiteit &amp; 180 nieuwe leden" data-detail="Ontwerp van nieuw logo, kleurenpalet, sportkleding-prints, posters en social media templates voor een moderne sportschool.">
         <div class="case-banner teal">
           <span class="case-badge">Merkidentiteit</span>
           <div class="case-metric">Volledige Rebrand</div>
@@ -1170,11 +968,11 @@
         <div class="case-body">
           <h3>Velo Fit Club</h3>
           <p>Nieuwe huisstijl, logo en promotiemateriaal voor een ambitieuze sportclub.</p>
-          <span class="case-link">Bekijk case study →</span>
+          <span class="case-link">Open case study →</span>
         </div>
       </div>
 
-      <div class="case-card" data-category="video" data-title="Koffiebar Lokaal — Reels Serie" data-result="28.000+ weergaven &amp; 3,8x hogere doorklikratio" data-detail="Drie snelle, sfeervolle TikTok- en Instagram Reels-video's met pakkende hooks en copywriting zorgden in de eerste week voor een explosie aan online interactie.">
+      <div class="case-card" data-category="video" data-title="Koffiebar Lokaal — Reels Serie" data-result="28.000+ weergaven &amp; 3,8x hogere doorklikratio" data-detail="Drie sfeervolle TikTok- en Instagram Reels-video's met pakkende hooks en copywriting zorgden in week één voor een explosie aan interactie.">
         <div class="case-banner indigo">
           <span class="case-badge">Video &amp; Reclame</span>
           <div class="case-metric">3,8x Meer Kliks</div>
@@ -1182,7 +980,7 @@
         <div class="case-body">
           <h3>Koffiebar Lokaal</h3>
           <p>Korte promotievideo's en advertentieteksten die de aandacht direct vasthouden.</p>
-          <span class="case-link">Bekijk case study →</span>
+          <span class="case-link">Open case study →</span>
         </div>
       </div>
     </div>
@@ -1194,7 +992,7 @@
       <div class="section-header">
         <span class="section-tag">Pakketten</span>
         <h2>Transparante bundels op maat</h2>
-        <p class="subtitle">Kies een richtlijn en ontvang hieronder een persoonlijke offerte afgestemd op jullie bedrijf.</p>
+        <p class="subtitle">Kies een pakket en ontvang hieronder direct een gepersonaliseerde PDF-offerte.</p>
       </div>
 
       <div class="pricing-grid">
@@ -1254,25 +1052,25 @@
     </div>
 
     <div class="team-grid">
-      <div class="team-card">
+      <div class="team-card tilt-card">
         <div class="avatar">MK</div>
         <h3>Maya Kahlous</h3>
         <span class="team-role">Strategie &amp; Webtechniek</span>
         <p>Verantwoordelijk voor digitale campagnes, webintegratie en geautomatiseerde offertesystemen.</p>
       </div>
-      <div class="team-card">
+      <div class="team-card tilt-card">
         <div class="avatar">AD</div>
         <h3>Anastasia Damaskou</h3>
         <span class="team-role">Creative Direction</span>
         <p>Bewaakt de visuele lijn, merkidentiteit en het creatieve concept achter elke reclame.</p>
       </div>
-      <div class="team-card">
+      <div class="team-card tilt-card">
         <div class="avatar">AK</div>
         <h3>Alessandra Kuilboer</h3>
         <span class="team-role">Client Relations &amp; Projecten</span>
         <p>Eerste aanspreekpunt voor klanten en verantwoordelijk voor planning en offertebeheer.</p>
       </div>
-      <div class="team-card">
+      <div class="team-card tilt-card">
         <div class="avatar">LH</div>
         <h3>Livia Huang</h3>
         <span class="team-role">Content &amp; Doelgroepanalyse</span>
@@ -1281,43 +1079,22 @@
     </div>
   </section>
 
-  <!-- FAQ -->
-  <div class="band" id="faq">
-    <section class="reveal">
-      <div class="section-header">
-        <span class="section-tag">Veelgestelde Vragen</span>
-        <h2>Alles wat je vooraf wilt weten</h2>
-      </div>
-
-      <div class="faq-list">
-        <div class="faq-item">
-          <button class="faq-question">Hoe werkt de automatische PDF-offerte precies? <span class="faq-icon">+</span></button>
-          <div class="faq-answer">Zodra je het formulier verzendt, verwerkt onze gekoppelde backend jouw gegevens direct in Google Sheets, genereert een uniek Opdracht-ID en stuurt binnen enkele seconden een opgemaakte PDF-offerte naar jouw e-mailadres.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question">Is een offerteaanvraag vrijblijvend? <span class="faq-icon">+</span></button>
-          <div class="faq-answer">Ja, helemaal vrijblijvend. Je zit nergens aan vast totdat je zelf akkoord geeft op het voorstel.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question">Hoeveel revisierondes zitten er bij een ontwerp? <span class="faq-icon">+</span></button>
-          <div class="faq-answer">Standaard zijn er minimaal twee revisierondes inbegrepen, zodat elk ontwerp 100% aansluit bij jullie huisstijl.</div>
-        </div>
-      </div>
-    </section>
-  </div>
-
   <!-- Offerte Formulier -->
   <section id="aanvraag" class="reveal">
     <div class="section-header">
       <span class="section-tag">Direct Starten</span>
       <h2>Vraag vrijblijvend een offerte aan</h2>
-      <p class="subtitle">Vul hieronder jullie wensen in en ontvang direct je persoonlijke PDF-offerte per e-mail.</p>
+      <p class="subtitle">Vul het formulier in en ontvang binnen enkele seconden je persoonlijke PDF-offerte per e-mail.</p>
     </div>
 
     <div class="form-box">
       <div class="form-topbar">
         <span>⚡ Automatische PDF-offerte &amp; Opdracht-ID actief</span>
         <span>🔒 Vertrouwelijke verwerking (AVG)</span>
+      </div>
+      <div class="plan-banner" id="planBanner">
+        <span id="planBannerText">Geselecteerd plan gekopieerd!</span>
+        <button type="button" id="copyPlanBtn" style="background:#059669;color:#fff;border:none;padding:0.4rem 0.8rem;border-radius:8px;font-weight:700;cursor:pointer;">Kopieer opnieuw</button>
       </div>
       <iframe
         src="https://docs.google.com/forms/d/e/1FAIpQLSdhIvF1KGEI6hTAFiCV-YO6FABF03TRd5Rjyogg1sI2IIVm0Q/viewform?embedded=true"
@@ -1343,7 +1120,7 @@
         <h4>Navigatie</h4>
         <ul>
           <li><a href="#diensten">Diensten</a></li>
-          <li><a href="#calculator">ROI Calculator</a></li>
+          <li><a href="#calculator">Live Simulator</a></li>
           <li><a href="#portfolio">Portfolio</a></li>
           <li><a href="#pakketten">Pakketten</a></li>
         </ul>
@@ -1352,7 +1129,6 @@
         <h4>Over Ons</h4>
         <ul>
           <li><a href="#team">Ons Team</a></li>
-          <li><a href="#faq">Veelgestelde vragen</a></li>
           <li><a href="#aanvraag">Offerte aanvragen</a></li>
         </ul>
       </div>
@@ -1367,7 +1143,7 @@
     </div>
     <div class="footer-bottom">
       <span>&copy; 2026 Ferro Marketing — Maya, Anastasia, Alessandra &amp; Livia.</span>
-      <span>Informatica Praktijkopdracht • Frontend + Google Apps Script Backend</span>
+      <span>Informatica Praktijkopdracht • Interactive Frontend + Google Apps Script Backend</span>
     </div>
   </footer>
 
@@ -1380,6 +1156,23 @@
       <p id="modalResult" style="font-weight: 800; color: var(--primary-light); margin-bottom: 1rem;"></p>
       <p id="modalDetail" style="color: var(--text-soft); margin-bottom: 1.5rem;"></p>
       <a href="#aanvraag" class="nav-cta" id="modalCta" style="display: inline-block; text-decoration: none;">Vergelijkbare campagne aanvragen →</a>
+    </div>
+  </div>
+
+  <!-- Live Assistent Widget -->
+  <button class="chat-fab" id="chatFab">💬 Ferro Assistent</button>
+  <div class="chat-box" id="chatBox">
+    <div class="chat-head">
+      <span>⚡ Ferro Live Assistent</span>
+      <span id="chatClose" style="cursor:pointer;">✕</span>
+    </div>
+    <div class="chat-body">
+      <div class="chat-msg" id="chatReply">Hoi! 👋 Waar kan Ferro Marketing je vandaag mee helpen? Klik op een vraag:</div>
+      <div class="chat-chips">
+        <button class="chat-chip" data-ans="Binnen 60 seconden na het invullen van het formulier genereert ons systeem een uniek Opdracht-ID en stuurt het een PDF-offerte naar je e-mail!">Hoe snel krijg ik een PDF-offerte?</button>
+        <button class="chat-chip" data-ans="Het Starter Boost pakket begint al bij € 249. Gebruik onze Live Simulator om te zien wat het beste bij jouw budget past!">Wat kost een campagne?</button>
+        <button class="chat-chip" data-ans="Ja! Elke aanvraag is 100% vrijblijvend en inclusief minimaal 2 revisierondes op alle ontwerpen.">Zit ik ergens aan vast?</button>
+      </div>
     </div>
   </div>
 
@@ -1402,7 +1195,81 @@
       document.getElementById('mainNav').classList.toggle('open');
     });
 
-    // 4. Scroll Reveal animatie
+    // 4. Live Typewriter Effect in Hero
+    const words = ['onvergetelijk', 'zichtbaar', 'winstgevend', 'herkenbaar'];
+    let wIdx = 0, cIdx = words[0].length, deleting = true;
+    const typedEl = document.getElementById('typedWord');
+    setInterval(() => {
+      const current = words[wIdx];
+      if (!deleting) {
+        cIdx++;
+        typedEl.textContent = current.slice(0, cIdx);
+        if (cIdx === current.length) deleting = true;
+      } else {
+        cIdx--;
+        typedEl.textContent = current.slice(0, cIdx);
+        if (cIdx === 0) { deleting = false; wIdx = (wIdx + 1) % words.length; }
+      }
+    }, 150);
+
+    // 5. Interactief Particle Netwerk op Canvas
+    const canvas = document.getElementById('heroCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [], mouse = { x: -999, y: -999 };
+    function resizeCanvas() {
+      canvas.width = canvas.offsetWidth;
+      canvas.height = canvas.offsetHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+    window.addEventListener('mousemove', e => {
+      const rect = canvas.getBoundingClientRect();
+      mouse.x = e.clientX - rect.left;
+      mouse.y = e.clientY - rect.top;
+    });
+    for (let i = 0; i < 42; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        vx: (Math.random() - 0.5) * 0.6,
+        vy: (Math.random() - 0.5) * 0.6
+      });
+    }
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((p, i) => {
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.75)';
+        ctx.fill();
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = p.x - particles[j].x, dy = p.y - particles[j].y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 120) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.strokeStyle = `rgba(96, 165, 250, ${0.22 * (1 - dist / 120)})`;
+            ctx.stroke();
+          }
+        }
+        const mDist = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+        if (mDist < 150) {
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(mouse.x, mouse.y);
+          ctx.strokeStyle = `rgba(52, 211, 153, ${0.45 * (1 - mDist / 150)})`;
+          ctx.stroke();
+        }
+      });
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+    // 6. Scroll Reveal + Live Counters
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) entry.target.classList.add('visible');
@@ -1410,11 +1277,37 @@
     }, { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-    // 5. Interactieve Campagne Calculator
+    document.querySelectorAll('.counter').forEach(el => {
+      const target = Number(el.dataset.target);
+      const prefix = el.dataset.prefix || '';
+      const suffix = el.dataset.suffix || '';
+      let cur = 0;
+      const step = Math.max(1, Math.ceil(target / 40));
+      const timer = setInterval(() => {
+        cur += step;
+        if (cur >= target) { cur = target; clearInterval(timer); }
+        el.textContent = prefix + cur + suffix;
+      }, 30);
+    });
+
+    // 7. 3D Tilt Effect op kaarten
+    document.querySelectorAll('.tilt-card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = `perspective(700px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-4px)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(700px) rotateY(0) rotateX(0)';
+      });
+    });
+
+    // 8. Live Campagne Simulator + Plan-koppeling
     const budgetRange = document.getElementById('budgetRange');
     const channelRange = document.getElementById('channelRange');
     const goalBtns = document.querySelectorAll('.goal-btn');
-    let goalMult = 1.2;
+    let goalMult = 1.25, currentSummary = '';
 
     function updateCalc() {
       const budget = Number(budgetRange.value);
@@ -1432,6 +1325,11 @@
       if (budget >= 450 || channels >= 2) pkg = 'Groei Campagne';
       if (budget >= 1200 || channels >= 4) pkg = 'Full-Service Maatwerk';
       document.getElementById('pkgOut').textContent = pkg;
+
+      const pct = Math.min(100, Math.round((budget / 2500) * 100));
+      document.getElementById('impactBar').style.width = Math.max(18, pct) + '%';
+
+      currentSummary = `Plan: ${pkg} | Budget: €${budget}/mnd | Kanalen: ${channels} | Verwacht bereik: ${reach.toLocaleString('nl-NL')}`;
     }
 
     budgetRange.addEventListener('input', updateCalc);
@@ -1446,7 +1344,18 @@
     });
     updateCalc();
 
-    // 6. Portfolio filter + Case Modal
+    document.getElementById('applyPlanBtn').addEventListener('click', () => {
+      navigator.clipboard?.writeText(currentSummary);
+      const banner = document.getElementById('planBanner');
+      document.getElementById('planBannerText').textContent = '✓ ' + currentSummary + ' (gekopieerd naar klembord — plak in het formulier!)';
+      banner.classList.add('show');
+      document.getElementById('aanvraag').scrollIntoView({ behavior: 'smooth' });
+    });
+    document.getElementById('copyPlanBtn').addEventListener('click', () => {
+      navigator.clipboard?.writeText(currentSummary);
+    });
+
+    // 9. Portfolio Filter + Modal
     const filterBtns = document.querySelectorAll('.filter-btn');
     const caseCards = document.querySelectorAll('.case-card');
     filterBtns.forEach(btn => {
@@ -1471,11 +1380,16 @@
     });
     document.getElementById('closeModal').addEventListener('click', () => modal.classList.remove('open'));
     document.getElementById('modalCta').addEventListener('click', () => modal.classList.remove('open'));
-    modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+    modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
 
-    // 7. FAQ Accordeon
-    document.querySelectorAll('.faq-question').forEach(btn => {
-      btn.addEventListener('click', () => btn.parentElement.classList.toggle('open'));
+    // 10. Live Assistent Widget
+    const chatBox = document.getElementById('chatBox');
+    document.getElementById('chatFab').addEventListener('click', () => chatBox.classList.toggle('open'));
+    document.getElementById('chatClose').addEventListener('click', () => chatBox.classList.remove('open'));
+    document.querySelectorAll('.chat-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.getElementById('chatReply').textContent = chip.dataset.ans;
+      });
     });
   </script>
 
