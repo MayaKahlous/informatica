@@ -70,9 +70,9 @@ Ons systeem werkt zonder losse, ongebruikte bestanden en bestaat uit vier strak 
 
 * **Backend Code & Beslisregels:** [`Code.gs`](./Code.gs) *(Apps Script met triggers, e-mailvalidatie, HTML-templates en foutlogboek)*
 
-* **Google Aanvraagformulier (Frontend):** `https://mayakahlous.github.io/informatica/#`
+* **Google Aanvraagformulier (Frontend):** [`https://mayakahlous.github.io/informatica/#`]
 
-* **Google Sheets Database & Dashboard:** `https://docs.google.com/spreadsheets/d/1v4pFO9YCxTah6K7xeOyanGI1GlK_m5u6mppTwLbjY7M/edit?gid=1751855187#gid=1751855187`
+* **Google Sheets Database & Dashboard:** [`https://docs.google.com/spreadsheets/d/1v4pFO9YCxTah6K7xeOyanGI1GlK_m5u6mppTwLbjY7M/edit?gid=1751855187#gid=1751855187`]
 
 * **Project Issues & Testbewijs:** Zie het tabblad **Issues** bovenin deze repository (Issues D, E, I en M).
 
