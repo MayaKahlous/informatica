@@ -4,10 +4,10 @@
 Ferro Marketing is een creatief reclame- en ontwerpbureau (logo's, posters en campagnes) dat zijn offerte- en projectproces wil automatiseren. Wanneer een klant een aanvraag instuurt, wil het bureau dat er automatisch een uniek dossiernummer (`Opdracht-ID`) wordt aangemaakt, een gepersonaliseerde PDF-offerte met 21% BTW wordt gegenereerd, een gestructureerde Google Drive-projectmap wordt ingericht en de klant direct een bevestigingsmail én automatische status-updates ontvangt.
 
 ## Hoofdissues
-- [D] Klantvraag en ontwerp(https://github.com/MayaKahlous/informatica/issues/NUMMER-D)
-- [E] Bouw en eerste tests(https://github.com/MayaKahlous/informatica/issues/NUMMER-E)
-- [I] Verbetering en hertests(https://github.com/MayaKahlous/informatica/issues/NUMMER-I)
-- [M] Uitleg en samenwerking(https://github.com/MayaKahlous/informatica/issues/NUMMER-M)
+- [D] Klantvraag en ontwerp(https://github.com/MayaKahlous/informatica/issues/14)
+- [E] Bouw en eerste tests(https://github.com/MayaKahlous/informatica/issues/18)
+- [I] Verbetering en hertests(https://github.com/MayaKahlous/informatica/issues/20)
+- [M] Uitleg en samenwerking(https://github.com/MayaKahlous/informatica/issues/21)
 
 ## Zo gebruik je het
 1. **Start bij het aanvraagformulier (of de website):** Open de [Live Website & Aanvraagformulier](https://mayakahlous.github.io/informatica/) en vul als klant een nieuwe aanvraag in met bedrijfsnaam, contactpersoon, een geldig e-mailadres en het gewenste budget.
