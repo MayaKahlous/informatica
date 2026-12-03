@@ -2,7 +2,7 @@
 // FERRO MARKETING — CREATIVE STUDIO CRM & OFFERTE-ENGINE (Google Apps Script)
 // =========================================================================
 
-var SJABLOON_ID = '1ufL6bjX3YbbbcNEezNkyhMNJpJ8-bSqDLibq9NB6XGM';
+var SJABLOON_ID = 'JOUW_SJABLOON_ID';
 var OFFERTE_MAP_NAAM = 'Ferro Marketing - Offertes 2026';
 var TEAM_EMAIL = 'team@ferromarketing.nl';
 
