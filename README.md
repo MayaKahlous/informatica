@@ -1,105 +1,46 @@
-# 🚀 Ferro Marketing — Geautomatiseerd Aanvraag- & Statussysteem
+# 🚀 Ferro Marketing — Geautomatiseerd Studio CRM & Offertesysteem
 
+## Klantwens
+Ferro Marketing is een creatief reclame- en ontwerpbureau (logo's, posters en campagnes) dat zijn offerte- en projectproces wil automatiseren. Wanneer een klant een aanvraag instuurt, wil het bureau dat er automatisch een uniek dossiernummer (`Opdracht-ID`) wordt aangemaakt, een gepersonaliseerde PDF-offerte met 21% BTW wordt gegenereerd, een gestructureerde Google Drive-projectmap wordt ingericht en de klant direct een bevestigingsmail én automatische status-updates ontvangt.
 
+## Hoofdissues
+- [D] Klantvraag en ontwerp(https://github.com/MayaKahlous/informatica/issues/NUMMER-D)
+- [E] Bouw en eerste tests(https://github.com/MayaKahlous/informatica/issues/NUMMER-E)
+- [I] Verbetering en hertests(https://github.com/MayaKahlous/informatica/issues/NUMMER-I)
+- [M] Uitleg en samenwerking(https://github.com/MayaKahlous/informatica/issues/NUMMER-M)
 
-Welkom bij de repository van **Ferro Marketing** (SE 2 Informatica). Dit systeem automatiseert onze volledige klantintake, orderregistratie, status-updates per e-mail en live voortgangsrapportage.
+## Zo gebruik je het
+1. **Start bij het aanvraagformulier (of de website):** Open de [Live Website & Aanvraagformulier](https://mayakahlous.github.io/informatica/) en vul als klant een nieuwe aanvraag in met bedrijfsnaam, contactpersoon, een geldig e-mailadres en het gewenste budget.
+2. **Automatische verwerking & resultaat:** Binnen enkele seconden verschijnt de aanvraag in de [Google Sheets Database](https://docs.google.com/spreadsheets/d/1v4pF09YCxTah6K7xeOyanGI1GlK_m5u6mppTwLbjY7M/edit?gid=1751855187#gid=1751855187) (`Form_Responses2`) met een uniek `Opdracht-ID` (`FM-2026-...`) in **kolom P**, status `Offerte verzonden` in **kolom N**, een link naar de gegenereerde **PDF-offerte** in **kolom Q** en een link naar de **Google Drive-projectmap** (met 3 submappen) in **kolom R**. Tegelijk ontvangt de klant de offerte per e-mail en wordt in Google Agenda een opvolg-herinnering ingepland.
+3. **Status bijwerken & lastige gevallen testen:** Wijzig in **kolom N** (`Status`) de waarde naar `In behandeling`, `Geblokkeerd` of `Afgerond` ➡️ de rij kleurt mee en de klant ontvangt direct een voortgangsmail. Dubbele statusmails (via **kolom O**), dubbele aanvragen binnen 10 minuten en ongeldige e-mailadressen worden automatisch geblokkeerd en gelogd in het tabblad **`Foutlogboek`**.
 
-
+## Code en demo
+- [Broncode (`Code.gs`)](./Code.gs)
+- [Open de demo (Live Website & Formulier)](https://mayakahlous.github.io/informatica/)
+- [Open de demo (Google Sheets Database & Dashboard)](https://docs.google.com/spreadsheets/d/1v4pF09YCxTah6K7xeOyanGI1GlK_m5u6mppTwLbjY7M/edit?gid=1751855187#gid=1751855187)
 
 ---
 
+## 🏗️ Architectuur & Functies (`Code.gs`)
 
+Ons systeem bestaat uit strak gekoppelde Google-diensten aangestuurd vanuit **`Code.gs`**:
 
-## 🏗️ Architectuur & Werking
-
-
-
-Ons systeem werkt zonder losse, ongebruikte bestanden en bestaat uit vier strak gekoppelde onderdelen:
-
-
-
-1. **Google Aanvraagformulier (Frontend):** Klanten vullen online hun bedrijfsgegevens, wensen, doelgroep, budget en deadline in.
-
-2. **Google Sheets Database (`Formulierreacties 2`):** Alle antwoorden komen direct in een overzichtelijke tabel terecht en krijgen automatisch een uniek `Opdracht-ID` (bijv. `FM-2026-001`) in **kolom P**.
-
+1. **Google Aanvraagformulier & Website (Frontend):** Klanten vullen online hun bedrijfsgegevens, wensen, kanalen en budget in.
+2. **Google Sheets Database (`Form_Responses2`):** Centrale opslag met automatische nummering (`FM-2026-...` in kolom P), kleurcodering per status en een apart tabblad **`Foutlogboek`**.
 3. **Google Apps Script Backend (`Code.gs`):**
-
-   * Verstuurt direct een professionele HTML-bevestigingsmail zodra een klant het formulier instuurt (`bijFormulierInzending`).
-
-   * Verstuurt automatisch een gekleurde HTML status-mail zodra een medewerker de status in **kolom N** wijzigt naar *In behandeling*, *Geblokkeerd* of *Afgerond* (`bijStatusWijziging`).
-
-   * Voorkomt dubbele e-mails via controle-kolom O (`Laatst gemaild`) en logt ongeldige invoer of lege rijen automatisch in een apart tabblad **`Foutlogboek`**.
-
-4. **Live `Dashboard`:** Telt automatisch het totaal aantal aanvragen en toont de verdeling per status in een live cirkeldiagram.
-
-
+   - `bijFormulierInzending(e)`: Verwerkt nieuwe aanvragen, blokkeert ongeldige e-mails of duplicaten binnen 10 minuten en verstuurt de HTML-welkomstmail met bijlage.
+   - `maakKlantProjectMap(...)`: Maakt automatisch een eigen Google Drive-projectmap aan met drie vaste submappen (`01_Briefing_en_Aanlevering`, `02_Concept_en_Schetsen`, `03_Drukklaar_en_Vector`).
+   - `maakOffertePdf(...)`: Vult het Google Docs-sjabloon met klantgegevens en automatische 21% BTW-berekening en slaat deze op als PDF.
+   - `bijStatusWijziging(e)`: Verstuurt bij wijziging in **kolom N** een gekleurde Studio voortgangsmail en voorkomt dubbele mails via **kolom O** (`Laatst gemaild`).
+   - `voerAutomatischeTestUit()`: Voert een geautomatiseerde backend-test uit zonder scherm (e-mailvalidatie, BTW-berekening en foutlogging).
+   - `richtDatabaseIn()`: Bouwt het live **`Dashboard`** (KPI-kaarten, pipeline-waarde incl. BTW en cirkeldiagram) en stelt de gegevensvalidatie in.
 
 ---
-
-
-
-## 🧪 Demo & Test-handleiding
-
-
-
-1. **Gewone situatie testen:**
-
-   * Open het **Google Aanvraagformulier** en vul fictieve gegevens in met een geldig e-mailadres.
-
-   * Bekijk de nieuwe rij in tabblad `Formulierreacties 2` (inclusief gegenereerd `Opdracht-ID` in kolom P) en controleer de ontvangen HTML-bevestigingsmail.
-
-   * Wijzig de status in **kolom N** naar `In behandeling` of `Afgerond` ➡️ de klant ontvangt direct een status-mail en het `Dashboard` telt live op.
-
-
-
-2. **Lastige situatie testen (Foutafhandeling):**
-
-   * Kies in **kolom N** op een lege rij een status, of klik twee keer achter elkaar op dezelfde status.
-
-   * Het systeem stuurt **geen** dubbele of foutieve mail, bestaande klantgegevens blijven ongewijzigd en de blokkade verschijnt netjes in het tabblad **`Foutlogboek`**.
-
-
-
----
-
-
-
-## 🔗 Belangrijke Links & Projectbestanden
-
-
-
-* **Backend Code & Beslisregels:** [Code.gs](./Code.gs) *(Apps Script met triggers, e-mailvalidatie, HTML-templates en foutlogboek)*
-* **Google Aanvraagformulier (Frontend):** [Open Live Website & Formulier](https://mayakahlous.github.io/informatica/)
-* **Google Sheets Database & Dashboard:** [Open Ferro Marketing Database](https://docs.google.com/spreadsheets/d/1v4pF09YCxTah6K7xeOyanGI1GlK_m5u6mppTwLbjY7M/edit?gid=1751855187#gid=1751855187)
-* **Project Issues & Testbewijs:** Zie het tabblad **Issues** bovenin deze repository (Issues D, E, I en M).
-* **Project Issues & Testbewijs:** Zie het tabblad **Issues** bovenin deze repository (Issues D, E, I en M).
-
-
-
----
-
-
 
 ## 👥 Het Team (Ferro Marketing & Product)
 
-
-
 | Rol | Naam | GitHub Account | Verantwoordelijkheden in dit project |
-
 | :--- | :--- | :--- | :--- |
-
 | **Chef Kwaliteit** | Maya | [@MayaKahlous](https://github.com/MayaKahlous) | Opstellen testplan, uitvoeren van gewone & lastige tests, en controle op hertests (Issues C, H, K, M). |
-
 | **Chef Marketing** | Anastasia | [@AnastasiaIro](https://github.com/AnastasiaIro) | Uitwerken klantvraag, klantwaarde, e-mailcommunicatie en projectpresentatie (Issues D, G, J, O). |
-
-| **Chef Product** | Alessandra | [@alessandrakuilboer](https://github.com/alessandrakuilboer) | Ontwerp en bouw van `Code.gs` (triggers, validatie, HTML-mails, `Foutlogboek`) en het live `Dashboard` (Issues B, F, I, N). |
-
-| **Manager** | Livia | [@LiviaUsername](https://github.com/LiviaUsername) | Planning, voortgangsbewaking, integratie van onderdelen en eindcontrole van alle Issues (Issues A, E, L, P). |
-
-
-
----
-
-
-
-📬 **Contact:** Vragen over het systeem of een projectaanvraag? Neem contact op met het Ferro Marketing-ontwikkelteam via deze repository.
+| **Chef Product** | Alessandra | [@alessandrakuilboer](
