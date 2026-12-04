@@ -362,7 +362,7 @@ function bijFormulierInzending(e) {
       projectMappen.klantMap
     );
 
-    var onderwerp = 'Bevestiging projectaanvraag ' + opdrachtId + ' – ' + bedrijfsnaam;
+    var onderwerp = 'Bevestiging projectaanvraag ' + opdrachtId + ' - ' + bedrijfsnaam;
     var tekstBericht = 'Geachte ' + contactpersoon + ',\n\n' +
                        'Hartelijk dank voor uw aanvraag (' + opdrachtId + ') namens ' + bedrijfsnaam + ' bij Ferro Marketing. ' +
                        'In de bijlage vindt u uw gepersonaliseerde PDF-offerte.\n\n' +
