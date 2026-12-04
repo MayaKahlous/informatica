@@ -43,4 +43,5 @@ Ons systeem bestaat uit strak gekoppelde Google-diensten aangestuurd vanuit **`C
 | :--- | :--- | :--- | :--- |
 | **Chef Kwaliteit** | Maya | [@MayaKahlous](https://github.com/MayaKahlous) | Opstellen testplan, uitvoeren van gewone & lastige tests, en controle op hertests (Issues C, H, K, M). |
 | **Chef Marketing** | Anastasia | [@AnastasiaIro](https://github.com/AnastasiaIro) | Uitwerken klantvraag, klantwaarde, e-mailcommunicatie en projectpresentatie (Issues D, G, J, O). |
-| **Chef Product** | Alessandra | [@alessandrakuilboer](
+| **Chef Product** | Alessandra | [@alessandrakuilboer]
+| **Manager** | Livia | [@liviahuang]
