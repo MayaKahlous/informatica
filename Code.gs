@@ -351,6 +351,11 @@ function bijFormulierInzending(e) {
 
     // Maak eigen Google Drive klantmap aan met 3 submappen en genereer daarin de PDF-offerte
     var projectMappen = maakKlantProjectMap(opdrachtId, bedrijfsnaam);
+    try {
+      projectMappen.klantMap.addEditor(gevondenEmail);
+    } catch (deelFout) {
+      logFoutmelding('Drive-toegang (' + opdrachtId + ')', 'Kon map niet automatisch delen', deelFout.message);
+    }
     var offerteResultaat = maakOffertePdf(
       opdrachtId,
       bedrijfsnaam,
