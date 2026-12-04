@@ -362,8 +362,12 @@ function bijFormulierInzending(e) {
       projectMappen.klantMap
     );
 
-    var onderwerp = 'Uw persoonlijke offerte & projectmap [' + opdrachtId + '] — Ferro Marketing';
-    var tekstBericht = 'Geachte ' + contactpersoon + ', hartelijk dank voor uw aanvraag (' + opdrachtId + ') namens ' + bedrijfsnaam + ' bij Ferro Marketing. In de bijlage vindt u uw gepersonaliseerde PDF-offerte. Uw eigen projectmap staat klaar op: ' + projectMappen.klantMapUrl;
+    var onderwerp = 'Bevestiging projectaanvraag ' + opdrachtId + ' – ' + bedrijfsnaam;
+    var tekstBericht = 'Geachte ' + contactpersoon + ',\n\n' +
+                       'Hartelijk dank voor uw aanvraag (' + opdrachtId + ') namens ' + bedrijfsnaam + ' bij Ferro Marketing. ' +
+                       'In de bijlage vindt u uw gepersonaliseerde PDF-offerte.\n\n' +
+                       'Uw eigen projectmap staat klaar op: ' + projectMappen.klantMapUrl + '\n\n' +
+                       'Met vriendelijke groet,\nFerro Marketing';
     var inhoudHtml = `
       <p style="margin-top: 0;">Geachte <strong>${contactpersoon}</strong>,</p>
       <p>Hartelijk dank voor uw aanvraag en het vertrouwen dat u in <strong>Ferro Marketing</strong> stelt. Wij vinden het ontzettend leuk om met <strong>${bedrijfsnaam}</strong> mee te denken over een krachtige visuele uitstraling die direct opvalt bij uw doelgroep.</p>
@@ -435,6 +439,8 @@ function bijFormulierInzending(e) {
     // Verstuur PDF-offerte naar de klant
     MailApp.sendEmail({
       to: gevondenEmail,
+      replyTo: TEAM_EMAIL,
+      name: 'Ferro Marketing',
       subject: onderwerp,
       body: tekstBericht,
       htmlBody: htmlBericht,
