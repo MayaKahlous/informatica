@@ -333,11 +333,9 @@
     }
 
     .reveal {
-      opacity: 0;
-      transform: translateY(26px);
-      transition: opacity 0.65s ease, transform 0.65s ease;
+      opacity: 1;
+      transform: none;
     }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
 
     .section-header {
       text-align: center;
@@ -443,9 +441,19 @@
       text-align: right;
     }
 
+    .compare-after .case-badge {
+      align-self: flex-end;
+    }
+
     .compare-before {
       background: #1e293b;
+      align-items: flex-start;
+      text-align: left;
       clip-path: inset(0 50% 0 0);
+    }
+
+    .compare-before .case-badge {
+      align-self: flex-start;
     }
 
     .compare-divider {
@@ -479,9 +487,12 @@
       inset: 0;
       width: 100%;
       height: 100%;
+      margin: 0;
       opacity: 0;
       cursor: ew-resize;
-      z-index: 5;
+      z-index: 25;
+      -webkit-appearance: none;
+      appearance: none;
     }
 
     /* Live ROI & Campagne Simulator */
@@ -506,7 +517,7 @@
     }
     .calc-label span { color: var(--primary-light); font-weight: 800; }
 
-    input[type="range"] {
+    .calc-group input[type="range"] {
       width: 100%;
       accent-color: var(--primary-light);
       height: 8px;
@@ -710,36 +721,6 @@
       background: var(--surface-alt); border: none; color: var(--text);
       width: 36px; height: 36px; border-radius: 50%; font-size: 1.1rem; cursor: pointer;
     }
-
-    /* Pakketten */
-    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(295px, 1fr)); gap: 1.75rem; }
-    .price-card {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 2.2rem 1.85rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      position: relative;
-    }
-    .price-card.featured { background: var(--surface); border: 2px solid var(--primary-light); box-shadow: var(--shadow-lg); }
-    .popular-tag {
-      position: absolute; top: -13px; right: 1.5rem;
-      background: linear-gradient(90deg, var(--primary), var(--accent));
-      color: #fff; font-size: 0.76rem; font-weight: 800; padding: 0.3rem 0.85rem; border-radius: 999px;
-    }
-    .price-amount { font-size: 2.2rem; font-weight: 800; margin: 1rem 0; }
-    .price-amount span { font-size: 0.9rem; font-weight: 500; color: var(--text-soft); }
-    .price-features { list-style: none; margin-bottom: 1.75rem; font-size: 0.92rem; }
-    .price-features li { padding: 0.48rem 0; border-bottom: 1px solid var(--border); }
-    .price-features li::before { content: "✓ "; color: var(--success); font-weight: 800; }
-    .price-btn {
-      display: block; text-align: center; text-decoration: none;
-      padding: 0.85rem 1.2rem; border-radius: 11px; font-weight: 700;
-      border: 1px solid var(--primary-light); color: var(--primary-light);
-    }
-    .price-card.featured .price-btn, .price-btn:hover { background: var(--primary); color: #fff; }
 
     /* Team */
     .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
@@ -1034,13 +1015,13 @@
         <div class="compare-stage">
           <div class="compare-after">
             <span class="case-badge">MET FERRO MARKETING</span>
-            <h3 style="font-size: 1.9rem; margin: 0.6rem 0;">+240% Bereik &amp; 4,2x Meer Kliks</h3>
-            <p style="max-width: 360px; opacity: 0.92;">Consistente huisstijl, doelgerichte Reels en geautomatiseerde klantopvolging.</p>
+            <h3 style="font-size: 1.75rem; margin: 0.6rem 0; max-width: 340px;">+240% Bereik &amp; 4,2x Meer Kliks</h3>
+            <p style="max-width: 340px; opacity: 0.92;">Consistente huisstijl, doelgerichte Reels en geautomatiseerde klantopvolging.</p>
           </div>
           <div class="compare-before" id="compareBefore">
             <span class="case-badge">ZONDER STRATEGIE</span>
-            <h3 style="font-size: 1.9rem; margin: 0.6rem 0;">Losse posts &amp; weinig bereik</h3>
-            <p style="max-width: 360px; opacity: 0.8;">Geen herkenbare merkidentiteit, onregelmatige plaatsingen en gemiste klanten.</p>
+            <h3 style="font-size: 1.75rem; margin: 0.6rem 0; max-width: 340px;">Losse posts &amp; weinig bereik</h3>
+            <p style="max-width: 340px; opacity: 0.8;">Geen herkenbare merkidentiteit, onregelmatige plaatsingen en gemiste klanten.</p>
           </div>
           <div class="compare-divider" id="compareLine"></div>
           <div class="compare-handle" id="compareHandle">⇄</div>
@@ -1444,14 +1425,7 @@
     }
     animateParticles();
 
-    // 6. Scroll Reveal + Live Counters
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) entry.target.classList.add('visible');
-      });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
+    // 6. Live Counters
     document.querySelectorAll('.counter').forEach(el => {
       const target = Number(el.dataset.target);
       const prefix = el.dataset.prefix || '';
