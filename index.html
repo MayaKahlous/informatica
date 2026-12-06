@@ -445,6 +445,8 @@
 
     .compare-before {
       background: #1e293b;
+      align-items: flex-start;
+      text-align: left;
       clip-path: inset(0 50% 0 0);
     }
 
@@ -1029,26 +1031,31 @@
         <h2>Sleep de balk: het verschil van Ferro</h2>
         <p class="subtitle">Verschuif de hendel van links naar rechts en zie wat een professionele campagne doet.</p>
       </div>
+<div class="compare-box" id="compareBox">
+     <div class="compare-stage">
+       <div class="compare-after">
+         <span class="case-badge">MET FERRO MARKETING</span>
+         <h3 style="font-size: 1.85rem; margin: 0.6rem 0; max-width: 340px;">+240% Bereik &amp; 4,2x Meer Kliks</h3>
+         <p style="max-width: 340px; opacity: 0.92;">Consistente huisstijl, doelgerichte Reels en geautomatiseerde klantopvolging.</p>
+       </div>
 
-      <div class="compare-box">
-        <div class="compare-stage">
-          <div class="compare-after">
-            <span class="case-badge">MET FERRO MARKETING</span>
-            <h3 style="font-size: 1.9rem; margin: 0.6rem 0;">+240% Bereik &amp; 4,2x Meer Kliks</h3>
-            <p style="max-width: 360px; opacity: 0.92;">Consistente huisstijl, doelgerichte Reels en geautomatiseerde klantopvolging.</p>
-          </div>
-          <div class="compare-before" id="compareBefore">
-            <span class="case-badge">ZONDER STRATEGIE</span>
-            <h3 style="font-size: 1.9rem; margin: 0.6rem 0;">Losse posts &amp; weinig bereik</h3>
-            <p style="max-width: 360px; opacity: 0.8;">Geen herkenbare merkidentiteit, onregelmatige plaatsingen en gemiste klanten.</p>
-          </div>
-          <div class="compare-divider" id="compareLine"></div>
-          <div class="compare-handle" id="compareHandle">⇄</div>
-          <input type="range" min="5" max="95" value="50" class="compare-slider" id="compareRange" aria-label="Vergelijk voor en na" />
-        </div>
-      </div>
-    </section>
-  </div>
+       <div class="compare-before" id="compareBefore">
+         <span class="case-badge" style="background: rgba(255,255,255,0.14);">ZONDER STRATEGIE</span>
+         <h3 style="font-size: 1.85rem; margin: 0.6rem 0; max-width: 340px;">Losse posts &amp; weinig bereik</h3>
+         <p style="max-width: 340px; opacity: 0.85;">Geen herkenbare merkidentiteit, onregelmatige plaatsingen en gemiste klanten.</p>
+       </div>
+
+       <div class="compare-divider" id="compareDivider">
+         <div class="compare-handle">&#8644;</div>
+       </div>
+
+       <input type="range" min="5" max="95" value="50" class="compare-slider" aria-label="Verschuif vergelijking"
+              oninput="
+                document.getElementById('compareBefore').style.clipPath = 'inset(0 ' + (100 - this.value) + '% 0 0)';
+                document.getElementById('compareDivider').style.left = this.value + '%';
+              ">
+     </div>
+   </div>
 
   <!-- Live Campagne Simulator -->
   <section id="calculator" class="reveal">
