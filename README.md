@@ -6,15 +6,15 @@ Ferro Marketing is een creatief reclame- en ontwerpbureau (logo's, posters en ca
 
 ## Hoofdissues
 
-* [D] Klantvraag en ontwerp (#14)
-* [E] Bouw en eerste tests (#18)
-* [I] Verbetering en hertests (#20)
-* [M] Uitleg en samenwerking (#21)
+* [[D] Klantvraag en ontwerp (#14)](https://github.com/MayaKahlous/informatica/issues/14)
+* [[E] Bouw en eerste tests (#18)](https://github.com/MayaKahlous/informatica/issues/18)
+* [[I] Verbetering en hertests (#20)](https://github.com/MayaKahlous/informatica/issues/20)
+* [[M] Uitleg en samenwerking (#21)](https://github.com/MayaKahlous/informatica/issues/21)
 
 ## Zo gebruik je het
 
 1. **Start bij het aanvraagformulier (of de website):** Open de [Live Website & Aanvraagformulier](https://mayakahlous.github.io/informatica/) en vul als klant een nieuwe aanvraag in met bedrijfsnaam, contactpersoon, een geldig e-mailadres en het gewenste budget.
-2. **Automatische verwerking & resultaat:** Binnen enkele seconden verschijnt de aanvraag in de [Google Sheets Database](https://docs.google.com/spreadsheets/d/1v4pFO9YCxTah6K7xeOyanGI1GIK_m5u6mppTwLbjY7M/edit?gid=1751855187#gid=1751855187) (`Form_Responses2`) met een uniek `Opdracht-ID` (`FM-2026-...`) in **kolom P**, status `Offerte verzonden` in **kolom N**, een link naar de gegenereerde **PDF-offerte** in **kolom Q** en een link naar de **Google Drive-projectmap** (met 3 submappen) in **kolom R**. Tegelijk ontvangt de klant de offerte per e-mail en wordt in Google Agenda een opvolg-herinnering ingepland.
+2. **Automatische verwerking & resultaat:** Binnen enkele seconden verschijnt de aanvraag in de [Google Sheets Database](https://docs.google.com/spreadsheets/d/1v4pFO9YCxTah6K7xeOyanGI1GlK_m5u6mppTwLbjY7M/edit?pli=1&gid=1751855187#gid=1751855187) (`Form_Responses2`) met een uniek `Opdracht-ID` (`FM-2026-...`) in **kolom P**, status `Offerte verzonden` in **kolom N**, een link naar de gegenereerde **PDF-offerte** in **kolom Q** en een link naar de **Google Drive-projectmap** (met 3 submappen) in **kolom R**. Tegelijk ontvangt de klant de offerte per e-mail en wordt in Google Agenda een opvolg-herinnering ingepland.
 3. **Status bijwerken & lastige gevallen testen:** Wijzig in **kolom N** (`Status`) de waarde naar `In behandeling`, `Geblokkeerd` of `Afgerond` ➡️ de rij kleurt mee en de klant ontvangt direct een voortgangsmail. Dubbele statusmails (via **kolom O**), dubbele aanvragen binnen 10 minuten en ongeldige e-mailadressen worden automatisch geblokkeerd en gelogd in het tabblad `Foutlogboek`.
 
 ## Code en demo
