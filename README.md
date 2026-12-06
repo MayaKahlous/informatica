@@ -22,7 +22,7 @@ Ferro Marketing is een creatief reclame- en ontwerpbureau (logo's, posters en ca
 * [Broncode (`Code.gs`)](https://github.com/MayaKahlous/informatica/blob/main/Code.gs)
 * [Frontend (`index.html`)](https://github.com/MayaKahlous/informatica/blob/main/index.html)
 * [Open de demo (Live Website & Formulier)](https://mayakahlous.github.io/informatica/)
-* [Open de demo (Google Sheets Database & Dashboard)](https://docs.google.com/spreadsheets/d/1v4pFO9YCxTah6K7xeOyanGI1GIK_m5u6mppTwLbjY7M/edit?gid=1751855187#gid=1751855187)
+* [Open de demo (Google Sheets Database & Dashboard)](https://docs.google.com/spreadsheets/d/1v4pFO9YCxTah6K7xeOyanGI1GlK_m5u6mppTwLbjY7M/edit?pli=1&gid=1751855187#gid=1751855187)
 
 ## 🏗️ Architectuur & Functies (`Code.gs`)
 
