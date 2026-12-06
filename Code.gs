@@ -2,9 +2,9 @@
 // FERRO MARKETING — CREATIVE STUDIO CRM & OFFERTE-ENGINE (Google Apps Script)
 // =========================================================================
 
-var SJABLOON_ID = 'JOUW_SJABLOON_ID';
+var SJABLOON_ID = '1ufL6bjX3YbbbcNEezNkyhMNJpJ8-bSqDLibq9NB6XGM';
 var OFFERTE_MAP_NAAM = 'Ferro Marketing - Offertes 2026';
-var TEAM_EMAIL = 'team@ferromarketing.nl';
+var TEAM_EMAIL = 'alessandrakuilboer@fiorettileerling.nl';
 
 // Hulpfunctie: vindt altijd het juiste antwoorden-tabblad (Nederlands of Engels)
 function haalReactieSheet() {
@@ -352,7 +352,7 @@ function bijFormulierInzending(e) {
     // Maak eigen Google Drive klantmap aan met 3 submappen en genereer daarin de PDF-offerte
     var projectMappen = maakKlantProjectMap(opdrachtId, bedrijfsnaam);
     try {
-      projectMappen.klantMap.addEditor(gevondenEmail);
+      projectMappen.klantMap.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.EDIT);
     } catch (deelFout) {
       logFoutmelding('Drive-toegang (' + opdrachtId + ')', 'Kon map niet automatisch delen', deelFout.message);
     }
