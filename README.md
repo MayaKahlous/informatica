@@ -46,4 +46,5 @@ Ons systeem bestaat uit strak gekoppelde Google-diensten aangestuurd vanuit `Cod
 | :--- | :--- | :--- | :--- |
 | **Chef Kwaliteit** | Maya | [@MayaKahlous](https://github.com/MayaKahlous) | Opstellen testplan, uitvoeren van gewone & lastige tests, geautomatiseerde GitHub Actions checks (`tests.js`) en controle op hertests (Issues C, H, K, M). |
 | **Chef Marketing** | Anastasia | [@AnastasiaIro](https://github.com/AnastasiaIro) | Uitwerken klantvraag, klantwaarde, e-mailcommunicatie en projectpresentatie (Issues D, G, J, O). |
-| **Chef Product** | Alessandra | [@alessandrakuilboer](https://github.com/alessandrakuilboer) | Ontwerpen en bouwen van de geautomat
+| **Chef Product** | Alessandra | [@alessandrakuilboer](https://github.com/alessandrakuilboer) | Ontwerpen en bouwen van de geautomatiseerde backend-pipeline (`Code.gs`), PDF-offertegeneratie, Drive-koppeling en frontend-integratie (Issues B, F, I, N). |
+| **Manager** | Livia | [@LiviaHuang1102](https://github.com/LiviaHuang1102) | Projectplanning, afstemming tussen rollen, bewaken van deadlines, eindcontroles en reflectie op samenwerking (Issues A, E, L, P). |
